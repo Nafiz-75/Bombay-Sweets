@@ -4,7 +4,7 @@ Single-file site: open `index.html` in a browser (or view it on GitHub Pages).
 
 ## Product images
 
-Product images are served locally from `images/products/`.
+Product images (restored from Internet Archive copies) are served locally from `images/products/`.
 They used to be hot-linked from bombaysweetsbd.com, but that site now puts every
 request behind a bot-protection challenge page, so the remote `<img>` URLs return
 HTML instead of PNGs and never render.
