@@ -1,0 +1,1619 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Bombay Sweets & Co. Ltd. — Snacks made in Dhaka since 1948</title>
+<meta name="description" content="Chips, chanachur, JUCY beverages, spices, frozen food and pasta from Bombay Sweets & Co. Ltd., made in Dhaka since 1948.">
+<meta name="theme-color" content="#D6202A">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Hind+Siliguri:wght@500;600&display=swap" rel="stylesheet">
+
+<!--
+==============================================================================
+ BOMBAY SWEETS & CO. LTD. — MARKETING SITE (v2)
+ Developer handoff build. See design-system.md for tokens, components,
+ breakpoints and interaction specs.
+
+ Product data: PRODUCT_DATA (script, bottom of file) is the single source of
+ truth for all 41 products. Images are hot-linked from bombaysweetsbd.com for
+ review only — move them to your own CDN before launch and update `img`.
+==============================================================================
+-->
+
+<style>
+/* ==========================================================================
+   1. DESIGN TOKENS
+   ========================================================================== */
+:root {
+  /* Brand palette */
+  --red-500: #D6202A;   /* Bombay red: primary actions, hero */
+  --red-600: #B3161F;   /* hover / pressed */
+  --red-700: #8E0F17;   /* deep chili: heritage band, footer */
+  --red-900: #560810;
+  --yellow-300: #FFDA6A;
+  --yellow-400: #FFC72C; /* mustard: accent, highlights */
+  --yellow-500: #F2A900;
+  --cream-50: #FFFCF6;   /* page background */
+  --cream-100: #FFF4E1;  /* alt surface */
+  --cream-200: #FBE6C3;
+  --ink-900: #21110C;    /* text */
+  --ink-700: #4B3229;
+  --ink-500: #7D655B;    /* muted text */
+  --white: #FFFFFF;
+
+  /* Semantic roles */
+  --bg: var(--cream-50);
+  --surface: var(--white);
+  --surface-alt: var(--cream-100);
+  --text: var(--ink-900);
+  --text-muted: var(--ink-500);
+  --border: rgba(33, 17, 12, 0.10);
+  --primary: var(--red-500);
+  --primary-hover: var(--red-600);
+  --accent: var(--yellow-400);
+
+  /* Typography */
+  --font-display: 'Bricolage Grotesque', 'Arial Black', system-ui, sans-serif;
+  --font-body: 'Plus Jakarta Sans', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --font-bn: 'Hind Siliguri', var(--font-body);
+  --fs-xs: 0.75rem;
+  --fs-sm: 0.875rem;
+  --fs-md: 1rem;
+  --fs-lg: 1.125rem;
+  --fs-xl: 1.375rem;
+  --fs-2xl: clamp(1.5rem, 1.2rem + 1.2vw, 2rem);
+  --fs-3xl: clamp(1.9rem, 1.3rem + 2.4vw, 3rem);
+  --fs-display: clamp(2.7rem, 1.4rem + 5.4vw, 5.6rem);
+
+  /* Spacing (4px base) */
+  --s-1: 4px; --s-2: 8px; --s-3: 12px; --s-4: 16px; --s-5: 24px;
+  --s-6: 32px; --s-7: 48px; --s-8: 64px; --s-9: 96px;
+  --section-y: clamp(64px, 8vw, 120px);
+  --gutter: clamp(16px, 5vw, 48px);
+  --container: 1240px;
+  --edge: max(var(--gutter), calc((100% - var(--container)) / 2 + var(--gutter)));
+
+  /* Radius: hierarchy, not one value everywhere */
+  --r-sm: 8px; --r-md: 14px; --r-lg: 20px; --r-xl: 28px; --r-pill: 999px;
+
+  /* Elevation (warm-tinted, not grey) */
+  --sh-1: 0 1px 2px rgba(33,17,12,.05), 0 6px 16px -8px rgba(33,17,12,.14);
+  --sh-2: 0 14px 30px -14px rgba(33,17,12,.30);
+  --sh-3: 0 30px 64px -24px rgba(86,8,16,.45);
+
+  /* Motion */
+  --ease-out: cubic-bezier(.22, 1, .36, 1);
+  --ease-spring: cubic-bezier(.34, 1.4, .64, 1);
+  --dur-1: 160ms; --dur-2: 280ms; --dur-3: 480ms; --dur-4: 720ms;
+
+  /* Layers */
+  --z-tabs: 40; --z-header: 50; --z-fab: 60; --z-drawer: 70;
+
+  --header-h: 72px;
+  --card-w: clamp(236px, 21vw, 276px);
+}
+
+/* Category themes: each family keeps its own packet tint + accent */
+[data-theme="chips"]     { --tint: #FFEFC2; --tint-2: #FFD66E; --cat: #B87700; }
+[data-theme="chanachur"] { --tint: #FFE0D6; --tint-2: #FFB09C; --cat: #C41C24; }
+[data-theme="beverages"] { --tint: #FFE6CB; --tint-2: #FFBF80; --cat: #D45F0C; }
+[data-theme="spices"]    { --tint: #F8D9CF; --tint-2: #E8A08C; --cat: #8E0F17; }
+[data-theme="frozen"]    { --tint: #D9EFEB; --tint-2: #9CD3CA; --cat: #16675F; }
+[data-theme="pasta"]     { --tint: #FBE8C7; --tint-2: #EFC170; --cat: #9A5C08; }
+
+/* ==========================================================================
+   2. BASE
+   ========================================================================== */
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; scrollbar-gutter: stable; -webkit-text-size-adjust: 100%; }
+html.is-locked { overflow: hidden; }
+body {
+  background: var(--bg); color: var(--text);
+  font-family: var(--font-body); font-size: var(--fs-md); line-height: 1.6;
+  overflow-x: clip; -webkit-font-smoothing: antialiased;
+}
+img { display: block; max-width: 100%; }
+a { color: inherit; }
+button { font: inherit; color: inherit; }
+h1, h2, h3, h4 { font-family: var(--font-display); line-height: 1.05; letter-spacing: -0.02em; font-weight: 800; }
+::selection { background: var(--yellow-400); color: var(--red-900); }
+:focus-visible { outline: 3px solid var(--red-500); outline-offset: 3px; border-radius: 6px; }
+.hero :focus-visible, .heritage :focus-visible, .footer :focus-visible, .drawer :focus-visible { outline-color: var(--yellow-400); }
+.sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+.skip-link { position: absolute; left: 16px; top: -60px; z-index: 100; background: var(--ink-900); color: var(--white); padding: 10px 16px; border-radius: var(--r-sm); text-decoration: none; font-weight: 700; }
+.skip-link:focus { top: 16px; }
+.container { width: 100%; max-width: var(--container); margin-inline: auto; padding-inline: var(--gutter); }
+[lang="bn"] { font-family: var(--font-bn); letter-spacing: 0; }
+
+/* Section heading pattern */
+.kicker { font-weight: 700; font-size: var(--fs-sm); color: var(--primary); margin-bottom: var(--s-3); }
+.section-title { font-size: var(--fs-3xl); }
+.section-lede { color: var(--text-muted); font-size: var(--fs-lg); max-width: 58ch; margin-top: var(--s-4); }
+
+/* ==========================================================================
+   3. BUTTONS
+   ========================================================================== */
+.btn {
+  display: inline-flex; align-items: center; justify-content: center; gap: 10px;
+  min-height: 52px; padding: 0 26px; border-radius: var(--r-pill);
+  font-weight: 700; font-size: var(--fs-md); text-decoration: none; cursor: pointer;
+  border: 2px solid transparent; white-space: nowrap;
+  transition: transform var(--dur-2) var(--ease-out), background-color var(--dur-2), color var(--dur-2), border-color var(--dur-2), box-shadow var(--dur-2);
+}
+.btn:active { transform: scale(.97); }
+.btn--primary { background: var(--primary); color: var(--white); box-shadow: 0 10px 22px -10px rgba(214,32,42,.7); }
+.btn--yellow { background: var(--yellow-400); color: var(--red-900); box-shadow: 0 10px 24px -10px rgba(0,0,0,.45); }
+.btn--outline-light { border-color: rgba(255,255,255,.55); color: var(--white); }
+.btn--sm { min-height: 44px; padding: 0 20px; font-size: var(--fs-sm); }
+@media (hover: hover) {
+  .btn:hover { transform: translateY(-2px); }
+  .btn--primary:hover { background: var(--primary-hover); }
+  .btn--yellow:hover { background: var(--yellow-300); }
+  .btn--outline-light:hover { background: var(--white); color: var(--red-600); border-color: var(--white); }
+}
+.icon-btn {
+  width: 48px; height: 48px; border-radius: 50%; flex: none;
+  display: grid; place-items: center; cursor: pointer;
+  background: var(--surface); border: 1.5px solid var(--border); color: var(--text);
+  transition: background-color var(--dur-2), color var(--dur-2), border-color var(--dur-2), transform var(--dur-2) var(--ease-out), opacity var(--dur-2);
+}
+.icon-btn:disabled { opacity: .35; cursor: not-allowed; }
+@media (hover: hover) {
+  .icon-btn:hover:not(:disabled) { background: var(--primary); border-color: var(--primary); color: var(--white); transform: scale(1.06); }
+}
+
+/* ==========================================================================
+   4. HEADER + MOBILE DRAWER
+   ========================================================================== */
+.header {
+  position: fixed; inset: 0 0 auto; z-index: var(--z-header);
+  height: var(--header-h); display: flex; align-items: center;
+  color: var(--white);
+  transition: background-color var(--dur-3) var(--ease-out), color var(--dur-3), box-shadow var(--dur-3);
+}
+.header.is-solid {
+  background: rgba(255, 252, 246, .92);
+  -webkit-backdrop-filter: saturate(1.5) blur(14px); backdrop-filter: saturate(1.5) blur(14px);
+  color: var(--text); box-shadow: 0 1px 0 var(--border);
+}
+.header__inner { display: flex; align-items: center; justify-content: space-between; gap: var(--s-5); }
+.logo { display: flex; align-items: center; gap: 12px; text-decoration: none; color: inherit; flex: none; }
+.logo__mark {
+  width: 46px; height: 46px; border-radius: 50%; flex: none;
+  background: var(--yellow-400); color: var(--red-600);
+  display: grid; place-items: center;
+  font-family: var(--font-display); font-weight: 800; font-size: 1.05rem; letter-spacing: -0.04em;
+  box-shadow: inset 0 0 0 3px var(--red-500), 0 0 0 2px var(--yellow-400);
+}
+.logo__text { display: flex; flex-direction: column; line-height: 1.1; }
+.logo__name { font-family: var(--font-display); font-weight: 800; font-size: 1.2rem; letter-spacing: -0.02em; }
+.logo__sub { font-size: var(--fs-xs); opacity: .78; }
+.nav { display: flex; align-items: center; gap: 2px; }
+.nav a {
+  padding: 10px 14px; border-radius: var(--r-pill);
+  font-weight: 600; font-size: var(--fs-sm); text-decoration: none;
+  transition: background-color var(--dur-2);
+}
+@media (hover: hover) {
+  .nav a:hover { background: rgba(255,255,255,.16); }
+  .header.is-solid .nav a:hover { background: var(--surface-alt); }
+}
+.nav a.is-active { background: rgba(255,255,255,.16); }
+.header.is-solid .nav a.is-active { background: var(--surface-alt); color: var(--primary); }
+.header__actions { display: flex; align-items: center; gap: var(--s-3); }
+.header .btn--header { background: var(--yellow-400); color: var(--red-900); }
+.header.is-solid .btn--header { background: var(--primary); color: var(--white); }
+
+.burger {
+  display: none; width: 48px; height: 48px; border-radius: 50%; border: 0; cursor: pointer;
+  background: rgba(255,255,255,.16); position: relative;
+}
+.header.is-solid .burger { background: var(--surface-alt); }
+.burger span, .burger::before, .burger::after {
+  content: ''; position: absolute; left: 14px; right: 14px; height: 2px; border-radius: 2px;
+  background: currentColor; transition: transform var(--dur-2) var(--ease-out), opacity var(--dur-2);
+}
+.burger::before { top: 17px; } .burger span { top: 23px; } .burger::after { top: 29px; }
+
+.drawer { position: fixed; inset: 0; z-index: var(--z-drawer); visibility: hidden; transition: visibility 0s linear var(--dur-3); }
+.drawer.is-open { visibility: visible; transition-delay: 0s; }
+.drawer__scrim { position: absolute; inset: 0; background: rgba(33,17,12,.55); opacity: 0; transition: opacity var(--dur-3); }
+.drawer.is-open .drawer__scrim { opacity: 1; }
+.drawer__panel {
+  position: absolute; top: 0; right: 0; bottom: 0; width: min(88vw, 400px);
+  background: var(--red-500); color: var(--white);
+  padding: calc(env(safe-area-inset-top) + 20px) 28px calc(env(safe-area-inset-bottom) + 28px);
+  display: flex; flex-direction: column; gap: var(--s-6); overflow-y: auto;
+  transform: translateX(100%); transition: transform var(--dur-3) var(--ease-out);
+}
+.drawer.is-open .drawer__panel { transform: none; }
+.drawer__top { display: flex; justify-content: space-between; align-items: center; }
+.drawer__close { width: 48px; height: 48px; border-radius: 50%; border: 0; background: rgba(255,255,255,.16); cursor: pointer; display: grid; place-items: center; color: var(--white); }
+.drawer__nav { display: grid; gap: 4px; }
+.drawer__nav a { font-family: var(--font-display); font-weight: 700; font-size: 1.75rem; text-decoration: none; padding: 8px 0; letter-spacing: -0.02em; }
+.drawer__label { font-size: var(--fs-sm); font-weight: 700; color: var(--yellow-300); margin-bottom: var(--s-3); }
+.drawer__cats { display: flex; flex-wrap: wrap; gap: 8px; }
+.drawer__cats a { text-decoration: none; padding: 10px 14px; border-radius: var(--r-pill); background: rgba(255,255,255,.14); font-weight: 600; font-size: var(--fs-sm); }
+.drawer__contact { margin-top: auto; display: grid; gap: 6px; font-size: var(--fs-sm); }
+.drawer__contact a { text-decoration: none; font-weight: 700; font-size: var(--fs-lg); }
+
+/* ==========================================================================
+   5. HERO
+   ========================================================================== */
+.hero {
+  position: relative; overflow: hidden; color: var(--white);
+  background:
+    radial-gradient(circle at 1px 1px, rgba(255,255,255,.09) 1px, transparent 0) 0 0 / 22px 22px,
+    radial-gradient(120% 90% at 80% 20%, var(--red-500) 0%, var(--red-600) 45%, var(--red-700) 100%);
+  padding: calc(var(--header-h) + clamp(28px, 6vw, 80px)) 0 clamp(120px, 12vw, 170px);
+}
+.hero__grid { display: grid; grid-template-columns: 1.05fr .95fr; gap: clamp(32px, 5vw, 72px); align-items: center; }
+.hero__badge {
+  display: inline-flex; align-items: center; gap: 10px;
+  padding: 8px 16px 8px 8px; border-radius: var(--r-pill);
+  background: rgba(255,255,255,.12); border: 1px solid rgba(255,255,255,.22);
+  font-weight: 600; font-size: var(--fs-sm);
+}
+.hero__badge b { background: var(--yellow-400); color: var(--red-900); padding: 3px 10px; border-radius: var(--r-pill); font-size: var(--fs-xs); }
+.hero__title { font-size: var(--fs-display); line-height: .94; letter-spacing: -0.04em; margin-top: var(--s-5); text-wrap: balance; }
+.hero__bn { font-size: clamp(1.15rem, 1rem + .6vw, 1.5rem); color: var(--yellow-400); margin-top: var(--s-4); font-weight: 600; }
+.hero__lede { font-size: var(--fs-lg); color: rgba(255,255,255,.86); max-width: 46ch; margin-top: var(--s-4); }
+.hero__ctas { display: flex; flex-wrap: wrap; gap: var(--s-3); margin-top: var(--s-6); }
+.hero__facts { display: flex; flex-wrap: wrap; gap: var(--s-3) var(--s-6); margin-top: var(--s-7); padding-top: var(--s-5); border-top: 1px solid rgba(255,255,255,.2); }
+.hero__facts div { display: flex; flex-direction: column; }
+.hero__facts strong { font-family: var(--font-display); font-size: 1.9rem; color: var(--yellow-400); line-height: 1.1; letter-spacing: -0.03em; }
+.hero__facts span { font-size: var(--fs-sm); color: rgba(255,255,255,.75); }
+
+.stage { position: relative; width: 100%; max-width: 560px; aspect-ratio: 1 / 1; justify-self: center; }
+.stage__sun {
+  position: absolute; inset: 2%; border-radius: 50%;
+  background: repeating-conic-gradient(from 0deg, rgba(255,199,44,.32) 0deg 7deg, transparent 7deg 18deg);
+  -webkit-mask: radial-gradient(circle, #000 35%, transparent 70%); mask: radial-gradient(circle, #000 35%, transparent 70%);
+  animation: spin 70s linear infinite;
+}
+.stage__disc { position: absolute; inset: 21%; border-radius: 50%; background: var(--yellow-400); box-shadow: 0 0 0 16px rgba(255,199,44,.22), 0 0 0 34px rgba(255,199,44,.1); }
+.tile {
+  position: absolute; width: var(--w); aspect-ratio: 4 / 5;
+  background: var(--cream-50); border-radius: var(--r-lg); padding: 8px; color: var(--text);
+  box-shadow: var(--sh-3);
+  display: flex; flex-direction: column;
+  transform: translate3d(var(--px, 0px), var(--py, 0px), 0) rotate(var(--r, 0deg));
+  animation: tileIn 1s var(--ease-out) both; animation-delay: var(--delay, 0s);
+  will-change: transform;
+}
+.tile__media { position: relative; flex: 1; min-height: 0; border-radius: 14px; background: radial-gradient(circle at 50% 60%, var(--tint-2), var(--tint) 72%); display: grid; place-items: center; overflow: hidden; }
+.tile__media img { width: 86%; height: 86%; object-fit: contain; filter: drop-shadow(0 10px 14px rgba(33,17,12,.25)); }
+.tile figcaption { display: flex; justify-content: space-between; align-items: center; gap: 6px; padding: 8px 4px 2px; font-weight: 700; font-size: clamp(.7rem, .6rem + .4vw, .85rem); line-height: 1.2; }
+.tile figcaption span:last-child { color: var(--cat); font-weight: 600; }
+@keyframes tileIn { from { opacity: 0; translate: 0 70px; scale: .85; } to { opacity: 1; translate: 0 0; scale: 1; } }
+@keyframes spin { to { rotate: 360deg; } }
+.hero__wave { position: absolute; left: 0; right: 0; bottom: -1px; width: 100%; height: clamp(50px, 7vw, 110px); fill: var(--bg); }
+
+/* Flavour ticker */
+.ticker {
+  position: relative; z-index: 3; width: 104%; margin: clamp(-64px, -5vw, -40px) 0 0 -2%;
+  background: var(--yellow-400); color: var(--red-700);
+  rotate: -2deg; padding: 14px 0; overflow: hidden;
+  box-shadow: 0 12px 30px -16px rgba(86,8,16,.5);
+}
+.ticker__track { display: flex; width: max-content; animation: marquee 48s linear infinite; }
+.ticker__item { display: flex; align-items: center; gap: 28px; padding-right: 28px; font-family: var(--font-display); font-weight: 800; font-size: clamp(1.05rem, .9rem + .7vw, 1.5rem); letter-spacing: -0.02em; white-space: nowrap; }
+.ticker__item svg { flex: none; }
+@keyframes marquee { to { transform: translateX(-50%); } }
+
+/* ==========================================================================
+   6. PRODUCTS: intro, sticky tabs, category rows
+   ========================================================================== */
+.products { padding-top: var(--section-y); }
+.products__head { display: grid; grid-template-columns: 1fr auto; gap: var(--s-5); align-items: end; margin-bottom: var(--s-6); }
+
+.tabs {
+  position: sticky; top: var(--header-h); z-index: var(--z-tabs);
+  background: rgba(255, 252, 246, .9);
+  -webkit-backdrop-filter: blur(14px); backdrop-filter: blur(14px);
+  border-block: 1px solid var(--border);
+}
+.tabs__scroller { overflow-x: auto; scrollbar-width: none; -webkit-overflow-scrolling: touch; }
+.tabs__scroller::-webkit-scrollbar { display: none; }
+.tabs__inner { display: flex; gap: 8px; width: max-content; padding: 12px var(--edge); }
+.tab {
+  display: inline-flex; align-items: center; gap: 8px; min-height: 44px; padding: 0 16px;
+  border-radius: var(--r-pill); border: 1.5px solid var(--border); background: var(--surface);
+  font-weight: 600; font-size: var(--fs-sm); text-decoration: none; white-space: nowrap;
+  transition: background-color var(--dur-2), color var(--dur-2), border-color var(--dur-2);
+}
+.tab__dot { width: 10px; height: 10px; border-radius: 50%; background: var(--cat); }
+.tab__count { font-size: var(--fs-xs); padding: 2px 8px; border-radius: var(--r-pill); background: var(--surface-alt); color: var(--text-muted); transition: inherit; }
+.tab.is-active { background: var(--ink-900); border-color: var(--ink-900); color: var(--white); }
+.tab.is-active .tab__dot { background: var(--yellow-400); }
+.tab.is-active .tab__count { background: rgba(255,255,255,.16); color: var(--white); }
+@media (hover: hover) { .tab:not(.is-active):hover { border-color: var(--cat); } }
+
+.cat { padding-block: clamp(40px, 5vw, 72px) clamp(8px, 2vw, 24px); scroll-margin-top: calc(var(--header-h) + 64px); }
+.cat + .cat { border-top: 1px solid var(--border); }
+.cat__head { display: flex; justify-content: space-between; align-items: flex-end; gap: var(--s-5); margin-bottom: var(--s-5); }
+.cat__title { font-size: var(--fs-3xl); display: flex; align-items: baseline; flex-wrap: wrap; gap: 4px 14px; }
+.cat__bn { font-size: var(--fs-xl); font-weight: 600; color: var(--cat); }
+.cat__intro { color: var(--text-muted); max-width: 62ch; margin-top: var(--s-3); }
+.cat__controls { display: flex; align-items: center; gap: 10px; flex: none; }
+.cat__count { font-size: var(--fs-sm); font-weight: 700; color: var(--cat); background: var(--tint); padding: 8px 14px; border-radius: var(--r-pill); margin-right: 6px; white-space: nowrap; }
+
+/* Carousel */
+.carousel { position: relative; }
+.carousel__viewport {
+  overflow-x: auto; overflow-y: hidden; scroll-behavior: auto;
+  scrollbar-width: none; -webkit-overflow-scrolling: touch; overscroll-behavior-x: contain;
+  cursor: grab;
+}
+.carousel__viewport::-webkit-scrollbar { display: none; }
+.carousel__viewport.is-dragging { cursor: grabbing; user-select: none; }
+.carousel__viewport.is-dragging .card { pointer-events: none; }
+.carousel__track { position: relative; display: flex; gap: clamp(14px, 1.6vw, 22px); width: max-content; padding: 14px var(--edge) 34px; }
+.carousel__foot { display: flex; align-items: center; gap: var(--s-5); }
+.carousel__progress { position: relative; flex: 1; height: 4px; border-radius: 4px; background: var(--border); overflow: hidden; }
+.carousel__bar { position: absolute; top: 0; bottom: 0; left: 0; border-radius: 4px; background: var(--cat); transition: left 120ms linear, width var(--dur-2); }
+.carousel__hint { font-size: var(--fs-sm); color: var(--text-muted); white-space: nowrap; }
+.hint-touch { display: none; }
+@media (hover: none) {
+  .carousel__viewport { scroll-snap-type: x mandatory; scroll-padding-inline: var(--edge); cursor: auto; }
+  .card { scroll-snap-align: start; }
+  .hint-desktop { display: none; } .hint-touch { display: inline; }
+}
+
+/* Product card */
+.card {
+  --lift: 0px; --rot: 0deg; --scale: 1; --shift: 0px;
+  position: relative; flex: 0 0 var(--card-w);
+  display: flex; flex-direction: column; text-align: left;
+  background: var(--surface); border: 1px solid var(--border); border-radius: var(--r-xl);
+  padding: 10px; cursor: pointer; box-shadow: var(--sh-1);
+  transition: transform var(--dur-3) var(--ease-out), box-shadow var(--dur-3) var(--ease-out), border-color var(--dur-2);
+  -webkit-tap-highlight-color: transparent;
+}
+.card.is-tilting { transition-duration: 140ms, var(--dur-3), var(--dur-2); }
+.card { opacity: 0; }
+.card.is-in { animation: cardIn var(--dur-4) var(--ease-out) both; animation-delay: calc(var(--d, 0) * 70ms); }
+@keyframes cardIn { from { opacity: 0; translate: 0 36px; } to { opacity: 1; translate: 0 0; } }
+.card:active { transform: scale(.98); }
+
+.card__media {
+  position: relative; aspect-ratio: 1 / 1; border-radius: 20px; overflow: hidden;
+  background: radial-gradient(circle at 50% 62%, var(--tint-2) 0%, var(--tint) 70%);
+  display: grid; place-items: center;
+}
+.card__media::before {
+  content: ''; position: absolute; width: 62%; aspect-ratio: 1; border-radius: 50%;
+  background: rgba(255,255,255,.45); top: 50%; left: 50%; translate: -50% -42%;
+}
+.card__img {
+  position: relative; width: 80%; height: 80%; object-fit: contain;
+  filter: drop-shadow(0 14px 16px rgba(33,17,12,.24));
+  transform: translate3d(var(--shift), var(--lift), 0) rotate(var(--rot)) scale(var(--scale));
+  transition: transform var(--dur-3) var(--ease-out);
+  -webkit-user-drag: none; user-select: none;
+}
+.card__tag {
+  position: absolute; top: 12px; left: 12px;
+  font-size: var(--fs-xs); font-weight: 700; color: var(--cat);
+  background: rgba(255,255,255,.88); padding: 5px 10px; border-radius: var(--r-pill);
+}
+.card__body { display: flex; flex-direction: column; gap: 6px; padding: 14px 8px 6px; flex: 1; }
+.card__name { font-family: var(--font-display); font-weight: 700; font-size: 1.25rem; line-height: 1.15; letter-spacing: -0.02em; }
+.card__flavors { font-size: var(--fs-sm); color: var(--text-muted); line-height: 1.45; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; min-height: 2.9em; }
+.card__foot { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-top: auto; padding-top: 8px; }
+.card__pack { font-size: var(--fs-xs); font-weight: 700; color: var(--ink-700); background: var(--surface-alt); padding: 6px 10px; border-radius: var(--r-pill); }
+.card__go { width: 40px; height: 40px; border-radius: 50%; flex: none; display: grid; place-items: center; background: var(--surface-alt); transition: background-color var(--dur-2), color var(--dur-2), transform var(--dur-3) var(--ease-spring); }
+@media (hover: hover) and (pointer: fine) {
+  .card:hover { transform: translateY(-8px); box-shadow: var(--sh-3); border-color: transparent; }
+  .card:hover .card__img { --lift: -10px; --rot: -4deg; --scale: 1.08; }
+  .card:hover .card__go { background: var(--primary); color: var(--white); transform: rotate(-45deg); }
+}
+.card:focus-visible { outline-offset: 4px; border-radius: var(--r-xl); }
+
+/* Fallback when a product image fails to load */
+.is-missing { position: relative; }
+.is-missing::after {
+  content: attr(data-initials); position: absolute; inset: 0; display: grid; place-items: center;
+  font-family: var(--font-display); font-weight: 800; font-size: 3rem; color: var(--cat); opacity: .55;
+}
+
+/* ==========================================================================
+   7. PRODUCT MODAL (centred dialog)
+   ========================================================================== */
+.modal {
+  position: fixed; inset: 0; margin: auto;
+  width: min(980px, calc(100% - 32px)); height: fit-content;
+  max-width: none; max-height: none;
+  padding: 0; border: 0; background: transparent; color: var(--text); overflow: visible;
+}
+.modal::backdrop { background: rgba(33, 17, 12, .62); -webkit-backdrop-filter: blur(6px); backdrop-filter: blur(6px); animation: fadeIn var(--dur-3) var(--ease-out); }
+.modal.is-closing::backdrop { animation: fadeOut var(--dur-2) ease-in forwards; }
+.modal__panel {
+  display: grid; grid-template-columns: 1fr 1.05fr; grid-template-rows: 100%;
+  height: min(620px, 86vh); height: min(620px, 86dvh);
+  background: var(--surface); border-radius: var(--r-xl); overflow: hidden; box-shadow: var(--sh-3);
+  animation: modalIn var(--dur-3) var(--ease-out);
+}
+.modal.is-closing .modal__panel { animation: modalOut var(--dur-2) ease-in forwards; }
+@keyframes modalIn { from { opacity: 0; transform: translateY(28px) scale(.95); } }
+@keyframes modalOut { to { opacity: 0; transform: translateY(16px) scale(.97); } }
+@keyframes fadeIn { from { opacity: 0; } }
+@keyframes fadeOut { to { opacity: 0; } }
+
+.modal__close {
+  position: absolute; top: 14px; right: 14px; z-index: 3;
+  width: 46px; height: 46px; border-radius: 50%; border: 0; cursor: pointer;
+  background: var(--surface); box-shadow: var(--sh-2); display: grid; place-items: center;
+  transition: transform var(--dur-2) var(--ease-out), background-color var(--dur-2), color var(--dur-2);
+}
+@media (hover: hover) { .modal__close:hover { transform: rotate(90deg); background: var(--primary); color: var(--white); } }
+
+.modal__media {
+  position: relative; display: grid; place-items: center; overflow: hidden;
+  background: radial-gradient(circle at 50% 58%, var(--tint-2) 0%, var(--tint) 68%);
+}
+.modal__media::before { content: ''; position: absolute; width: 64%; aspect-ratio: 1; border-radius: 50%; background: rgba(255,255,255,.45); }
+.modal__img { position: relative; width: 76%; height: 76%; object-fit: contain; filter: drop-shadow(0 22px 26px rgba(33,17,12,.28)); animation: float 5s ease-in-out infinite; user-select: none; }
+@keyframes float { 50% { translate: 0 -10px; } }
+.modal__tag { position: absolute; top: 18px; left: 18px; z-index: 1; font-size: var(--fs-xs); font-weight: 700; color: var(--cat); background: rgba(255,255,255,.9); padding: 6px 12px; border-radius: var(--r-pill); }
+
+.modal__body { display: flex; flex-direction: column; min-height: 0; }
+.modal__content { flex: 1; min-height: 0; overflow-y: auto; overscroll-behavior: contain; padding: clamp(24px, 3.4vw, 44px); padding-right: clamp(56px, 6vw, 72px); display: flex; flex-direction: column; gap: var(--s-5); }
+.modal__cat { font-size: var(--fs-sm); font-weight: 700; color: var(--cat); display: flex; gap: 8px; flex-wrap: wrap; }
+.modal__title { font-size: clamp(1.8rem, 1.3rem + 1.8vw, 2.6rem); margin-top: -12px; }
+.modal__desc { color: var(--ink-700); font-size: var(--fs-lg); line-height: 1.6; }
+.modal__label { font-family: var(--font-body); font-size: var(--fs-sm); font-weight: 700; color: var(--text-muted); letter-spacing: 0; margin-bottom: 10px; }
+.chips { list-style: none; display: flex; flex-wrap: wrap; gap: 8px; }
+.chips li { padding: 8px 14px; border-radius: var(--r-pill); background: var(--surface-alt); font-size: var(--fs-sm); font-weight: 600; }
+.chips--tint li { background: var(--tint); color: var(--ink-900); }
+.modal__ing { font-size: var(--fs-sm); color: var(--ink-700); line-height: 1.7; }
+
+.modal__nav { display: flex; align-items: center; justify-content: space-between; gap: var(--s-3); padding: 14px clamp(16px, 2.4vw, 28px); border-top: 1px solid var(--border); background: var(--surface); }
+.modal__step { display: flex; align-items: center; gap: 10px; min-height: 52px; padding: 6px 12px; border: 0; background: transparent; border-radius: var(--r-md); cursor: pointer; text-align: left; max-width: 42%; transition: background-color var(--dur-2); }
+.modal__step--next { text-align: right; flex-direction: row; }
+.modal__step span { display: flex; flex-direction: column; min-width: 0; }
+.modal__step small { font-size: var(--fs-xs); color: var(--text-muted); }
+.modal__step b { font-size: var(--fs-sm); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.modal__step svg { flex: none; }
+@media (hover: hover) { .modal__step:hover { background: var(--surface-alt); } }
+.modal__counter { font-size: var(--fs-sm); font-weight: 700; color: var(--text-muted); font-variant-numeric: tabular-nums; }
+
+.is-swap-next { animation: swapNext var(--dur-3) var(--ease-out); }
+.is-swap-prev { animation: swapPrev var(--dur-3) var(--ease-out); }
+@keyframes swapNext { from { opacity: 0; transform: translateX(24px); } }
+@keyframes swapPrev { from { opacity: 0; transform: translateX(-24px); } }
+
+/* ==========================================================================
+   8. HERITAGE TIMELINE
+   ========================================================================== */
+.heritage {
+  color: var(--white); padding-block: var(--section-y);
+  background:
+    radial-gradient(circle at 1px 1px, rgba(255,255,255,.07) 1px, transparent 0) 0 0 / 22px 22px,
+    linear-gradient(160deg, var(--red-700), var(--red-900));
+}
+.heritage .kicker { color: var(--yellow-400); }
+.heritage .section-lede { color: rgba(255,255,255,.78); }
+.timeline { list-style: none; display: grid; grid-template-columns: repeat(4, 1fr); gap: var(--s-6); margin-top: var(--s-8); position: relative; }
+.timeline::before { content: ''; position: absolute; top: 28px; left: 28px; right: 0; height: 2px; background: linear-gradient(90deg, var(--yellow-400), rgba(255,199,44,.15)); }
+.step { position: relative; padding-top: 84px; }
+.step__dot {
+  position: absolute; top: 0; left: 0; width: 56px; height: 56px; border-radius: 50%;
+  background: var(--yellow-400); color: var(--red-900); display: grid; place-items: center;
+  font-family: var(--font-display); font-weight: 800; font-size: 1.3rem;
+  box-shadow: 0 0 0 8px var(--red-700);
+}
+.step__when { font-size: var(--fs-sm); font-weight: 700; color: var(--yellow-300); }
+.step h3 { font-size: var(--fs-xl); margin-top: 4px; }
+.step p { color: rgba(255,255,255,.8); font-size: var(--fs-sm); line-height: 1.7; margin-top: var(--s-3); }
+
+/* ==========================================================================
+   9. SISTER CONCERNS + EXPORT CTA
+   ========================================================================== */
+.group { padding-block: var(--section-y); }
+.group__grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: var(--s-5); margin-top: var(--s-7); }
+.org { background: var(--surface); border: 1px solid var(--border); border-radius: var(--r-lg); padding: var(--s-6) var(--s-5); display: flex; flex-direction: column; gap: var(--s-3); }
+.org__mark { width: 52px; height: 52px; border-radius: var(--r-md); display: grid; place-items: center; font-family: var(--font-display); font-weight: 800; font-size: 1.1rem; color: var(--white); }
+.org h3 { font-size: var(--fs-xl); }
+.org__meta { font-size: var(--fs-sm); font-weight: 700; color: var(--primary); }
+.org p { font-size: var(--fs-sm); color: var(--text-muted); line-height: 1.65; }
+
+.export { padding-bottom: var(--section-y); }
+.export__card {
+  position: relative; overflow: hidden; border-radius: var(--r-xl);
+  background: var(--yellow-400); color: var(--red-900);
+  padding: clamp(32px, 5vw, 64px); display: grid; grid-template-columns: 1.4fr auto; gap: var(--s-6); align-items: center;
+}
+.export__card::after { content: ''; position: absolute; right: -80px; top: -80px; width: 280px; aspect-ratio: 1; border-radius: 50%; background: repeating-conic-gradient(rgba(214,32,42,.14) 0 8deg, transparent 8deg 20deg); }
+.export__card h2 { font-size: var(--fs-3xl); position: relative; z-index: 1; }
+.export__card p { margin-top: var(--s-3); max-width: 52ch; font-size: var(--fs-lg); color: var(--red-700); position: relative; z-index: 1; }
+.export__card .btn { position: relative; z-index: 1; }
+
+/* ==========================================================================
+   10. CONTACT
+   ========================================================================== */
+.contact { padding-block: var(--section-y); background: var(--surface-alt); }
+.contact__grid { display: grid; grid-template-columns: .9fr 1.1fr; gap: clamp(32px, 5vw, 72px); align-items: start; }
+.info { display: grid; gap: var(--s-3); margin-top: var(--s-6); }
+.info__item { display: flex; gap: var(--s-4); padding: var(--s-4); border-radius: var(--r-md); background: var(--surface); border: 1px solid var(--border); }
+.info__icon { width: 44px; height: 44px; border-radius: var(--r-sm); flex: none; display: grid; place-items: center; background: var(--tint, #FFE0D6); color: var(--primary); }
+.info__item h3 { font-family: var(--font-body); font-size: var(--fs-sm); font-weight: 700; color: var(--text-muted); letter-spacing: 0; }
+.info__item p, .info__item a { font-size: var(--fs-md); line-height: 1.55; overflow-wrap: anywhere; }
+.info__item a { font-weight: 700; text-decoration: none; }
+@media (hover: hover) { .info__item a:hover { color: var(--primary); } }
+.info__note { font-size: var(--fs-sm); color: var(--text-muted); }
+
+.form { background: var(--surface); border-radius: var(--r-xl); padding: clamp(24px, 4vw, 44px); box-shadow: var(--sh-2); display: grid; gap: var(--s-4); }
+.form h3 { font-size: var(--fs-2xl); }
+.form__row { display: grid; grid-template-columns: 1fr 1fr; gap: var(--s-4); }
+.field { display: grid; gap: 6px; }
+.field label { font-size: var(--fs-sm); font-weight: 700; }
+.field input, .field select, .field textarea {
+  width: 100%; min-height: 50px; padding: 12px 16px; font: inherit; font-size: 16px;
+  border: 1.5px solid var(--border); border-radius: var(--r-md); background: var(--bg); color: var(--text);
+  transition: border-color var(--dur-2), box-shadow var(--dur-2);
+}
+.field textarea { min-height: 130px; resize: vertical; }
+.field input:focus, .field select:focus, .field textarea:focus { outline: none; border-color: var(--primary); box-shadow: 0 0 0 4px rgba(214,32,42,.14); }
+.field__error { display: none; font-size: var(--fs-xs); font-weight: 600; color: var(--red-600); }
+.field.has-error input, .field.has-error textarea { border-color: var(--red-600); }
+.field.has-error .field__error { display: block; }
+.form__status { font-size: var(--fs-sm); color: var(--text-muted); }
+.form__status.is-success { color: #16675F; font-weight: 700; }
+
+/* ==========================================================================
+   11. FOOTER + BACK TO TOP
+   ========================================================================== */
+.footer { background: var(--red-900); color: rgba(255,255,255,.82); padding: var(--s-8) 0 calc(var(--s-5) + env(safe-area-inset-bottom)); }
+.footer__grid { display: grid; grid-template-columns: 1.5fr 1fr 1fr 1fr; gap: var(--s-6); padding-bottom: var(--s-7); border-bottom: 1px solid rgba(255,255,255,.14); }
+.footer .logo { color: var(--white); }
+.footer__about { margin-top: var(--s-4); max-width: 34ch; font-size: var(--fs-sm); }
+.footer h4 { font-family: var(--font-body); font-size: var(--fs-sm); font-weight: 700; color: var(--yellow-400); letter-spacing: 0; margin-bottom: var(--s-4); }
+.footer ul { list-style: none; display: grid; gap: 10px; }
+.footer ul a { text-decoration: none; font-size: var(--fs-sm); }
+@media (hover: hover) { .footer ul a:hover { color: var(--white); text-decoration: underline; text-underline-offset: 3px; } }
+.footer__bottom { display: flex; justify-content: space-between; align-items: center; gap: var(--s-4); flex-wrap: wrap; padding-top: var(--s-5); font-size: var(--fs-sm); }
+.social { display: flex; gap: 10px; }
+.social a { width: 42px; height: 42px; border-radius: 50%; display: grid; place-items: center; background: rgba(255,255,255,.1); transition: background-color var(--dur-2), color var(--dur-2); }
+@media (hover: hover) { .social a:hover { background: var(--yellow-400); color: var(--red-900); } }
+
+.to-top {
+  position: fixed; right: max(16px, env(safe-area-inset-right)); bottom: max(16px, env(safe-area-inset-bottom)); z-index: var(--z-fab);
+  width: 52px; height: 52px; border-radius: 50%; border: 0; cursor: pointer;
+  background: var(--ink-900); color: var(--white); box-shadow: var(--sh-2);
+  display: grid; place-items: center;
+  opacity: 0; translate: 0 16px; pointer-events: none;
+  transition: opacity var(--dur-2), translate var(--dur-3) var(--ease-out), background-color var(--dur-2);
+}
+.to-top.is-visible { opacity: 1; translate: 0 0; pointer-events: auto; }
+@media (hover: hover) { .to-top:hover { background: var(--primary); } }
+
+/* Section reveal (one gentle treatment, used sparingly) */
+[data-reveal] { opacity: 0; translate: 0 24px; transition: opacity var(--dur-4) var(--ease-out), translate var(--dur-4) var(--ease-out); }
+[data-reveal].is-in { opacity: 1; translate: 0 0; }
+
+/* ==========================================================================
+   12. RESPONSIVE
+   ========================================================================== */
+@media (max-width: 1100px) {
+  .group__grid { grid-template-columns: repeat(2, 1fr); }
+  .footer__grid { grid-template-columns: 1fr 1fr; }
+}
+@media (max-width: 980px) {
+  .nav { display: none; }
+  .burger { display: block; }
+  .hero__grid { grid-template-columns: 1fr; }
+  .stage { max-width: 460px; width: 92%; }
+  .timeline { grid-template-columns: 1fr 1fr; row-gap: var(--s-7); }
+  .timeline::before { display: none; }
+  .contact__grid { grid-template-columns: 1fr; }
+  .export__card { grid-template-columns: 1fr; }
+}
+@media (max-width: 760px) {
+  :root { --header-h: 64px; }
+  .logo__mark { width: 40px; height: 40px; font-size: .95rem; }
+  .logo__name { font-size: 1.05rem; }
+  .products__head { grid-template-columns: 1fr; }
+  .cat__head { flex-direction: column; align-items: stretch; }
+  .cat__controls { justify-content: space-between; }
+  .cat__count { margin-right: auto; }
+
+  /* Modal becomes a single scrolling column, still centred */
+  .modal { width: calc(100% - 24px); }
+  .modal__panel {
+    display: block; height: auto;
+    max-height: calc(100vh - 32px); max-height: calc(100dvh - 32px);
+    overflow-y: auto; overscroll-behavior: contain;
+  }
+  .modal__media { height: clamp(220px, 38dvh, 320px); }
+  .modal__body { display: block; }
+  .modal__content { overflow: visible; padding: 24px 20px 20px; }
+  .modal__nav { position: sticky; bottom: 0; padding: 10px 12px; }
+  .modal__close { top: 10px; right: 10px; }
+}
+@media (max-width: 640px) {
+  :root { --card-w: min(70vw, 272px); }
+  .header .btn--header { display: none; }
+  .hero__ctas .btn { flex: 1 1 100%; }
+  .hero__facts { display: grid; grid-template-columns: 1fr 1fr; }
+  .stage { width: 100%; }
+  .timeline { grid-template-columns: 1fr; }
+  .timeline::before { display: block; top: 0; bottom: 0; left: 27px; right: auto; width: 2px; height: auto; background: linear-gradient(180deg, var(--yellow-400), rgba(255,199,44,.15)); }
+  .step { padding: 0 0 0 80px; min-height: 56px; }
+  .group__grid { grid-template-columns: 1fr; }
+  .form__row { grid-template-columns: 1fr; }
+  .footer__grid { grid-template-columns: 1fr; }
+  .footer__bottom { flex-direction: column; align-items: flex-start; }
+  .carousel__hint { display: none; }
+  .modal__step small { display: none; }
+}
+@media (max-width: 380px) {
+  :root { --card-w: 78vw; }
+  .logo__sub { display: none; }
+  .icon-btn { width: 44px; height: 44px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; scroll-behavior: auto !important; }
+  .card { opacity: 1; }
+  [data-reveal] { opacity: 1; translate: none; }
+  .ticker__track { animation: none; }
+}
+</style>
+</head>
+
+<body>
+<a class="skip-link" href="#products">Skip to products</a>
+
+<!-- ============================== HEADER ============================== -->
+<header class="header" id="header">
+  <div class="container header__inner">
+    <a href="#top" class="logo" aria-label="Bombay Sweets home">
+      <span class="logo__mark" aria-hidden="true">BS</span>
+      <span class="logo__text">
+        <span class="logo__name">Bombay Sweets</span>
+        <span class="logo__sub">&amp; Co. Ltd., since 1948</span>
+      </span>
+    </a>
+    <nav class="nav" aria-label="Primary">
+      <a href="#products" data-nav="products">Products</a>
+      <a href="#heritage" data-nav="heritage">Our story</a>
+      <a href="#group" data-nav="group">Group companies</a>
+      <a href="#export" data-nav="export">Export</a>
+      <a href="#contact" data-nav="contact">Contact</a>
+    </nav>
+    <div class="header__actions">
+      <a href="#contact" class="btn btn--sm btn--header">Get in touch</a>
+      <button class="burger" id="burger" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="drawer"><span></span></button>
+    </div>
+  </div>
+</header>
+
+<!-- Mobile drawer -->
+<div class="drawer" id="drawer" aria-hidden="true">
+  <div class="drawer__scrim" data-drawer-close></div>
+  <div class="drawer__panel" role="dialog" aria-modal="true" aria-label="Menu">
+    <div class="drawer__top">
+      <a href="#top" class="logo" data-drawer-link><span class="logo__mark" aria-hidden="true">BS</span><span class="logo__name">Bombay Sweets</span></a>
+      <button class="drawer__close" type="button" data-drawer-close aria-label="Close menu">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg>
+      </button>
+    </div>
+    <nav class="drawer__nav" aria-label="Mobile">
+      <a href="#products" data-drawer-link>Products</a>
+      <a href="#heritage" data-drawer-link>Our story</a>
+      <a href="#group" data-drawer-link>Group companies</a>
+      <a href="#export" data-drawer-link>Export</a>
+      <a href="#contact" data-drawer-link>Contact</a>
+    </nav>
+    <div>
+      <p class="drawer__label">Jump to a category</p>
+      <div class="drawer__cats" id="drawer-cats"></div>
+    </div>
+    <div class="drawer__contact">
+      <span>Call the head office</span>
+      <a href="tel:+8809613000666">0961-3000 666</a>
+      <a href="mailto:info@bombaysweetsbd.com">info@bombaysweetsbd.com</a>
+    </div>
+  </div>
+</div>
+
+<main id="top">
+  <!-- ============================== HERO ============================== -->
+  <section class="hero" aria-labelledby="hero-title">
+    <div class="container hero__grid">
+      <div class="hero__copy">
+        <p class="hero__badge"><b>Est. 1948</b> Nawabpur, Old Dhaka</p>
+        <h1 class="hero__title" id="hero-title">Bangladesh has been snacking on us since 1948.</h1>
+        <p class="hero__bn" lang="bn">চানাচুর থেকে চিপস, ঘরে ঘরে বোম্বে সুইটস</p>
+        <p class="hero__lede">Chips, chanachur, JUCY drinks, spices, frozen food and pasta, made in our own factories in Dhaka and Narayanganj.</p>
+        <div class="hero__ctas">
+          <a href="#products" class="btn btn--yellow">Browse all 41 products</a>
+          <a href="#heritage" class="btn btn--outline-light">Read our story</a>
+        </div>
+        <div class="hero__facts">
+          <div><strong>6</strong><span>product families</span></div>
+          <div><strong>41</strong><span>products on shelf</span></div>
+          <div><strong>2</strong><span>factories</span></div>
+          <div><strong>4</strong><span>group companies</span></div>
+        </div>
+      </div>
+
+      <div class="stage" id="stage" aria-hidden="true">
+        <div class="stage__sun"></div>
+        <div class="stage__disc"></div>
+        <figure class="tile" data-theme="chips" data-depth="1.6" style="--w:42%;--r:-8deg;--delay:.1s;top:3%;left:1%">
+          <div class="tile__media" data-initials="AL"><img src="images/products/alooz.png" alt="" draggable="false"></div>
+          <figcaption><span>Alooz</span><span>Chips</span></figcaption>
+        </figure>
+        <figure class="tile" data-theme="chanachur" data-depth="1.1" style="--w:38%;--r:7deg;--delay:.25s;top:0;right:3%">
+          <div class="tile__media" data-initials="BM"><img src="images/products/Bombay-Mix.png" alt="" draggable="false"></div>
+          <figcaption><span>Bombay Mix</span><span>Chanachur</span></figcaption>
+        </figure>
+        <figure class="tile" data-theme="beverages" data-depth="1.9" style="--w:34%;--r:-5deg;--delay:.4s;bottom:1%;right:8%">
+          <div class="tile__media" data-initials="JU"><img src="images/products/Mango-Fruit-Pack.png" alt="" draggable="false"></div>
+          <figcaption><span>JUCY Mango</span><span>Drinks</span></figcaption>
+        </figure>
+        <figure class="tile" data-theme="spices" data-depth="1.3" style="--w:31%;--r:6deg;--delay:.55s;bottom:5%;left:11%">
+          <div class="tile__media" data-initials="BI"><img src="images/products/Biryani-Masala.png" alt="" draggable="false"></div>
+          <figcaption><span>Biryani Masala</span><span>Spices</span></figcaption>
+        </figure>
+      </div>
+    </div>
+    <svg class="hero__wave" viewBox="0 0 1440 110" preserveAspectRatio="none" aria-hidden="true"><path d="M0 60 C 240 112 480 8 720 48 C 960 88 1200 20 1440 64 L1440 110 L0 110 Z"/></svg>
+  </section>
+
+  <div class="ticker" aria-hidden="true"><div class="ticker__track" id="ticker"></div></div>
+
+  <!-- ============================== PRODUCTS ============================== -->
+  <section class="products" id="products" aria-labelledby="products-title">
+    <div class="container products__head" data-reveal>
+      <div>
+        <p class="kicker">Our range</p>
+        <h2 class="section-title" id="products-title">Six families, forty-one favourites</h2>
+        <p class="section-lede">Open any pack to see its flavours, pack sizes and ingredients.</p>
+      </div>
+    </div>
+    <div class="tabs" id="tabs">
+      <div class="tabs__scroller" id="tabs-scroller">
+        <nav class="tabs__inner" id="tabs-inner" aria-label="Product categories"></nav>
+      </div>
+    </div>
+    <div id="catalog"></div>
+  </section>
+
+  <!-- ============================== HERITAGE ============================== -->
+  <section class="heritage" id="heritage" aria-labelledby="heritage-title">
+    <div class="container">
+      <div data-reveal>
+        <p class="kicker">Our story</p>
+        <h2 class="section-title" id="heritage-title">From a sweets counter in Nawabpur to two factories</h2>
+        <p class="section-lede">Everything on the shelf today still traces back to a cottage kitchen in Old Dhaka.</p>
+      </div>
+      <ol class="timeline">
+        <li class="step" data-reveal>
+          <span class="step__dot" aria-hidden="true">1</span>
+          <p class="step__when">1948</p>
+          <h3>A sweets counter</h3>
+          <p>Our founder had a sweet tooth. Bombay Sweets began as a small cottage factory with a shop in Nawabpur, selling mishti alongside chanachur, our flagship product from day one.</p>
+        </li>
+        <li class="step" data-reveal>
+          <span class="step__dot" aria-hidden="true">2</span>
+          <p class="step__when">After 1971</p>
+          <h3>The range grows</h3>
+          <p>Outlets opened in Baitul Mukarram and New Market. After independence came biscuits, dry cake, toast and orange, lemon and pineapple squash, made in Captain Bazar, Bonogram, Rankin Street and Fakirapul.</p>
+        </li>
+        <li class="step" data-reveal>
+          <span class="step__dot" aria-hidden="true">3</span>
+          <p class="step__when">Today</p>
+          <h3>Two factories</h3>
+          <p>We now make every line in Dhaka and Narayanganj. Tricepack Ltd. makes our packaging and Bombay Agro Ltd. grows and stores raw materials, so quality stays in-house.</p>
+        </li>
+        <li class="step" data-reveal>
+          <span class="step__dot" aria-hidden="true">4</span>
+          <p class="step__when">Next</p>
+          <h3>Wider reach</h3>
+          <p>We keep developing new products and growing exports, so a Bombay Sweets pack is never far away.</p>
+        </li>
+      </ol>
+    </div>
+  </section>
+
+  <!-- ============================== GROUP COMPANIES ============================== -->
+  <section class="group" id="group" aria-labelledby="group-title">
+    <div class="container">
+      <div data-reveal>
+        <p class="kicker">Group companies</p>
+        <h2 class="section-title" id="group-title">The companies behind every pack</h2>
+        <p class="section-lede">Each sister company handles one part of getting a fresh pack onto the shelf.</p>
+      </div>
+      <div class="group__grid">
+        <article class="org" data-reveal>
+          <span class="org__mark" style="background:#16675F">BA</span>
+          <h3>Bombay Agro Ltd.</h3>
+          <p class="org__meta">Raw materials</p>
+          <p>Grows and stores the crops our factories use, from its base in northern Bangladesh.</p>
+        </article>
+        <article class="org" data-reveal>
+          <span class="org__mark" style="background:var(--red-500)">TP</span>
+          <h3>Tricepack Ltd.</h3>
+          <p class="org__meta">Packaging, since 1998</p>
+          <p>Makes the flexible packaging that keeps our food and drinks fresh, for local and export markets.</p>
+        </article>
+        <article class="org" data-reveal>
+          <span class="org__mark" style="background:var(--yellow-500);color:var(--red-900)">KD</span>
+          <h3>Kuliarchar Dairy Complex</h3>
+          <p class="org__meta">Dairy, since 1983</p>
+          <p>Makes cheese in Kishoreganj district, one of the region's main milk-producing areas.</p>
+        </article>
+        <article class="org" data-reveal>
+          <span class="org__mark" style="background:var(--red-700)">TK</span>
+          <h3>TAKDHUM Limited</h3>
+          <p class="org__meta">Education</p>
+          <p>Online video classes teaching art to children and young adults, on any laptop, tablet or phone.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================== EXPORT CTA ============================== -->
+  <section class="export" id="export" aria-labelledby="export-title">
+    <div class="container">
+      <div class="export__card" data-reveal>
+        <div>
+          <h2 id="export-title">Want to stock Bombay Sweets?</h2>
+          <p>Distributors, retailers and export partners can reach our sales team directly. Tell us your market and the products you're interested in.</p>
+        </div>
+        <a href="#contact" class="btn btn--primary" data-topic="Distributor or export enquiry">Contact the sales team</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================== CONTACT ============================== -->
+  <section class="contact" id="contact" aria-labelledby="contact-title">
+    <div class="container contact__grid">
+      <div data-reveal>
+        <p class="kicker">Contact</p>
+        <h2 class="section-title" id="contact-title">Talk to us</h2>
+        <p class="section-lede">Questions about a product, an order or a job? Send a message and the right team will reply.</p>
+        <div class="info">
+          <div class="info__item">
+            <span class="info__icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s-7-6.2-7-11.5A7 7 0 0 1 19 9.5C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg></span>
+            <div>
+              <h3>Head office</h3>
+              <p>KA-63, Kuratoli, Khilkhet, Dhaka-1229, Bangladesh</p>
+              <p class="info__note">Opposite Bashundhara Convention Center, Kuril Bishwa Road, 300 ft. Highway</p>
+            </div>
+          </div>
+          <div class="info__item">
+            <span class="info__icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 1.9.7 2.8a2 2 0 0 1-.5 2.1L8 9.9a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.8.7a2 2 0 0 1 1.7 2z"/></svg></span>
+            <div>
+              <h3>Phone</h3>
+              <p><a href="tel:+8809613000666">0961-3000 666</a>, <a href="tel:+8801713659838">0171-3659 838</a></p>
+              <p><a href="tel:+8801714016518">0171-4016 518</a>, <a href="tel:+8801714016519">0171-4016 519</a></p>
+              <p class="info__note">PABX 8411592 to 8411595, 8411599. Fax 88028411589</p>
+            </div>
+          </div>
+          <div class="info__item">
+            <span class="info__icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></svg></span>
+            <div>
+              <h3>Email</h3>
+              <p><a href="mailto:info@bombaysweetsbd.com">info@bombaysweetsbd.com</a></p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <form class="form" id="contact-form" novalidate data-reveal>
+        <h3>Send a message</h3>
+        <div class="form__row">
+          <div class="field">
+            <label for="f-name">Full name</label>
+            <input id="f-name" name="name" type="text" autocomplete="name" required>
+            <span class="field__error">Enter your name.</span>
+          </div>
+          <div class="field">
+            <label for="f-phone">Phone (optional)</label>
+            <input id="f-phone" name="phone" type="tel" autocomplete="tel" inputmode="tel" placeholder="01XXX-XXXXXX">
+          </div>
+        </div>
+        <div class="field">
+          <label for="f-email">Email</label>
+          <input id="f-email" name="email" type="email" autocomplete="email" required>
+          <span class="field__error">Enter an email address like name@example.com.</span>
+        </div>
+        <div class="field">
+          <label for="f-topic">Topic</label>
+          <select id="f-topic" name="topic">
+            <option>General enquiry</option>
+            <option>Distributor or export enquiry</option>
+            <option>Product feedback</option>
+            <option>Careers</option>
+          </select>
+        </div>
+        <div class="field">
+          <label for="f-message">Message</label>
+          <textarea id="f-message" name="message" required></textarea>
+          <span class="field__error">Write a short message so we know how to help.</span>
+        </div>
+        <button type="submit" class="btn btn--primary">Send message</button>
+        <p class="form__status" id="form-status" role="status">We usually reply within two working days.</p>
+      </form>
+    </div>
+  </section>
+</main>
+
+<!-- ============================== FOOTER ============================== -->
+<footer class="footer">
+  <div class="container">
+    <div class="footer__grid">
+      <div>
+        <a href="#top" class="logo"><span class="logo__mark" aria-hidden="true">BS</span><span class="logo__text"><span class="logo__name">Bombay Sweets</span><span class="logo__sub">&amp; Co. Ltd.</span></span></a>
+        <p class="footer__about">Chips, chanachur, beverages, spices, frozen food and pasta, made in Dhaka since 1948.</p>
+      </div>
+      <div>
+        <h4>Products</h4>
+        <ul id="footer-cats"></ul>
+      </div>
+      <div>
+        <h4>Company</h4>
+        <ul>
+          <li><a href="#heritage">Our story</a></li>
+          <li><a href="#group">Group companies</a></li>
+          <li><a href="#export">Export</a></li>
+          <li><a href="#contact">Contact</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Follow us</h4>
+        <ul>
+          <li><a href="https://www.facebook.com/bombaysweetsbd" target="_blank" rel="noopener">Facebook</a></li>
+          <li><a href="https://www.youtube.com/channel/UC4YkbvccBHeAXkDlgE3aOQw" target="_blank" rel="noopener">YouTube</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer__bottom">
+      <small>© 2026 Bombay Sweets &amp; Co. Ltd. All rights reserved.</small>
+      <div class="social">
+        <a href="https://www.facebook.com/bombaysweetsbd" target="_blank" rel="noopener" aria-label="Bombay Sweets on Facebook"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M14 8h3V4h-3a5 5 0 0 0-5 5v2H7v4h2v7h4v-7h3l1-4h-4V9a1 1 0 0 1 1-1z"/></svg></a>
+        <a href="https://www.youtube.com/channel/UC4YkbvccBHeAXkDlgE3aOQw" target="_blank" rel="noopener" aria-label="Bombay Sweets on YouTube"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M22 8.2a3 3 0 0 0-2.1-2.1C18 5.6 12 5.6 12 5.6s-6 0-7.9.5A3 3 0 0 0 2 8.2 31 31 0 0 0 1.6 12 31 31 0 0 0 2 15.8a3 3 0 0 0 2.1 2.1c1.9.5 7.9.5 7.9.5s6 0 7.9-.5a3 3 0 0 0 2.1-2.1 31 31 0 0 0 .4-3.8 31 31 0 0 0-.4-3.8zM10 15V9l5.2 3z"/></svg></a>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<button class="to-top" id="to-top" type="button" aria-label="Back to top">
+  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 19V5M6 11l6-6 6 6"/></svg>
+</button>
+
+<!-- ============================== PRODUCT MODAL ============================== -->
+<dialog class="modal" id="product-modal" aria-labelledby="modal-title" aria-describedby="modal-desc">
+  <button class="modal__close" type="button" data-modal-close aria-label="Close product details">
+    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg>
+  </button>
+  <div class="modal__panel" id="modal-panel">
+    <div class="modal__media" id="modal-media">
+      <span class="modal__tag" id="modal-tag"></span>
+      <img class="modal__img" id="modal-img" alt="" draggable="false">
+    </div>
+    <div class="modal__body">
+      <div class="modal__content" id="modal-content">
+        <p class="modal__cat" id="modal-cat"></p>
+        <h2 class="modal__title" id="modal-title"></h2>
+        <p class="modal__desc" id="modal-desc"></p>
+        <div><h3 class="modal__label">Flavours</h3><ul class="chips chips--tint" id="modal-flavors"></ul></div>
+        <div><h3 class="modal__label">Pack sizes</h3><ul class="chips" id="modal-pack"></ul></div>
+        <div id="modal-ing-block"><h3 class="modal__label">Ingredients</h3><p class="modal__ing" id="modal-ing"></p></div>
+      </div>
+      <div class="modal__nav">
+        <button class="modal__step" type="button" data-step="-1" aria-label="Previous product">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M15 18l-6-6 6-6"/></svg>
+          <span><small>Previous</small><b id="modal-prev-name"></b></span>
+        </button>
+        <span class="modal__counter" id="modal-counter" aria-live="polite"></span>
+        <button class="modal__step modal__step--next" type="button" data-step="1" aria-label="Next product">
+          <span><small>Next</small><b id="modal-next-name"></b></span>
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l6 6-6 6"/></svg>
+        </button>
+      </div>
+    </div>
+  </div>
+</dialog>
+
+<script>
+/* ==========================================================================
+   PRODUCT DATA: single source of truth for all 41 products.
+   Sourced from the bombaysweetsbd.com catalogue. Shape per product:
+   { name, img, tag, desc, flavors, ingredients, pack }  ('—' = not published)
+   ========================================================================== */
+const PRODUCT_DATA = {
+    chips: {
+        title: 'Chips',
+        bn: 'চিপস',
+        colorVar: '--cat-chips',
+        intro: 'Potato, corn, wheat and rice-based crisps in every shape the factory has tried — from the ring chip that started the category in Bangladesh in 1986 to the newer pasta-shaped tubes and shells.',
+        products: [
+            { name: 'Alooz', img: 'images/products/alooz.png', tag: 'Wavy potato', desc: 'A wavy-cut potato chip built for the newer, punchier flavour range.', flavors: 'Chilli Chatka, Magic Masala, Spanish Tomato, Sour Cream ’n’ Onion', ingredients: 'Potatoes, edible vegetable oil, spices and condiments.', pack: '25g, 60g' },
+            { name: 'Alooz Waves', img: 'images/products/aloo2z.png', tag: 'Wavy potato', desc: 'The same wavy potato base, styled around Bangladeshi street-food flavours.', flavors: 'B.B.Q, Chutney, Hot Sauce, Puchka', ingredients: 'Potatoes, edible vegetable oil, spices and condiments.', pack: '25g' },
+            { name: 'Potato Crackers', img: 'images/products/potato.png', tag: 'Flagship', desc: 'A light, crispy wheat-and-potato snack that has been the flagship product for decades.', flavors: 'Spicy Tomato', ingredients: 'Potato flakes, starch, wheat flour, refined vegetable oil and seasoning.', pack: '25g' },
+            { name: 'Mr. Twist', img: 'images/products/mrtwits.png', tag: 'Potato', desc: 'A twisty-shaped potato snack with a fine texture, popular with younger snackers.', flavors: 'Tomato Paprika', ingredients: 'Potato flakes, potato starch, refined vegetable oil and seasoning.', pack: '25g' },
+            { name: 'Bombay Sticks', img: 'images/products/bombay-sticks.png', tag: 'Wheat', desc: 'A straightforward wheat-based stick snack with a great spicy kick.', flavors: 'Classic spicy', ingredients: 'Wheat flour, starch, baking powder, food colour, vegetable oil and seasoning.', pack: '14g' },
+            { name: 'Ring Chips', img: 'images/products/ring-chps.png', tag: 'Since 1986', desc: 'The first crisp Bombay Sweets ever introduced in Bangladesh, still a shelf favourite.', flavors: 'Classic spicy', ingredients: 'Wheat flour, starch, baking powder, turmeric powder, vegetable oil and seasoning.', pack: '25g' },
+            { name: 'Chilli Chips Curl', img: 'images/products/CHILLI-CURLS.png', tag: 'Wheat curl', desc: 'A curl-shaped wheat chip built to carry heat across four chilli styles.', flavors: 'Green Chilli, Red Chilli, Jalapeño, Paprika', ingredients: 'Wheat flour, starch, baking powder, turmeric powder, vegetable oil and seasoning.', pack: '20g' },
+            { name: 'Chilli Chips Sticks', img: 'images/products/CHILLI-STICKS.png', tag: 'Wheat stick', desc: 'The stick-shaped sibling of the Chilli Chips Curl, same fiery flavour set.', flavors: 'Green Chilli, Red Chilli, Jalapeño, Paprika', ingredients: 'Wheat flour, starch, baking powder, turmeric powder, vegetable oil and seasoning.', pack: '20g' },
+            { name: 'Nachoz', img: 'images/products/NACHO-CHUTNEY.png', tag: 'Tortilla style', desc: 'Triangular tortilla-style chips made from corn, potato and rice, built to taste restaurant-style.', flavors: 'Spicy Nacho Cheese, Chutney & Lime', ingredients: 'Corn, rice, vegetable oil, potato granules, gram grits and seasoning.', pack: '30g' },
+            { name: 'Chip Star', img: 'images/products/chipsstar.png', tag: 'Multi-shape', desc: 'A range of shapes and flavours in one line, from cheesy balls to spicy potato sticks.', flavors: 'Cheese Ball, Onion Ring, Potato Sticks', ingredients: 'Corn meal, rice meal, edible oil, gram meal and seasoning.', pack: '20g' },
+            { name: 'Cheese Ball', img: 'images/products/CHIPSTAR-CHEESE-BALL.png', tag: 'Extruded corn', desc: 'An extruded corn-and-rice ball coated in rich cheese powder for a cheesy bite anytime.', flavors: 'Cheese', ingredients: 'Corn, rice, salt, vegetable oil, cheese powder and seasoning.', pack: '20g' },
+            { name: 'Chipstar Potato Sticks', img: 'images/products/CHIPSTAR-POTATO-STICKS.png', tag: 'Potato', desc: 'A stick-format potato snack carrying the wider Chip Star flavour range.', flavors: 'Spanish Tomato, Magic Masala, Chilli Chatka, Sour Cream ’n’ Onion', ingredients: 'Wheat flour, starch, baking powder, turmeric powder, vegetable oil and seasoning.', pack: '25g' },
+            { name: 'Pasta Chips Tubes', img: 'images/products/pastachips.png', tag: 'Pasta-shaped', desc: 'A tube-shaped chip inspired by Italian pasta shapes, part of the wider pasta chips family.', flavors: 'Nacho, Fuchka', ingredients: 'Potato flakes, potato starch, refined vegetable oil, salt and seasoning.', pack: '25g, 60g' },
+            { name: 'Pasta Chips Square Tubes', img: 'images/products/PASTA-CHIPS-BBQ.png', tag: 'Pasta-shaped', desc: 'The square-tube cut in the pasta chips range, built for a punchier bite.', flavors: 'Bar-B-Q, Spicy Ketchup', ingredients: 'Potato flakes, potato starch, refined vegetable oil, salt and seasoning.', pack: '20g' },
+            { name: 'Pasta Chips Shells', img: 'images/products/PASTA-CHIPS-CHUTNEY.png', tag: 'Pasta-shaped', desc: 'Shell-shaped pasta chips carrying two of the range’s core flavours.', flavors: 'Chaat, Chutney', ingredients: 'Potato flakes, potato starch, refined vegetable oil, salt and seasoning.', pack: '25g, 60g' },
+            { name: 'Pasta Chip Ring', img: 'images/products/PASTA-CHIPS-RING.png', tag: 'Pasta-shaped', desc: 'A ring-cut pasta chip rounding out the shape range.', flavors: 'Hot Sauce, Sour Cream ’n’ Onion', ingredients: 'Wheat flour, starch, baking powder, turmeric powder, vegetable oil and seasoning.', pack: '25g, 60g' },
+            { name: 'Pop-T-Corn', img: 'images/products/POP-T-CORN-CHOCO.png', tag: 'Puffed corn', desc: 'Freshly-popped corn taste built for the cineplex or the sofa.', flavors: 'Butter, Chocolate', ingredients: 'Corn, rice, vegetable oil and seasoning.', pack: '20g' },
+            { name: 'Korntos', img: 'images/products/korntos.png', tag: 'Puffed corn', desc: 'A compact puffed-corn snack, fried and spiced for a rich flavour profile.', flavors: 'Chutney, Hot Chilli, Spicy Cheese, Tangy Tomato', ingredients: 'Corn, rice, gram, vegetable oil, spices and seasoning.', pack: '20g' },
+        ]
+    },
+    chanachur: {
+        title: 'Chanachur / Namkeen',
+        bn: 'চানাচুর',
+        colorVar: '--cat-chanachur',
+        intro: 'Our flagship category since 1948 — ethnic savoury mixes of chickpea flour, lentils, peanuts and rice flakes, spiced in styles from a mild classic mix to tandoori and smoky barbeque.',
+        products: [
+            { name: 'BBQ', img: 'images/products/BBQ.png', tag: 'Smokey', desc: 'A barbeque-flavoured chanachur with a unique, trendy smokey note.', flavors: 'Classic', ingredients: 'Chickpea flour, rice flakes, peanuts, palm oil, lentils, split chickpeas, spices, red chilli powder, onion powder, salt, citric acid and natural flavours.', pack: '35g, 150g' },
+            { name: 'Bombay Mix', img: 'images/products/Bombay-Mix.png', tag: 'Sweet & spicy', desc: 'A sweet-and-spicy nibble mix built to sit alongside party drinks.', flavors: 'Classic', ingredients: 'Chickpea flour, peanuts, rice flakes, vegetable oil, spices, salt, sugar, citric acid, red chilli powder, turmeric powder, tomato powder, curry leaves.', pack: '30g, 200g' },
+            { name: 'Dalmoth', img: 'images/products/Dalmoth.png', tag: 'Lentil mix', desc: 'A savoury mix built around nutritional green lentils, with potato crisps folded in.', flavors: 'Classic', ingredients: 'Chickpea flour, green lentils, potato powder, potato starch, potato granule, modified starch, vegetable oil, salt, citric acid, tomato powder, red chilli powder, turmeric powder.', pack: '200g, 300g' },
+            { name: 'Jhal Muri', img: 'images/products/Jhal-Muri.png', tag: 'Puffed rice', desc: 'Puffed rice, machine-puffed for extra crunch without sand or chemicals, mixed with fried peanuts — Bangladesh’s classic street mix.', flavors: 'Classic', ingredients: 'Rice, chana dal, peanuts, edible vegetable oil, chilli, turmeric, salt and seasoning.', pack: '40g' },
+            { name: 'Jhal', img: 'images/products/Jhal.png', tag: 'DesiMix', desc: 'A modern take pairing traditional namkeen with potato-based pellet snacks.', flavors: 'Green Chilli, Red Chilli', ingredients: 'Chickpea flour, rice flakes, palm oil, lentils, split chickpeas, potato flakes, potato starch, spices, red chilli powder, onion powder, salt, citric acid and natural flavours.', pack: '35g, 150g' },
+            { name: 'Normal', img: 'images/products/Normal.png', tag: 'Classic namkeen', desc: 'A traditional sub-continental namkeen with up to twelve items combined — fried, spiced and mixed for a sour-salty-spicy balance.', flavors: 'Classic', ingredients: 'Chickpea flour, peanuts, green beans, mung beans, lentils, split chickpeas, rice flakes, vegetable oil, spices, salt, citric acid, red chilli powder and turmeric powder.', pack: '20g, 50g, 85g, 150g, 300g, 650g' },
+            { name: 'Tandoori', img: 'images/products/tandoori.png', tag: 'Royal spice', desc: 'Inspired by tandoor cooking, the first chanachur of its kind in the category.', flavors: 'Classic', ingredients: 'Chickpea flour, rice flakes, peanuts, vegetable oil, salt, split chickpeas, lentils and seasoning.', pack: '30g, 65g, 150g, 300g, 500g' },
+        ]
+    },
+    beverages: {
+        title: 'Beverages',
+        bn: 'জুসি',
+        colorVar: '--cat-beverages',
+        intro: 'JUCY is our fruit drink line — real mango, orange, lemon and strawberry-lychee in a foil-and-straw pack, made without artificial sweeteners, colours or flavours.',
+        products: [
+            { name: 'Lemon Pack', img: 'images/products/Lemon-Pack.png', tag: 'JUCY', desc: 'A lemon-and-apple juice drink made without artificial sweeteners, colours or flavours.', flavors: 'Classic', ingredients: 'Lemon juice, refined sugar, apple juice, pectin, citric acid, trisodium citrate, sodium chloride, ascorbic acid, potassium sorbate, nature identical lemon flavor, treated water.', pack: '200ml' },
+            { name: 'Mango Fruit Pack', img: 'images/products/Mango-Fruit-Pack.png', tag: 'JUCY', desc: 'Real mango pulp in the classic JUCY foil pack, with no artificial sweeteners or colours.', flavors: 'Classic', ingredients: 'Mango pulp, refined sugar, xanthan gum, citric acid, trisodium citrate, beta carotene, ascorbic acid, potassium sorbate, nature identical mango flavor, treated water.', pack: '200ml' },
+            { name: 'Orange Pack', img: 'images/products/Orange-Pack.png', tag: 'JUCY', desc: 'Orange juice blended for a natural taste, free of artificial sweeteners or colours.', flavors: 'Classic', ingredients: 'Orange juice, refined sugar, pectin, citric acid, trisodium citrate, sodium chloride, beta carotene, ascorbic acid, potassium sorbate, nature identical orange flavor, treated water.', pack: '200ml' },
+            { name: 'Strawberry Licchi Pack', img: 'images/products/Strawberry-Licchi-Pack.png', tag: 'JUCY', desc: 'A strawberry-and-lychee blend on an apple juice base, with no artificial sweeteners or colours.', flavors: 'Classic', ingredients: 'Apple juice, refined sugar, pectin, citric acid, trisodium citrate, beta carotene, ascorbic acid, potassium sorbate, nature identical strawberry flavor, nature identical lychee flavor, treated water.', pack: '200ml' },
+        ]
+    },
+    spices: {
+        title: 'Spices',
+        bn: 'মসলা',
+        colorVar: '--cat-spices',
+        intro: 'Ready-mix masalas milled on modern equipment for consistent aroma and taste — the shortcut for a home-cooked curry, biryani or haleem.',
+        products: [
+            { name: 'Beef Curry Masala', img: 'images/products/Beef-Curry-Masala.png', tag: 'Ready mix', desc: 'A natural spice mix built for a classic beef curry, milled for consistent aroma and taste.', flavors: 'Classic', ingredients: '—', pack: '100g' },
+            { name: 'Biryani Masala', img: 'images/products/Biryani-Masala.png', tag: 'Ready mix', desc: 'A layered spice blend for home-cooked biryani.', flavors: 'Classic', ingredients: '—', pack: '40g' },
+            { name: 'Chatpati Masala', img: 'images/products/Chatpati-Masala-M.png', tag: 'Ready mix', desc: 'A tangy chatpati-style seasoning mix for snacks and chaat.', flavors: 'Classic', ingredients: '—', pack: '50g' },
+            { name: 'Chicken Curry Masala', img: 'images/products/Chicken-Curry-Masala.png', tag: 'Ready mix', desc: 'A natural spice mix built for a classic chicken curry.', flavors: 'Classic', ingredients: '—', pack: '150g' },
+            { name: 'Fish Curry Masala', img: 'images/products/Fish-Curry-Masala.png', tag: 'Ready mix', desc: 'A spice blend tuned for fish curry.', flavors: 'Classic', ingredients: '—', pack: '100g' },
+            { name: 'Haleem Mix', img: 'images/products/Haleem-Mix-M.png', tag: 'Ready mix', desc: 'A full spice mix for home-cooked haleem.', flavors: 'Classic', ingredients: '—', pack: '200g' },
+        ]
+    },
+    frozen: {
+        title: 'Frozen Food',
+        bn: 'ফ্রোজেন ফুড',
+        colorVar: '--cat-frozen',
+        intro: 'Roti, chapati, puri and pastry made ahead and frozen, so breakfast, lunch or a batch of samosas is a few minutes from the freezer to the pan.',
+        products: [
+            { name: 'Frozen Roti Paratha', img: 'images/products/4X5A0150.png', tag: 'Frozen bread', desc: 'The everyday flatbread — roti, chapati or phulka — ready for breakfast, lunch or dinner.', flavors: 'Malaysian Plain Roti Parata', ingredients: 'Wheat flour, vegetable oil, margarine, water and salt.', pack: '400g, 1600g' },
+            { name: 'Spring Roll & Samosa Pastry', img: 'images/products/4X5A0176.png', tag: 'Frozen pastry', desc: 'Fold into a triangular pocket, fill with a cooled vegetable mixture and seal to make a samosa or spring roll.', flavors: 'Classic', ingredients: 'Wheat flour, vegetable oil and salt.', pack: '570g' },
+            { name: 'Frozen Aloo Puri', img: 'images/products/4X5A0165.png', tag: 'Stuffed bread', desc: 'A wheat-flour puri stuffed with mashed potato and seasoning, made on automatic lines under hygienic conditions.', flavors: 'Delicious stuffed bread', ingredients: 'Wheat flour, mashed potatoes, spices, salt, water, vegetable oil and margarine.', pack: '10 pieces, 500g' },
+            { name: 'Frozen Roti Chapati', img: 'images/products/4X5A0152.png', tag: 'Frozen bread', desc: 'The traditional everyday chapati, frozen for a quick reheat.', flavors: 'Traditional Roti Chapati', ingredients: 'Whole wheat flour, vegetable oil, water and salt.', pack: '12 pieces, 500g' },
+        ]
+    },
+    pasta: {
+        title: 'Pasta',
+        bn: 'পাস্তা',
+        colorVar: '--cat-pasta',
+        intro: 'Mr. Pasta is our instant pasta line — ready in about three minutes, for a quick meal at home, at the office or on the move.',
+        products: [
+            { name: 'Mr. Pasta — Tangy Tomato', img: 'images/products/pasta-tangy-tomato.png', tag: 'Instant · 3 min', desc: 'Instant pasta blended with a tangy tomato flavour, ready in about three minutes.', flavors: 'Classic', ingredients: '—', pack: '62g' },
+            { name: 'Mr. Pasta — Chili Chicken', img: 'images/products/pasta-chilli-chicken.png', tag: 'Instant · 3 min', desc: 'Instant pasta with a spicy chilli chicken flavour, ready in about three minutes.', flavors: 'Classic', ingredients: '—', pack: '62g' },
+        ]
+    }
+};
+
+(() => {
+  'use strict';
+  const $ = (s, r = document) => r.querySelector(s);
+  const $$ = (s, r = document) => [...r.querySelectorAll(s)];
+  const reduceMotion = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const finePointer = matchMedia('(hover: hover) and (pointer: fine)').matches;
+  const CATS = Object.keys(PRODUCT_DATA);
+  const clamp = (v, a, b) => Math.min(Math.max(v, a), b);
+  const esc = s => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+  const initials = n => n.replace(/[^A-Za-z0-9 ]/g, ' ').split(/\s+/).filter(Boolean).slice(0, 2).map(w => w[0]).join('').toUpperCase();
+  const split = s => String(s).split(',').map(x => x.trim()).filter(Boolean);
+  const ICON = {
+    arrow: '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>',
+    left: '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M15 18l-6-6 6-6"/></svg>',
+    right: '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l6 6-6 6"/></svg>',
+    star: '<svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l2.4 7.6H22l-6.2 4.6 2.4 7.6L12 17.2l-6.2 4.6 2.4-7.6L2 9.6h7.6z"/></svg>'
+  };
+
+  /* ---------- Render: ticker, tabs, drawer + footer links, catalogue ---------- */
+  const tickerWords = ['Chilli Chatka', 'Bombay Mix', 'Puchka', 'Tandoori', 'JUCY Mango', 'Jhal Muri', 'Spicy Nacho Cheese', 'Biryani Masala', 'Magic Masala', 'Haleem Mix', 'Tangy Tomato', 'Aloo Puri'];
+  const tickerHTML = tickerWords.map(w => `<span class="ticker__item">${esc(w)} ${ICON.star}</span>`).join('');
+  $('#ticker').innerHTML = tickerHTML + tickerHTML;
+
+  $('#tabs-inner').innerHTML = CATS.map(k => `
+    <a class="tab" data-theme="${k}" data-tab="${k}" href="#cat-${k}">
+      <span class="tab__dot"></span>${esc(PRODUCT_DATA[k].title)}<span class="tab__count">${PRODUCT_DATA[k].products.length}</span>
+    </a>`).join('');
+  $('#drawer-cats').innerHTML = CATS.map(k => `<a href="#cat-${k}" data-drawer-link>${esc(PRODUCT_DATA[k].title)}</a>`).join('');
+  $('#footer-cats').innerHTML = CATS.map(k => `<li><a href="#cat-${k}">${esc(PRODUCT_DATA[k].title)}</a></li>`).join('');
+
+  const cardHTML = (k, p, i) => `
+    <button class="card" type="button" data-cat="${k}" data-index="${i}" aria-haspopup="dialog" aria-label="${esc(p.name)}, view details">
+      <span class="card__media" data-initials="${initials(p.name)}">
+        <img class="card__img" src="${esc(p.img)}" alt="" loading="lazy" decoding="async" draggable="false">
+        <span class="card__tag">${esc(p.tag)}</span>
+      </span>
+      <span class="card__body">
+        <span class="card__name">${esc(p.name)}</span>
+        <span class="card__flavors">${esc(p.flavors)}</span>
+        <span class="card__foot">
+          <span class="card__pack">${esc(p.pack)}</span>
+          <span class="card__go" aria-hidden="true">${ICON.arrow}</span>
+        </span>
+      </span>
+    </button>`;
+
+  $('#catalog').innerHTML = CATS.map(k => {
+    const d = PRODUCT_DATA[k];
+    return `
+    <section class="cat" id="cat-${k}" data-theme="${k}" data-cat="${k}" aria-labelledby="cat-${k}-title">
+      <div class="container cat__head">
+        <div>
+          <h3 class="cat__title" id="cat-${k}-title">${esc(d.title)} <span class="cat__bn" lang="bn">${d.bn}</span></h3>
+          <p class="cat__intro">${esc(d.intro)}</p>
+        </div>
+        <div class="cat__controls">
+          <span class="cat__count">${d.products.length} products</span>
+          <button class="icon-btn" type="button" data-prev aria-label="Scroll ${esc(d.title)} back">${ICON.left}</button>
+          <button class="icon-btn" type="button" data-next aria-label="Scroll ${esc(d.title)} forward">${ICON.right}</button>
+        </div>
+      </div>
+      <div class="carousel" role="region" aria-roledescription="carousel" aria-label="${esc(d.title)} products">
+        <div class="carousel__viewport">
+          <div class="carousel__track">${d.products.map((p, i) => cardHTML(k, p, i)).join('')}</div>
+        </div>
+        <div class="container carousel__foot">
+          <div class="carousel__progress" aria-hidden="true"><span class="carousel__bar"></span></div>
+          <p class="carousel__hint"><span class="hint-desktop">Scroll, drag or use the arrows</span><span class="hint-touch">Swipe to see more</span></p>
+        </div>
+      </div>
+    </section>`;
+  }).join('');
+
+  /* ---------- Image fallback: show product initials if a pack shot fails ---------- */
+  document.addEventListener('error', e => {
+    const img = e.target;
+    if (!(img instanceof HTMLImageElement) || img.dataset.failed) return;
+    img.dataset.failed = '1';
+    img.style.visibility = 'hidden';
+    img.closest('.card__media, .modal__media, .tile__media')?.classList.add('is-missing');
+  }, true);
+
+  /* ==========================================================================
+     CAROUSEL: mouse-wheel → smooth horizontal scroll, drag with momentum,
+     arrow buttons, keyboard, progress bar, image parallax. Touch devices use
+     native swipe + scroll-snap.
+     ========================================================================== */
+  class Carousel {
+    constructor(section) {
+      this.section = section;
+      this.vp = $('.carousel__viewport', section);
+      this.track = $('.carousel__track', section);
+      this.cards = $$('.card', section);
+      this.prevBtn = $('[data-prev]', section);
+      this.nextBtn = $('[data-next]', section);
+      this.bar = $('.carousel__bar', section);
+      this.current = 0; this.target = 0; this.raf = null; this.uiQueued = false;
+      this.drag = { down: false, moved: false, startX: 0, startLeft: 0, lastX: 0, lastT: 0, v: 0 };
+      this.bind();
+      this.queueUI();
+    }
+    max() { return Math.max(0, this.vp.scrollWidth - this.vp.clientWidth); }
+    step() {
+      const c = this.cards[0];
+      const gap = parseFloat(getComputedStyle(this.track).columnGap) || 20;
+      return c ? c.offsetWidth + gap : 280;
+    }
+    page() {
+      const s = this.step();
+      return Math.max(1, Math.floor((this.vp.clientWidth - 40) / s)) * s;
+    }
+    syncFromNative() { this.current = this.target = this.vp.scrollLeft; }
+    scrollTo(x) {
+      if (!this.raf) this.syncFromNative();
+      this.target = clamp(x, 0, this.max());
+      if (reduceMotion) { this.vp.scrollLeft = this.current = this.target; return; }
+      if (!this.raf) this.raf = requestAnimationFrame(this.tick);
+    }
+    tick = () => {
+      this.current += (this.target - this.current) * 0.13;
+      if (Math.abs(this.target - this.current) < 0.5) {
+        this.current = this.target;
+        this.vp.scrollLeft = this.current;
+        this.raf = null;
+        return;
+      }
+      this.vp.scrollLeft = this.current;
+      this.raf = requestAnimationFrame(this.tick);
+    };
+    stop() { if (this.raf) cancelAnimationFrame(this.raf); this.raf = null; this.syncFromNative(); }
+
+    bind() {
+      const vp = this.vp;
+
+      /* Mouse wheel: vertical wheel moves the row sideways. At either end the
+         page scrolls normally, so users never get trapped. Horizontal
+         trackpad gestures fall through to native scrolling. */
+      vp.addEventListener('wheel', e => {
+        if (e.ctrlKey) return;
+        const dx = e.deltaX, dy = e.deltaY;
+        if (Math.abs(dx) > Math.abs(dy)) { if (this.raf) this.stop(); return; }
+        const unit = e.deltaMode === 1 ? 32 : e.deltaMode === 2 ? vp.clientWidth : 1;
+        const delta = dy * unit;
+        const max = this.max();
+        if (max <= 0) return;
+        const base = this.raf ? this.target : vp.scrollLeft;
+        if ((delta < 0 && base <= 0.5) || (delta > 0 && base >= max - 0.5)) return;
+        e.preventDefault();
+        this.scrollTo(base + delta * 1.15);
+      }, { passive: false });
+
+      /* Drag to scroll (mouse only; touch keeps native swipe) */
+      vp.addEventListener('pointerdown', e => {
+        if (e.pointerType !== 'mouse' || e.button !== 0) return;
+        this.stop();
+        Object.assign(this.drag, { down: true, moved: false, startX: e.clientX, startLeft: vp.scrollLeft, lastX: e.clientX, lastT: performance.now(), v: 0 });
+      });
+      window.addEventListener('pointermove', e => {
+        const d = this.drag;
+        if (!d.down) return;
+        const dx = e.clientX - d.startX;
+        if (!d.moved && Math.abs(dx) > 6) { d.moved = true; vp.classList.add('is-dragging'); }
+        if (!d.moved) return;
+        const now = performance.now();
+        d.v = (e.clientX - d.lastX) / Math.max(1, now - d.lastT);
+        d.lastX = e.clientX; d.lastT = now;
+        vp.scrollLeft = this.current = this.target = clamp(d.startLeft - dx, 0, this.max());
+      });
+      const endDrag = () => {
+        const d = this.drag;
+        if (!d.down) return;
+        d.down = false;
+        vp.classList.remove('is-dragging');
+        if (d.moved) this.scrollTo(this.target - d.v * 260);
+      };
+      window.addEventListener('pointerup', endDrag);
+      window.addEventListener('pointercancel', endDrag);
+      vp.addEventListener('click', e => {
+        if (this.drag.moved) { e.preventDefault(); e.stopPropagation(); this.drag.moved = false; }
+      }, true);
+
+      /* Arrows */
+      this.prevBtn.addEventListener('click', () => this.scrollTo((this.raf ? this.target : vp.scrollLeft) - this.page()));
+      this.nextBtn.addEventListener('click', () => this.scrollTo((this.raf ? this.target : vp.scrollLeft) + this.page()));
+
+      /* Keyboard: left/right arrows move focus between cards */
+      this.track.addEventListener('keydown', e => {
+        if (e.key !== 'ArrowRight' && e.key !== 'ArrowLeft') return;
+        const i = this.cards.indexOf(document.activeElement);
+        if (i < 0) return;
+        e.preventDefault();
+        const next = this.cards[clamp(i + (e.key === 'ArrowRight' ? 1 : -1), 0, this.cards.length - 1)];
+        next.focus({ preventScroll: true });
+        const pad = parseFloat(getComputedStyle(this.track).paddingLeft) || 0;
+        const left = next.offsetLeft - pad, right = next.offsetLeft + next.offsetWidth - vp.clientWidth + pad;
+        if (left < vp.scrollLeft) this.scrollTo(left);
+        else if (right > vp.scrollLeft) this.scrollTo(right);
+      });
+
+      vp.addEventListener('scroll', () => {
+        if (!this.raf && !this.drag.down) this.syncFromNative();
+        this.queueUI();
+      }, { passive: true });
+      new ResizeObserver(() => this.queueUI()).observe(vp);
+    }
+
+    queueUI() {
+      if (this.uiQueued) return;
+      this.uiQueued = true;
+      requestAnimationFrame(() => { this.uiQueued = false; this.updateUI(); });
+    }
+    updateUI() {
+      const vp = this.vp, max = this.max(), x = vp.scrollLeft;
+      this.prevBtn.disabled = x <= 1;
+      this.nextBtn.disabled = x >= max - 1 || max === 0;
+      const w = vp.scrollWidth ? vp.clientWidth / vp.scrollWidth : 1;
+      const ratio = max ? x / max : 0;
+      this.bar.style.width = (w * 100).toFixed(2) + '%';
+      this.bar.style.left = (ratio * (1 - w) * 100).toFixed(2) + '%';
+      if (reduceMotion) return;
+      /* Subtle parallax: each pack drifts against the scroll direction */
+      const vr = vp.getBoundingClientRect(), mid = vr.left + vr.width / 2;
+      for (const card of this.cards) {
+        const r = card.getBoundingClientRect();
+        if (r.right < vr.left - 80 || r.left > vr.right + 80) continue;
+        const off = (r.left + r.width / 2 - mid) / vr.width;
+        card.style.setProperty('--shift', (off * -22).toFixed(1) + 'px');
+      }
+    }
+  }
+  $$('.cat').forEach(s => new Carousel(s));
+
+  /* ---------- Card entrance (staggered per batch) ---------- */
+  const cards = $$('.card');
+  if ('IntersectionObserver' in window && !reduceMotion) {
+    const io = new IntersectionObserver(entries => {
+      let n = 0;
+      entries.forEach(en => {
+        if (!en.isIntersecting) return;
+        en.target.style.setProperty('--d', Math.min(n++, 5));
+        en.target.classList.add('is-in');
+        io.unobserve(en.target);
+      });
+    }, { threshold: 0.12 });
+    cards.forEach(c => io.observe(c));
+  } else {
+    cards.forEach(c => c.classList.add('is-in'));
+  }
+
+  /* ---------- 3D tilt on hover (desktop mouse only) ---------- */
+  if (finePointer && !reduceMotion) {
+    document.addEventListener('pointermove', e => {
+      const card = e.target.closest?.('.card');
+      if (!card || card.closest('.is-dragging')) return;
+      const r = card.getBoundingClientRect();
+      const px = (e.clientX - r.left) / r.width - 0.5;
+      const py = (e.clientY - r.top) / r.height - 0.5;
+      card.classList.add('is-tilting');
+      card.style.transform = `perspective(900px) translateY(-8px) rotateX(${(-py * 9).toFixed(2)}deg) rotateY(${(px * 9).toFixed(2)}deg)`;
+    });
+    document.addEventListener('pointerout', e => {
+      const card = e.target.closest?.('.card');
+      if (!card || card.contains(e.relatedTarget)) return;
+      card.classList.remove('is-tilting');
+      card.style.transform = '';
+    });
+  }
+
+  /* ==========================================================================
+     PRODUCT MODAL
+     ========================================================================== */
+  const modal = $('#product-modal');
+  const panel = $('#modal-panel');
+  const m = {
+    media: $('#modal-media'), img: $('#modal-img'), tag: $('#modal-tag'), cat: $('#modal-cat'),
+    title: $('#modal-title'), desc: $('#modal-desc'), flavors: $('#modal-flavors'), pack: $('#modal-pack'),
+    ingBlock: $('#modal-ing-block'), ing: $('#modal-ing'), counter: $('#modal-counter'),
+    prevName: $('#modal-prev-name'), nextName: $('#modal-next-name'), content: $('#modal-content')
+  };
+  const state = { cat: null, index: 0, lastFocus: null };
+
+  function fillModal(cat, index, dir) {
+    const d = PRODUCT_DATA[cat], list = d.products, n = list.length;
+    const p = list[index];
+    state.cat = cat; state.index = index;
+    modal.dataset.theme = cat;
+
+    m.media.classList.remove('is-missing');
+    m.media.dataset.initials = initials(p.name);
+    delete m.img.dataset.failed;
+    m.img.style.visibility = '';
+    m.img.src = p.img;
+    m.img.alt = `${p.name} pack`;
+
+    m.tag.textContent = p.tag;
+    m.cat.innerHTML = `<span>${esc(d.title)}</span><span lang="bn">${d.bn}</span>`;
+    m.title.textContent = p.name;
+    m.desc.textContent = p.desc;
+    m.flavors.innerHTML = split(p.flavors).map(f => `<li>${esc(f)}</li>`).join('');
+    m.pack.innerHTML = split(p.pack).map(s => `<li>${esc(s)}</li>`).join('');
+    const hasIng = p.ingredients && p.ingredients.trim() !== '—';
+    m.ingBlock.hidden = !hasIng;
+    m.ing.textContent = hasIng ? p.ingredients : '';
+    m.counter.textContent = `${index + 1} of ${n}`;
+    m.prevName.textContent = list[(index - 1 + n) % n].name;
+    m.nextName.textContent = list[(index + 1) % n].name;
+    m.content.scrollTop = 0;
+    if (window.innerWidth <= 760) panel.scrollTop = 0;
+
+    if (dir && !reduceMotion) {
+      const cls = dir > 0 ? 'is-swap-next' : 'is-swap-prev';
+      [m.content, m.img].forEach(el => {
+        el.classList.remove('is-swap-next', 'is-swap-prev');
+        void el.offsetWidth;
+        el.classList.add(cls);
+      });
+    }
+  }
+
+  function openModal(cat, index) {
+    state.lastFocus = document.activeElement;
+    fillModal(cat, index, 0);
+    modal.classList.remove('is-closing');
+    modal.showModal();
+    document.documentElement.classList.add('is-locked');
+  }
+
+  function finishClose() {
+    modal.classList.remove('is-closing');
+    if (modal.open) modal.close();
+    document.documentElement.classList.remove('is-locked');
+    state.lastFocus?.focus?.({ preventScroll: true });
+  }
+
+  function closeModal() {
+    if (!modal.open || modal.classList.contains('is-closing')) return;
+    if (reduceMotion) return finishClose();
+    modal.classList.add('is-closing');
+    const onEnd = e => { if (e.target !== panel) return; panel.removeEventListener('animationend', onEnd); finishClose(); };
+    panel.addEventListener('animationend', onEnd);
+    setTimeout(() => { if (modal.classList.contains('is-closing')) finishClose(); }, 500);
+  }
+
+  function stepModal(dir) {
+    const n = PRODUCT_DATA[state.cat].products.length;
+    fillModal(state.cat, (state.index + dir + n) % n, dir);
+  }
+
+  document.addEventListener('click', e => {
+    const card = e.target.closest('.card');
+    if (card) openModal(card.dataset.cat, +card.dataset.index);
+  });
+  modal.addEventListener('click', e => {
+    if (e.target === modal || e.target.closest('[data-modal-close]')) closeModal();
+    const step = e.target.closest('[data-step]');
+    if (step) stepModal(+step.dataset.step);
+  });
+  modal.addEventListener('cancel', e => { e.preventDefault(); closeModal(); });
+  modal.addEventListener('keydown', e => {
+    if (e.key === 'ArrowRight') { e.preventDefault(); stepModal(1); }
+    if (e.key === 'ArrowLeft') { e.preventDefault(); stepModal(-1); }
+  });
+  /* Swipe the product image to change product on touch screens */
+  let touchX = null;
+  m.media.addEventListener('touchstart', e => { touchX = e.touches[0].clientX; }, { passive: true });
+  m.media.addEventListener('touchend', e => {
+    if (touchX === null) return;
+    const dx = e.changedTouches[0].clientX - touchX;
+    touchX = null;
+    if (Math.abs(dx) > 50) stepModal(dx < 0 ? 1 : -1);
+  });
+
+  /* ==========================================================================
+     HEADER, DRAWER, TABS, NAV STATE, BACK TO TOP
+     ========================================================================== */
+  const header = $('#header'), toTop = $('#to-top');
+  const onScroll = () => {
+    const y = window.scrollY;
+    header.classList.toggle('is-solid', y > 24);
+    toTop.classList.toggle('is-visible', y > 900);
+  };
+  window.addEventListener('scroll', onScroll, { passive: true });
+  onScroll();
+  toTop.addEventListener('click', () => window.scrollTo({ top: 0, behavior: reduceMotion ? 'auto' : 'smooth' }));
+
+  const drawer = $('#drawer'), burger = $('#burger');
+  const setDrawer = open => {
+    drawer.classList.toggle('is-open', open);
+    drawer.setAttribute('aria-hidden', String(!open));
+    burger.setAttribute('aria-expanded', String(open));
+    document.documentElement.classList.toggle('is-locked', open);
+    if (open) $('.drawer__close', drawer).focus(); else burger.focus({ preventScroll: true });
+  };
+  burger.addEventListener('click', () => setDrawer(true));
+  drawer.addEventListener('click', e => {
+    if (e.target.closest('[data-drawer-close]')) setDrawer(false);
+    if (e.target.closest('[data-drawer-link]')) {
+      drawer.classList.remove('is-open');
+      drawer.setAttribute('aria-hidden', 'true');
+      burger.setAttribute('aria-expanded', 'false');
+      document.documentElement.classList.remove('is-locked');
+    }
+  });
+  document.addEventListener('keydown', e => { if (e.key === 'Escape' && drawer.classList.contains('is-open')) setDrawer(false); });
+  matchMedia('(min-width: 981px)').addEventListener('change', ev => { if (ev.matches && drawer.classList.contains('is-open')) setDrawer(false); });
+
+  /* Active category tab + keep it in view inside the tab bar */
+  const tabs = $$('.tab'), tabScroller = $('#tabs-scroller');
+  const setActiveTab = key => {
+    tabs.forEach(t => {
+      const on = t.dataset.tab === key;
+      t.classList.toggle('is-active', on);
+      if (on) {
+        t.setAttribute('aria-current', 'true');
+        const left = t.offsetLeft - (tabScroller.clientWidth - t.offsetWidth) / 2;
+        tabScroller.scrollTo({ left, behavior: reduceMotion ? 'auto' : 'smooth' });
+      } else t.removeAttribute('aria-current');
+    });
+  };
+  const catIO = new IntersectionObserver(entries => {
+    entries.forEach(en => { if (en.isIntersecting) setActiveTab(en.target.dataset.cat); });
+  }, { rootMargin: '-45% 0px -50% 0px' });
+  $$('.cat').forEach(s => catIO.observe(s));
+
+  /* Primary nav highlight */
+  const navLinks = $$('.nav a');
+  const navIO = new IntersectionObserver(entries => {
+    entries.forEach(en => {
+      if (!en.isIntersecting) return;
+      navLinks.forEach(a => a.classList.toggle('is-active', a.dataset.nav === en.target.id));
+    });
+  }, { rootMargin: '-45% 0px -50% 0px' });
+  ['products', 'heritage', 'group', 'export', 'contact'].forEach(id => navIO.observe(document.getElementById(id)));
+
+  /* Section reveal */
+  const revealIO = new IntersectionObserver(entries => {
+    entries.forEach(en => { if (en.isIntersecting) { en.target.classList.add('is-in'); revealIO.unobserve(en.target); } });
+  }, { threshold: 0.12 });
+  $$('[data-reveal]').forEach(el => revealIO.observe(el));
+
+  /* ==========================================================================
+     HERO PARALLAX: tiles follow the mouse at different depths and float
+     gently when idle. Paused when the hero is off screen.
+     ========================================================================== */
+  const stage = $('#stage');
+  if (stage && !reduceMotion) {
+    const tiles = $$('.tile', stage);
+    let tx = 0, ty = 0, cx = 0, cy = 0, running = false, visible = true;
+    if (finePointer) {
+      const hero = stage.closest('.hero');
+      hero.addEventListener('pointermove', e => {
+        const r = stage.getBoundingClientRect();
+        tx = clamp(((e.clientX - r.left) / r.width - 0.5) * 2, -1.5, 1.5);
+        ty = clamp(((e.clientY - r.top) / r.height - 0.5) * 2, -1.5, 1.5);
+      });
+      hero.addEventListener('pointerleave', () => { tx = 0; ty = 0; });
+    }
+    const loop = t => {
+      cx += (tx - cx) * 0.06; cy += (ty - cy) * 0.06;
+      tiles.forEach((el, i) => {
+        const depth = +el.dataset.depth || 1;
+        const bob = Math.sin(t / 1000 * 0.9 + i * 1.7) * 7;
+        el.style.setProperty('--px', (cx * depth * 18).toFixed(2) + 'px');
+        el.style.setProperty('--py', (cy * depth * 14 + bob).toFixed(2) + 'px');
+      });
+      if (visible) requestAnimationFrame(loop); else running = false;
+    };
+    new IntersectionObserver(([en]) => {
+      visible = en.isIntersecting;
+      if (visible && !running) { running = true; requestAnimationFrame(loop); }
+    }).observe(stage);
+  }
+
+  /* ==========================================================================
+     CONTACT FORM (front end only: connect to your mail/CRM endpoint)
+     ========================================================================== */
+  const form = $('#contact-form'), status = $('#form-status'), topic = $('#f-topic');
+  $$('[data-topic]').forEach(a => a.addEventListener('click', () => { topic.value = a.dataset.topic; }));
+  form.addEventListener('input', e => e.target.closest('.field')?.classList.remove('has-error'));
+  form.addEventListener('submit', e => {
+    e.preventDefault();
+    let first = null;
+    $$('[required]', form).forEach(f => {
+      const ok = f.value.trim() !== '' && f.checkValidity();
+      f.closest('.field').classList.toggle('has-error', !ok);
+      f.setAttribute('aria-invalid', String(!ok));
+      if (!ok && !first) first = f;
+    });
+    if (first) { first.focus(); return; }
+    status.textContent = 'Message ready to send. This preview isn’t connected to a server yet, so nothing was sent.';
+    status.classList.add('is-success');
+    form.reset();
+  });
+})();
+</script>
+</body>
+</html>
