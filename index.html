@@ -3,663 +3,390 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Bombay Sweets & Co. Ltd. — Snacks made in Dhaka since 1948</title>
-<meta name="description" content="Chips, chanachur, JUCY beverages, spices, frozen food and pasta from Bombay Sweets & Co. Ltd., made in Dhaka since 1948.">
-<meta name="theme-color" content="#D6202A">
+<title>Bombay Sweets — A Legacy of Taste since 1948</title>
+<meta name="description" content="Chips, chanachur, beverages, spices, frozen food and pasta from Bombay Sweets, made in Bangladesh since 1948. Unofficial redesign concept.">
+<meta name="theme-color" content="#8E1016">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Hind+Siliguri:wght@500;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=Lilita+One&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 
 <!--
-==============================================================================
- BOMBAY SWEETS & CO. LTD. — MARKETING SITE (v2)
- Developer handoff build. See design-system.md for tokens, components,
- breakpoints and interaction specs.
-
- Product data: PRODUCT_DATA (script, bottom of file) is the single source of
- truth for all 41 products. Images are hot-linked from bombaysweetsbd.com for
- review only — move them to your own CDN before launch and update `img`.
-==============================================================================
+  BOMBAY SWEETS — homepage concept (v3, "A Legacy of Taste")
+  Navbar from the Heritage Homepage mockup; every other section follows the
+  "A Legacy of Taste" mockup. Photography in images/design/ is cropped from that
+  mockup and upscaled: swap in the original high-resolution files before launch.
+  Product data (41 products) lives in PRODUCT_DATA at the bottom of the file.
 -->
 
 <style>
-/* ==========================================================================
-   1. DESIGN TOKENS
-   ========================================================================== */
+/* ============================== TOKENS ============================== */
 :root {
-  /* Brand palette */
-  --red-500: #D6202A;   /* Bombay red: primary actions, hero */
-  --red-600: #B3161F;   /* hover / pressed */
-  --red-700: #8E0F17;   /* deep chili: heritage band, footer */
-  --red-900: #560810;
-  --yellow-300: #FFDA6A;
-  --yellow-400: #FFC72C; /* mustard: accent, highlights */
-  --yellow-500: #F2A900;
-  --cream-50: #FFFCF6;   /* page background */
-  --cream-100: #FFF4E1;  /* alt surface */
-  --cream-200: #FBE6C3;
-  --ink-900: #21110C;    /* text */
-  --ink-700: #4B3229;
-  --ink-500: #7D655B;    /* muted text */
-  --white: #FFFFFF;
+  --red: #C8161E;          /* buttons, kicker, prices */
+  --red-deep: #A3121A;
+  --maroon: #8E1016;       /* hero / heritage / footer */
+  --maroon-dark: #6E0B10;
+  --yellow: #FFC629;       /* category bar, CTAs */
+  --yellow-soft: #FFD45A;
+  --cream: #FBF3E6;        /* page */
+  --cream-2: #F5E9D6;      /* card media */
+  --paper: #FFFCF7;        /* cards */
+  --ink: #1F120D;
+  --ink-2: #4A3A33;
+  --muted: #7C6A61;
+  --line: rgba(60, 30, 20, .12);
 
-  /* Semantic roles */
-  --bg: var(--cream-50);
-  --surface: var(--white);
-  --surface-alt: var(--cream-100);
-  --text: var(--ink-900);
-  --text-muted: var(--ink-500);
-  --border: rgba(33, 17, 12, 0.10);
-  --primary: var(--red-500);
-  --primary-hover: var(--red-600);
-  --accent: var(--yellow-400);
+  --f-serif: 'Fraunces', Georgia, 'Times New Roman', serif;
+  --f-sans: 'Plus Jakarta Sans', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --f-logo: 'Lilita One', 'Arial Rounded MT Bold', sans-serif;
 
-  /* Typography */
-  --font-display: 'Bricolage Grotesque', 'Arial Black', system-ui, sans-serif;
-  --font-body: 'Plus Jakarta Sans', system-ui, -apple-system, 'Segoe UI', sans-serif;
-  --font-bn: 'Hind Siliguri', var(--font-body);
-  --fs-xs: 0.75rem;
-  --fs-sm: 0.875rem;
-  --fs-md: 1rem;
-  --fs-lg: 1.125rem;
-  --fs-xl: 1.375rem;
-  --fs-2xl: clamp(1.5rem, 1.2rem + 1.2vw, 2rem);
-  --fs-3xl: clamp(1.9rem, 1.3rem + 2.4vw, 3rem);
-  --fs-display: clamp(2.7rem, 1.4rem + 5.4vw, 5.6rem);
-
-  /* Spacing (4px base) */
-  --s-1: 4px; --s-2: 8px; --s-3: 12px; --s-4: 16px; --s-5: 24px;
-  --s-6: 32px; --s-7: 48px; --s-8: 64px; --s-9: 96px;
-  --section-y: clamp(64px, 8vw, 120px);
-  --gutter: clamp(16px, 5vw, 48px);
-  --container: 1240px;
-  --edge: max(var(--gutter), calc((100% - var(--container)) / 2 + var(--gutter)));
-
-  /* Radius: hierarchy, not one value everywhere */
-  --r-sm: 8px; --r-md: 14px; --r-lg: 20px; --r-xl: 28px; --r-pill: 999px;
-
-  /* Elevation (warm-tinted, not grey) */
-  --sh-1: 0 1px 2px rgba(33,17,12,.05), 0 6px 16px -8px rgba(33,17,12,.14);
-  --sh-2: 0 14px 30px -14px rgba(33,17,12,.30);
-  --sh-3: 0 30px 64px -24px rgba(86,8,16,.45);
-
-  /* Motion */
-  --ease-out: cubic-bezier(.22, 1, .36, 1);
-  --ease-spring: cubic-bezier(.34, 1.4, .64, 1);
-  --dur-1: 160ms; --dur-2: 280ms; --dur-3: 480ms; --dur-4: 720ms;
-
-  /* Layers */
-  --z-tabs: 40; --z-header: 50; --z-fab: 60; --z-drawer: 70;
-
-  --header-h: 72px;
-  --card-w: clamp(236px, 21vw, 276px);
+  --container: 1220px;
+  --gutter: clamp(16px, 4vw, 32px);
+  --nav-h: 72px;
+  --r-card: 16px;
+  --sh-card: 0 1px 2px rgba(60,30,20,.05), 0 8px 22px -12px rgba(60,30,20,.22);
+  --ease: cubic-bezier(.22, 1, .36, 1);
+  --paper-tex: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .45 0 0 0 0 .3 0 0 0 0 .2 0 0 0 .08 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
 }
 
-/* Category themes: each family keeps its own packet tint + accent */
-[data-theme="chips"]     { --tint: #FFEFC2; --tint-2: #FFD66E; --cat: #B87700; }
-[data-theme="chanachur"] { --tint: #FFE0D6; --tint-2: #FFB09C; --cat: #C41C24; }
-[data-theme="beverages"] { --tint: #FFE6CB; --tint-2: #FFBF80; --cat: #D45F0C; }
-[data-theme="spices"]    { --tint: #F8D9CF; --tint-2: #E8A08C; --cat: #8E0F17; }
-[data-theme="frozen"]    { --tint: #D9EFEB; --tint-2: #9CD3CA; --cat: #16675F; }
-[data-theme="pasta"]     { --tint: #FBE8C7; --tint-2: #EFC170; --cat: #9A5C08; }
-
-/* ==========================================================================
-   2. BASE
-   ========================================================================== */
+/* ============================== BASE ============================== */
 *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
-html { scroll-behavior: smooth; scrollbar-gutter: stable; -webkit-text-size-adjust: 100%; }
+html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
 html.is-locked { overflow: hidden; }
-body {
-  background: var(--bg); color: var(--text);
-  font-family: var(--font-body); font-size: var(--fs-md); line-height: 1.6;
-  overflow-x: clip; -webkit-font-smoothing: antialiased;
-}
+body { background: var(--cream); color: var(--ink); font-family: var(--f-sans); font-size: 15px; line-height: 1.55; -webkit-font-smoothing: antialiased; overflow-x: clip; }
 img { display: block; max-width: 100%; }
-a { color: inherit; }
-button { font: inherit; color: inherit; }
-h1, h2, h3, h4 { font-family: var(--font-display); line-height: 1.05; letter-spacing: -0.02em; font-weight: 800; }
-::selection { background: var(--yellow-400); color: var(--red-900); }
-:focus-visible { outline: 3px solid var(--red-500); outline-offset: 3px; border-radius: 6px; }
-.hero :focus-visible, .heritage :focus-visible, .footer :focus-visible, .drawer :focus-visible { outline-color: var(--yellow-400); }
+a { color: inherit; text-decoration: none; }
+button, input, select, textarea { font: inherit; color: inherit; }
+h1, h2, h3 { font-family: var(--f-serif); font-weight: 700; line-height: 1.08; letter-spacing: -0.015em; }
+:focus-visible { outline: 3px solid var(--red); outline-offset: 3px; border-radius: 6px; }
+.hero :focus-visible, .nav :focus-visible, .heritage :focus-visible, .footer :focus-visible, .drawer :focus-visible { outline-color: var(--yellow); }
+.container { width: 100%; max-width: calc(var(--container) + var(--gutter) * 2); margin-inline: auto; padding-inline: var(--gutter); }
 .sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
-.skip-link { position: absolute; left: 16px; top: -60px; z-index: 100; background: var(--ink-900); color: var(--white); padding: 10px 16px; border-radius: var(--r-sm); text-decoration: none; font-weight: 700; }
+.skip-link { position: absolute; left: 16px; top: -60px; z-index: 200; background: var(--ink); color: #fff; padding: 10px 16px; border-radius: 8px; font-weight: 700; }
 .skip-link:focus { top: 16px; }
-.container { width: 100%; max-width: var(--container); margin-inline: auto; padding-inline: var(--gutter); }
-[lang="bn"] { font-family: var(--font-bn); letter-spacing: 0; }
+.arrow { width: 14px; height: 14px; flex: none; }
 
-/* Section heading pattern */
-.kicker { font-weight: 700; font-size: var(--fs-sm); color: var(--primary); margin-bottom: var(--s-3); }
-.section-title { font-size: var(--fs-3xl); }
-.section-lede { color: var(--text-muted); font-size: var(--fs-lg); max-width: 58ch; margin-top: var(--s-4); }
-
-/* ==========================================================================
-   3. BUTTONS
-   ========================================================================== */
-.btn {
-  display: inline-flex; align-items: center; justify-content: center; gap: 10px;
-  min-height: 52px; padding: 0 26px; border-radius: var(--r-pill);
-  font-weight: 700; font-size: var(--fs-md); text-decoration: none; cursor: pointer;
-  border: 2px solid transparent; white-space: nowrap;
-  transition: transform var(--dur-2) var(--ease-out), background-color var(--dur-2), color var(--dur-2), border-color var(--dur-2), box-shadow var(--dur-2);
-}
+/* Buttons */
+.btn { display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-height: 44px; padding: 0 26px; border-radius: 999px; font-weight: 700; font-size: 14px; border: 1.5px solid transparent; cursor: pointer; white-space: nowrap; transition: transform .25s var(--ease), background-color .25s, color .25s, border-color .25s, box-shadow .25s; }
 .btn:active { transform: scale(.97); }
-.btn--primary { background: var(--primary); color: var(--white); box-shadow: 0 10px 22px -10px rgba(214,32,42,.7); }
-.btn--yellow { background: var(--yellow-400); color: var(--red-900); box-shadow: 0 10px 24px -10px rgba(0,0,0,.45); }
-.btn--outline-light { border-color: rgba(255,255,255,.55); color: var(--white); }
-.btn--sm { min-height: 44px; padding: 0 20px; font-size: var(--fs-sm); }
+.btn--yellow { background: var(--yellow); color: var(--ink); box-shadow: 0 8px 20px -10px rgba(0,0,0,.5); }
+.btn--ghost { border-color: rgba(255, 198, 41, .7); color: #fff; }
+.btn--outline { border-color: var(--red); color: var(--red); background: transparent; }
+.btn--red { background: var(--red); color: #fff; box-shadow: 0 10px 22px -12px rgba(200,22,30,.8); }
+.btn--sm { min-height: 32px; padding: 0 16px; font-size: 12px; }
 @media (hover: hover) {
   .btn:hover { transform: translateY(-2px); }
-  .btn--primary:hover { background: var(--primary-hover); }
-  .btn--yellow:hover { background: var(--yellow-300); }
-  .btn--outline-light:hover { background: var(--white); color: var(--red-600); border-color: var(--white); }
-}
-.icon-btn {
-  width: 48px; height: 48px; border-radius: 50%; flex: none;
-  display: grid; place-items: center; cursor: pointer;
-  background: var(--surface); border: 1.5px solid var(--border); color: var(--text);
-  transition: background-color var(--dur-2), color var(--dur-2), border-color var(--dur-2), transform var(--dur-2) var(--ease-out), opacity var(--dur-2);
-}
-.icon-btn:disabled { opacity: .35; cursor: not-allowed; }
-@media (hover: hover) {
-  .icon-btn:hover:not(:disabled) { background: var(--primary); border-color: var(--primary); color: var(--white); transform: scale(1.06); }
+  .btn--yellow:hover { background: var(--yellow-soft); }
+  .btn--ghost:hover { background: var(--yellow); color: var(--ink); border-color: var(--yellow); }
+  .btn--outline:hover { background: var(--red); color: #fff; }
+  .btn--red:hover { background: var(--red-deep); }
 }
 
-/* ==========================================================================
-   4. HEADER + MOBILE DRAWER
-   ========================================================================== */
-.header {
-  position: fixed; inset: 0 0 auto; z-index: var(--z-header);
-  height: var(--header-h); display: flex; align-items: center;
-  color: var(--white);
-  transition: background-color var(--dur-3) var(--ease-out), color var(--dur-3), box-shadow var(--dur-3);
-}
-.header.is-solid {
-  background: rgba(255, 252, 246, .92);
-  -webkit-backdrop-filter: saturate(1.5) blur(14px); backdrop-filter: saturate(1.5) blur(14px);
-  color: var(--text); box-shadow: 0 1px 0 var(--border);
-}
-.header__inner { display: flex; align-items: center; justify-content: space-between; gap: var(--s-5); }
-.logo { display: flex; align-items: center; gap: 12px; text-decoration: none; color: inherit; flex: none; }
-.logo__mark {
-  width: 46px; height: 46px; border-radius: 50%; flex: none;
-  background: var(--yellow-400); color: var(--red-600);
-  display: grid; place-items: center;
-  font-family: var(--font-display); font-weight: 800; font-size: 1.05rem; letter-spacing: -0.04em;
-  box-shadow: inset 0 0 0 3px var(--red-500), 0 0 0 2px var(--yellow-400);
-}
-.logo__text { display: flex; flex-direction: column; line-height: 1.1; }
-.logo__name { font-family: var(--font-display); font-weight: 800; font-size: 1.2rem; letter-spacing: -0.02em; }
-.logo__sub { font-size: var(--fs-xs); opacity: .78; }
-.nav { display: flex; align-items: center; gap: 2px; }
-.nav a {
-  padding: 10px 14px; border-radius: var(--r-pill);
-  font-weight: 600; font-size: var(--fs-sm); text-decoration: none;
-  transition: background-color var(--dur-2);
-}
-@media (hover: hover) {
-  .nav a:hover { background: rgba(255,255,255,.16); }
-  .header.is-solid .nav a:hover { background: var(--surface-alt); }
-}
-.nav a.is-active { background: rgba(255,255,255,.16); }
-.header.is-solid .nav a.is-active { background: var(--surface-alt); color: var(--primary); }
-.header__actions { display: flex; align-items: center; gap: var(--s-3); }
-.header .btn--header { background: var(--yellow-400); color: var(--red-900); }
-.header.is-solid .btn--header { background: var(--primary); color: var(--white); }
+/* ============================== NAVBAR (Heritage mockup) ============================== */
+.nav { position: fixed; inset: 0 0 auto; z-index: 100; height: var(--nav-h); color: #fff; transition: background-color .35s var(--ease), box-shadow .35s; }
+.nav.is-solid { background: rgba(126, 13, 18, .96); -webkit-backdrop-filter: blur(12px); backdrop-filter: blur(12px); box-shadow: 0 6px 24px -12px rgba(0,0,0,.5); }
+.nav__inner { height: 100%; display: flex; align-items: center; gap: 32px; }
+.brand { display: inline-flex; align-items: center; gap: 10px; flex: none; }
+.brand__pill { display: inline-grid; place-items: center; height: 30px; padding: 0 12px; border-radius: 999px; background: var(--yellow); color: var(--red); font-family: var(--f-logo); font-size: 16px; letter-spacing: .02em; line-height: 1; box-shadow: inset 0 0 0 2px var(--red), 0 0 0 1.5px var(--yellow); }
+.brand__name { font-weight: 800; font-size: 17px; letter-spacing: -0.01em; }
+.nav__links { display: flex; align-items: center; gap: 6px; margin-left: auto; margin-right: auto; list-style: none; }
+.nav__links > li { position: relative; }
+.nav__link { position: relative; display: inline-flex; align-items: center; gap: 6px; padding: 10px 16px; font-size: 14px; font-weight: 600; color: rgba(255,255,255,.92); background: none; border: 0; cursor: pointer; transition: color .2s; }
+.nav__link::after { content: ''; position: absolute; left: 16px; right: 16px; bottom: 2px; height: 2px; border-radius: 2px; background: var(--yellow); transform: scaleX(0); transition: transform .3s var(--ease); }
+.nav__link.is-active { color: var(--yellow); }
+.nav__link.is-active::after { transform: scaleX(1); }
+@media (hover: hover) { .nav__link:hover { color: var(--yellow); } }
+.nav__link svg { transition: transform .25s var(--ease); }
+.has-menu:hover .nav__link svg, .has-menu.is-open .nav__link svg { transform: rotate(180deg); }
+.menu { position: absolute; top: calc(100% + 6px); left: 50%; translate: -50% 6px; min-width: 220px; padding: 8px; list-style: none; background: var(--paper); color: var(--ink); border-radius: 14px; box-shadow: 0 24px 50px -20px rgba(40,10,5,.5); opacity: 0; visibility: hidden; transition: opacity .2s, translate .25s var(--ease), visibility 0s linear .25s; }
+.has-menu:hover .menu, .has-menu.is-open .menu, .has-menu:focus-within .menu { opacity: 1; visibility: visible; translate: -50% 0; transition-delay: 0s; }
+.menu a { display: flex; justify-content: space-between; gap: 12px; padding: 10px 12px; border-radius: 10px; font-size: 14px; font-weight: 600; }
+.menu a span { color: var(--muted); font-weight: 500; font-size: 12px; }
+@media (hover: hover) { .menu a:hover { background: var(--cream-2); color: var(--red); } }
+.nav__spacer { width: 186px; flex: none; } /* balances the logo so links sit centred like the mockup */
+.burger { display: none; width: 44px; height: 44px; border-radius: 50%; border: 0; background: rgba(255,255,255,.14); cursor: pointer; position: relative; margin-left: auto; }
+.burger span, .burger::before, .burger::after { content: ''; position: absolute; left: 13px; right: 13px; height: 2px; border-radius: 2px; background: #fff; }
+.burger::before { top: 15px; } .burger span { top: 21px; } .burger::after { top: 27px; }
 
-.burger {
-  display: none; width: 48px; height: 48px; border-radius: 50%; border: 0; cursor: pointer;
-  background: rgba(255,255,255,.16); position: relative;
-}
-.header.is-solid .burger { background: var(--surface-alt); }
-.burger span, .burger::before, .burger::after {
-  content: ''; position: absolute; left: 14px; right: 14px; height: 2px; border-radius: 2px;
-  background: currentColor; transition: transform var(--dur-2) var(--ease-out), opacity var(--dur-2);
-}
-.burger::before { top: 17px; } .burger span { top: 23px; } .burger::after { top: 29px; }
-
-.drawer { position: fixed; inset: 0; z-index: var(--z-drawer); visibility: hidden; transition: visibility 0s linear var(--dur-3); }
+.drawer { position: fixed; inset: 0; z-index: 150; visibility: hidden; transition: visibility 0s linear .4s; }
 .drawer.is-open { visibility: visible; transition-delay: 0s; }
-.drawer__scrim { position: absolute; inset: 0; background: rgba(33,17,12,.55); opacity: 0; transition: opacity var(--dur-3); }
+.drawer__scrim { position: absolute; inset: 0; background: rgba(31,18,13,.55); opacity: 0; transition: opacity .4s; }
 .drawer.is-open .drawer__scrim { opacity: 1; }
-.drawer__panel {
-  position: absolute; top: 0; right: 0; bottom: 0; width: min(88vw, 400px);
-  background: var(--red-500); color: var(--white);
-  padding: calc(env(safe-area-inset-top) + 20px) 28px calc(env(safe-area-inset-bottom) + 28px);
-  display: flex; flex-direction: column; gap: var(--s-6); overflow-y: auto;
-  transform: translateX(100%); transition: transform var(--dur-3) var(--ease-out);
-}
+.drawer__panel { position: absolute; top: 0; right: 0; bottom: 0; width: min(86vw, 380px); background: var(--maroon); color: #fff; padding: calc(env(safe-area-inset-top) + 18px) 26px 28px; display: flex; flex-direction: column; gap: 28px; overflow-y: auto; transform: translateX(100%); transition: transform .4s var(--ease); }
 .drawer.is-open .drawer__panel { transform: none; }
 .drawer__top { display: flex; justify-content: space-between; align-items: center; }
-.drawer__close { width: 48px; height: 48px; border-radius: 50%; border: 0; background: rgba(255,255,255,.16); cursor: pointer; display: grid; place-items: center; color: var(--white); }
-.drawer__nav { display: grid; gap: 4px; }
-.drawer__nav a { font-family: var(--font-display); font-weight: 700; font-size: 1.75rem; text-decoration: none; padding: 8px 0; letter-spacing: -0.02em; }
-.drawer__label { font-size: var(--fs-sm); font-weight: 700; color: var(--yellow-300); margin-bottom: var(--s-3); }
+.drawer__close { width: 44px; height: 44px; border-radius: 50%; border: 0; background: rgba(255,255,255,.14); color: #fff; display: grid; place-items: center; cursor: pointer; }
+.drawer__nav { display: grid; gap: 2px; }
+.drawer__nav a { font-family: var(--f-serif); font-size: 26px; font-weight: 700; padding: 6px 0; }
+.drawer__label { font-size: 12px; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; color: var(--yellow); margin-bottom: 10px; }
 .drawer__cats { display: flex; flex-wrap: wrap; gap: 8px; }
-.drawer__cats a { text-decoration: none; padding: 10px 14px; border-radius: var(--r-pill); background: rgba(255,255,255,.14); font-weight: 600; font-size: var(--fs-sm); }
-.drawer__contact { margin-top: auto; display: grid; gap: 6px; font-size: var(--fs-sm); }
-.drawer__contact a { text-decoration: none; font-weight: 700; font-size: var(--fs-lg); }
+.drawer__cats a { padding: 9px 14px; border-radius: 999px; background: rgba(255,255,255,.12); font-size: 13px; font-weight: 600; }
 
-/* ==========================================================================
-   5. HERO
-   ========================================================================== */
-.hero {
-  position: relative; overflow: hidden; color: var(--white);
-  background:
-    radial-gradient(circle at 1px 1px, rgba(255,255,255,.09) 1px, transparent 0) 0 0 / 22px 22px,
-    radial-gradient(120% 90% at 80% 20%, var(--red-500) 0%, var(--red-600) 45%, var(--red-700) 100%);
-  padding: calc(var(--header-h) + clamp(28px, 6vw, 80px)) 0 clamp(120px, 12vw, 170px);
-}
-.hero__grid { display: grid; grid-template-columns: 1.05fr .95fr; gap: clamp(32px, 5vw, 72px); align-items: center; }
-.hero__badge {
-  display: inline-flex; align-items: center; gap: 10px;
-  padding: 8px 16px 8px 8px; border-radius: var(--r-pill);
-  background: rgba(255,255,255,.12); border: 1px solid rgba(255,255,255,.22);
-  font-weight: 600; font-size: var(--fs-sm);
-}
-.hero__badge b { background: var(--yellow-400); color: var(--red-900); padding: 3px 10px; border-radius: var(--r-pill); font-size: var(--fs-xs); }
-.hero__title { font-size: var(--fs-display); line-height: .94; letter-spacing: -0.04em; margin-top: var(--s-5); text-wrap: balance; }
-.hero__bn { font-size: clamp(1.15rem, 1rem + .6vw, 1.5rem); color: var(--yellow-400); margin-top: var(--s-4); font-weight: 600; }
-.hero__lede { font-size: var(--fs-lg); color: rgba(255,255,255,.86); max-width: 46ch; margin-top: var(--s-4); }
-.hero__ctas { display: flex; flex-wrap: wrap; gap: var(--s-3); margin-top: var(--s-6); }
-.hero__facts { display: flex; flex-wrap: wrap; gap: var(--s-3) var(--s-6); margin-top: var(--s-7); padding-top: var(--s-5); border-top: 1px solid rgba(255,255,255,.2); }
-.hero__facts div { display: flex; flex-direction: column; }
-.hero__facts strong { font-family: var(--font-display); font-size: 1.9rem; color: var(--yellow-400); line-height: 1.1; letter-spacing: -0.03em; }
-.hero__facts span { font-size: var(--fs-sm); color: rgba(255,255,255,.75); }
+/* ============================== HERO ============================== */
+.hero { position: relative; overflow: hidden; color: #fff; min-height: 600px; padding: calc(var(--nav-h) + 52px) 0 110px;
+  background: var(--paper-tex), radial-gradient(90% 120% at 18% 40%, #B9161E 0%, #9C1218 45%, #7A0C11 100%); }
+.hero::before { content: ''; position: absolute; inset: 0; background: linear-gradient(100deg, rgba(0,0,0,0) 40%, rgba(60,0,0,.18) 100%); pointer-events: none; }
+.hero__photo { position: absolute; top: var(--nav-h); right: 0; bottom: 22px; width: min(62%, 900px); }
+.hero__photo img { width: 100%; height: 100%; object-fit: cover; object-position: left center;
+  -webkit-mask-image: linear-gradient(90deg, transparent 0, #000 14%); mask-image: linear-gradient(90deg, transparent 0, #000 14%); }
+.hero__copy { position: relative; z-index: 1; max-width: 440px; padding-left: 20px; }
+.eyebrow { display: inline-flex; align-items: center; gap: 10px; font-size: 13px; font-weight: 600; color: var(--yellow); }
+.eyebrow::before { content: ''; width: 22px; height: 1.5px; background: currentColor; }
+.hero h1 { font-size: clamp(40px, 3rem + 1.4vw, 58px); line-height: .98; margin-top: 14px; letter-spacing: -0.02em; }
+.hero__lede { margin-top: 20px; max-width: 34ch; font-size: 15px; line-height: 1.65; color: rgba(255,255,255,.9); }
+.hero__ctas { display: flex; flex-wrap: wrap; gap: 26px; margin-top: 30px; }
+.hero__ctas .btn { min-width: 150px; }
+.hero__ctas .btn--yellow { min-width: 220px; }
 
-.stage { position: relative; width: 100%; max-width: 560px; aspect-ratio: 1 / 1; justify-self: center; }
-.stage__sun {
-  position: absolute; inset: 2%; border-radius: 50%;
-  background: repeating-conic-gradient(from 0deg, rgba(255,199,44,.32) 0deg 7deg, transparent 7deg 18deg);
-  -webkit-mask: radial-gradient(circle, #000 35%, transparent 70%); mask: radial-gradient(circle, #000 35%, transparent 70%);
-  animation: spin 70s linear infinite;
-}
-.stage__disc { position: absolute; inset: 21%; border-radius: 50%; background: var(--yellow-400); box-shadow: 0 0 0 16px rgba(255,199,44,.22), 0 0 0 34px rgba(255,199,44,.1); }
-.tile {
-  position: absolute; width: var(--w); aspect-ratio: 4 / 5;
-  background: var(--cream-50); border-radius: var(--r-lg); padding: 8px; color: var(--text);
-  box-shadow: var(--sh-3);
-  display: flex; flex-direction: column;
-  transform: translate3d(var(--px, 0px), var(--py, 0px), 0) rotate(var(--r, 0deg));
-  animation: tileIn 1s var(--ease-out) both; animation-delay: var(--delay, 0s);
-  will-change: transform;
-}
-.tile__media { position: relative; flex: 1; min-height: 0; border-radius: 14px; background: radial-gradient(circle at 50% 60%, var(--tint-2), var(--tint) 72%); display: grid; place-items: center; overflow: hidden; }
-.tile__media img { width: 86%; height: 86%; object-fit: contain; filter: drop-shadow(0 10px 14px rgba(33,17,12,.25)); }
-.tile figcaption { display: flex; justify-content: space-between; align-items: center; gap: 6px; padding: 8px 4px 2px; font-weight: 700; font-size: clamp(.7rem, .6rem + .4vw, .85rem); line-height: 1.2; }
-.tile figcaption span:last-child { color: var(--cat); font-weight: 600; }
-@keyframes tileIn { from { opacity: 0; translate: 0 70px; scale: .85; } to { opacity: 1; translate: 0 0; scale: 1; } }
-@keyframes spin { to { rotate: 360deg; } }
-.hero__wave { position: absolute; left: 0; right: 0; bottom: -1px; width: 100%; height: clamp(50px, 7vw, 110px); fill: var(--bg); }
+/* Cream sheet that rises over the hero */
+.sheet { position: relative; z-index: 2; margin-top: -24px; border-radius: 24px 24px 0 0; background: var(--paper-tex), var(--cream); }
 
-/* Flavour ticker */
-.ticker {
-  position: relative; z-index: 3; width: 104%; margin: clamp(-64px, -5vw, -40px) 0 0 -2%;
-  background: var(--yellow-400); color: var(--red-700);
-  rotate: -2deg; padding: 14px 0; overflow: hidden;
-  box-shadow: 0 12px 30px -16px rgba(86,8,16,.5);
-}
-.ticker__track { display: flex; width: max-content; animation: marquee 48s linear infinite; }
-.ticker__item { display: flex; align-items: center; gap: 28px; padding-right: 28px; font-family: var(--font-display); font-weight: 800; font-size: clamp(1.05rem, .9rem + .7vw, 1.5rem); letter-spacing: -0.02em; white-space: nowrap; }
-.ticker__item svg { flex: none; }
-@keyframes marquee { to { transform: translateX(-50%); } }
+/* Feature strip */
+.features { display: grid; grid-template-columns: repeat(4, 1fr); padding: 26px 0 22px; }
+.feature { display: flex; align-items: center; gap: 14px; padding: 0 24px; }
+.feature + .feature { border-left: 1px solid var(--line); }
+.feature:first-child { padding-left: 0; }
+.feature__icon { width: 36px; height: 36px; border-radius: 50%; border: 1.5px solid #C9A98C; color: var(--maroon); display: grid; place-items: center; flex: none; }
+.feature b { display: block; font-size: 14px; font-weight: 700; }
+.feature small { display: block; font-size: 11.5px; color: var(--muted); }
 
-/* ==========================================================================
-   6. PRODUCTS: intro, sticky tabs, category rows
-   ========================================================================== */
-.products { padding-top: var(--section-y); }
-.products__head { display: grid; grid-template-columns: 1fr auto; gap: var(--s-5); align-items: end; margin-bottom: var(--s-6); }
+/* Category bar */
+.catbar-wrap { position: sticky; top: calc(var(--nav-h) + 6px); z-index: 50; padding: 10px 0; }
+.catbar { max-width: 1344px; margin-inline: auto; width: calc(100% - 2 * var(--gutter)); background: var(--yellow); border-radius: 999px; padding: 14px 18px; box-shadow: 0 10px 24px -16px rgba(120,60,0,.55); overflow-x: auto; scrollbar-width: none; }
+.catbar::-webkit-scrollbar { display: none; }
+.catbar ul { display: flex; align-items: center; justify-content: space-between; list-style: none; min-width: max-content; gap: 4px; }
+.catbar li { display: flex; align-items: center; }
+.catbar li + li::before { content: ''; width: 1px; height: 16px; background: rgba(110, 11, 16, .35); margin-right: 4px; }
+.catbar li:nth-child(2)::before { display: none; }
+.catbar button { border: 0; background: transparent; cursor: pointer; padding: 10px 26px; border-radius: 999px; font-size: 13.5px; font-weight: 700; color: var(--ink); white-space: nowrap; transition: background-color .25s, color .25s; }
+.catbar button.is-active { background: var(--red); color: #fff; padding-inline: 38px; box-shadow: 0 6px 14px -8px rgba(140,10,16,.9); }
+@media (hover: hover) { .catbar button:not(.is-active):hover { background: rgba(255,255,255,.45); } }
 
-.tabs {
-  position: sticky; top: var(--header-h); z-index: var(--z-tabs);
-  background: rgba(255, 252, 246, .9);
-  -webkit-backdrop-filter: blur(14px); backdrop-filter: blur(14px);
-  border-block: 1px solid var(--border);
-}
-.tabs__scroller { overflow-x: auto; scrollbar-width: none; -webkit-overflow-scrolling: touch; }
-.tabs__scroller::-webkit-scrollbar { display: none; }
-.tabs__inner { display: flex; gap: 8px; width: max-content; padding: 12px var(--edge); }
-.tab {
-  display: inline-flex; align-items: center; gap: 8px; min-height: 44px; padding: 0 16px;
-  border-radius: var(--r-pill); border: 1.5px solid var(--border); background: var(--surface);
-  font-weight: 600; font-size: var(--fs-sm); text-decoration: none; white-space: nowrap;
-  transition: background-color var(--dur-2), color var(--dur-2), border-color var(--dur-2);
-}
-.tab__dot { width: 10px; height: 10px; border-radius: 50%; background: var(--cat); }
-.tab__count { font-size: var(--fs-xs); padding: 2px 8px; border-radius: var(--r-pill); background: var(--surface-alt); color: var(--text-muted); transition: inherit; }
-.tab.is-active { background: var(--ink-900); border-color: var(--ink-900); color: var(--white); }
-.tab.is-active .tab__dot { background: var(--yellow-400); }
-.tab.is-active .tab__count { background: rgba(255,255,255,.16); color: var(--white); }
-@media (hover: hover) { .tab:not(.is-active):hover { border-color: var(--cat); } }
+/* Intro */
+.intro { display: grid; grid-template-columns: 1fr 1fr; align-items: center; gap: 40px; padding-block: 34px 44px; }
+.kicker { font-size: 12px; font-weight: 800; letter-spacing: .04em; text-transform: uppercase; color: var(--red); }
+.intro h2 { font-size: clamp(32px, 1.6rem + 1.4vw, 44px); margin-top: 10px; }
+.intro p { margin-top: 14px; max-width: 34ch; color: var(--ink-2); }
+.intro .btn { margin-top: 26px; min-width: 236px; }
+.intro__art { justify-self: end; width: min(100%, 600px); mix-blend-mode: multiply; }
 
-.cat { padding-block: clamp(40px, 5vw, 72px) clamp(8px, 2vw, 24px); scroll-margin-top: calc(var(--header-h) + 64px); }
-.cat + .cat { border-top: 1px solid var(--border); }
-.cat__head { display: flex; justify-content: space-between; align-items: flex-end; gap: var(--s-5); margin-bottom: var(--s-5); }
-.cat__title { font-size: var(--fs-3xl); display: flex; align-items: baseline; flex-wrap: wrap; gap: 4px 14px; }
-.cat__bn { font-size: var(--fs-xl); font-weight: 600; color: var(--cat); }
-.cat__intro { color: var(--text-muted); max-width: 62ch; margin-top: var(--s-3); }
-.cat__controls { display: flex; align-items: center; gap: 10px; flex: none; }
-.cat__count { font-size: var(--fs-sm); font-weight: 700; color: var(--cat); background: var(--tint); padding: 8px 14px; border-radius: var(--r-pill); margin-right: 6px; white-space: nowrap; }
-
-/* Carousel */
-.carousel { position: relative; }
-.carousel__viewport {
-  overflow-x: auto; overflow-y: hidden; scroll-behavior: auto;
-  scrollbar-width: none; -webkit-overflow-scrolling: touch; overscroll-behavior-x: contain;
-  cursor: grab;
-}
-.carousel__viewport::-webkit-scrollbar { display: none; }
-.carousel__viewport.is-dragging { cursor: grabbing; user-select: none; }
-.carousel__viewport.is-dragging .card { pointer-events: none; }
-.carousel__track { position: relative; display: flex; gap: clamp(14px, 1.6vw, 22px); width: max-content; padding: 14px var(--edge) 34px; }
-.carousel__foot { display: flex; align-items: center; gap: var(--s-5); }
-.carousel__progress { position: relative; flex: 1; height: 4px; border-radius: 4px; background: var(--border); overflow: hidden; }
-.carousel__bar { position: absolute; top: 0; bottom: 0; left: 0; border-radius: 4px; background: var(--cat); transition: left 120ms linear, width var(--dur-2); }
-.carousel__hint { font-size: var(--fs-sm); color: var(--text-muted); white-space: nowrap; }
-.hint-touch { display: none; }
-@media (hover: none) {
-  .carousel__viewport { scroll-snap-type: x mandatory; scroll-padding-inline: var(--edge); cursor: auto; }
-  .card { scroll-snap-align: start; }
-  .hint-desktop { display: none; } .hint-touch { display: inline; }
-}
+/* Category rows */
+.row { padding: 26px 0 30px; scroll-margin-top: calc(var(--nav-h) + 110px); }
+.row + .row { border-top: 1px solid var(--line); }
+.row[hidden] { display: none; }
+.row__head { display: flex; align-items: center; justify-content: space-between; gap: 16px; margin-bottom: 18px; }
+.row__title { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 12px; font-size: clamp(26px, 1.3rem + .8vw, 32px); }
+.row__count { white-space: nowrap; font-family: var(--f-sans); font-size: 13px; font-weight: 600; color: var(--red); letter-spacing: 0; }
+.row__view { min-height: 32px; padding: 0 22px; background: var(--paper); font-size: 12px; }
+.row__view svg { transition: transform .3s var(--ease); }
+.row.is-expanded .row__view svg { transform: rotate(90deg); }
+.row__body { display: grid; grid-template-columns: repeat(5, 1fr); gap: 16px; align-items: center; }
+.row__art { grid-column: span var(--art-span, 2); justify-self: end; align-self: center; width: auto; max-width: 100%; max-height: 226px; object-fit: contain; mix-blend-mode: multiply; pointer-events: none; }
+.row.is-expanded .row__art, .row.is-filtered .row__art { display: none; }
+.card.is-extra { display: none; }
+.row.is-expanded .card.is-extra, .row.is-filtered .card.is-extra { display: flex; animation: rise .5s var(--ease) both; }
+@keyframes rise { from { opacity: 0; translate: 0 18px; } }
 
 /* Product card */
-.card {
-  --lift: 0px; --rot: 0deg; --scale: 1; --shift: 0px;
-  position: relative; flex: 0 0 var(--card-w);
-  display: flex; flex-direction: column; text-align: left;
-  background: var(--surface); border: 1px solid var(--border); border-radius: var(--r-xl);
-  padding: 10px; cursor: pointer; box-shadow: var(--sh-1);
-  transition: transform var(--dur-3) var(--ease-out), box-shadow var(--dur-3) var(--ease-out), border-color var(--dur-2);
-  -webkit-tap-highlight-color: transparent;
-}
-.card.is-tilting { transition-duration: 140ms, var(--dur-3), var(--dur-2); }
-.card { opacity: 0; }
-.card.is-in { animation: cardIn var(--dur-4) var(--ease-out) both; animation-delay: calc(var(--d, 0) * 70ms); }
-@keyframes cardIn { from { opacity: 0; translate: 0 36px; } to { opacity: 1; translate: 0 0; } }
-.card:active { transform: scale(.98); }
-
-.card__media {
-  position: relative; aspect-ratio: 1 / 1; border-radius: 20px; overflow: hidden;
-  background: radial-gradient(circle at 50% 62%, var(--tint-2) 0%, var(--tint) 70%);
-  display: grid; place-items: center;
-}
-.card__media::before {
-  content: ''; position: absolute; width: 62%; aspect-ratio: 1; border-radius: 50%;
-  background: rgba(255,255,255,.45); top: 50%; left: 50%; translate: -50% -42%;
-}
-.card__img {
-  position: relative; width: 80%; height: 80%; object-fit: contain;
-  filter: drop-shadow(0 14px 16px rgba(33,17,12,.24));
-  transform: translate3d(var(--shift), var(--lift), 0) rotate(var(--rot)) scale(var(--scale));
-  transition: transform var(--dur-3) var(--ease-out);
-  -webkit-user-drag: none; user-select: none;
-}
-.card__tag {
-  position: absolute; top: 12px; left: 12px;
-  font-size: var(--fs-xs); font-weight: 700; color: var(--cat);
-  background: rgba(255,255,255,.88); padding: 5px 10px; border-radius: var(--r-pill);
-}
-.card__body { display: flex; flex-direction: column; gap: 6px; padding: 14px 8px 6px; flex: 1; }
-.card__name { font-family: var(--font-display); font-weight: 700; font-size: 1.25rem; line-height: 1.15; letter-spacing: -0.02em; }
-.card__flavors { font-size: var(--fs-sm); color: var(--text-muted); line-height: 1.45; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; min-height: 2.9em; }
-.card__foot { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-top: auto; padding-top: 8px; }
-.card__pack { font-size: var(--fs-xs); font-weight: 700; color: var(--ink-700); background: var(--surface-alt); padding: 6px 10px; border-radius: var(--r-pill); }
-.card__go { width: 40px; height: 40px; border-radius: 50%; flex: none; display: grid; place-items: center; background: var(--surface-alt); transition: background-color var(--dur-2), color var(--dur-2), transform var(--dur-3) var(--ease-spring); }
+.card { position: relative; display: flex; flex-direction: column; text-align: left; background: var(--paper); border: 1px solid rgba(60,30,20,.08); border-radius: var(--r-card); padding: 8px; box-shadow: var(--sh-card); cursor: pointer; min-width: 0; transition: transform .35s var(--ease), box-shadow .35s var(--ease); }
+.card__media { position: relative; aspect-ratio: 1 / .8; border-radius: 12px; background: var(--cream-2); display: grid; place-items: center; overflow: hidden; }
+.card__img { width: 74%; height: 84%; object-fit: contain; filter: drop-shadow(0 10px 12px rgba(60,30,20,.22)); transition: transform .4s var(--ease); user-select: none; -webkit-user-drag: none; }
+.card__body { display: flex; flex-direction: column; padding: 12px 6px 4px; flex: 1; }
+.card__name { font-size: 13px; font-weight: 700; line-height: 1.3; display: -webkit-box; -webkit-line-clamp: 1; -webkit-box-orient: vertical; overflow: hidden; }
+.card__sub { font-size: 12px; color: var(--muted); line-height: 1.35; display: -webkit-box; -webkit-line-clamp: 1; -webkit-box-orient: vertical; overflow: hidden; }
+.card__foot { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-top: auto; padding-top: 12px; }
+.card__pack { font-size: 14px; font-weight: 800; color: var(--red); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.card__cart { width: 30px; height: 30px; border-radius: 50%; background: var(--yellow); color: var(--ink); display: grid; place-items: center; flex: none; transition: transform .3s var(--ease), background-color .25s; }
 @media (hover: hover) and (pointer: fine) {
-  .card:hover { transform: translateY(-8px); box-shadow: var(--sh-3); border-color: transparent; }
-  .card:hover .card__img { --lift: -10px; --rot: -4deg; --scale: 1.08; }
-  .card:hover .card__go { background: var(--primary); color: var(--white); transform: rotate(-45deg); }
+  .card:hover { transform: translateY(-6px); box-shadow: 0 22px 40px -22px rgba(90,20,10,.45); }
+  .card:hover .card__img { transform: translateY(-6px) rotate(-3deg) scale(1.06); }
+  .card:hover .card__cart { background: var(--red); color: #fff; transform: scale(1.08); }
 }
-.card:focus-visible { outline-offset: 4px; border-radius: var(--r-xl); }
+.is-missing::after { content: attr(data-initials); position: absolute; inset: 0; display: grid; place-items: center; font-family: var(--f-serif); font-size: 40px; color: var(--red); opacity: .4; }
 
-/* Fallback when a product image fails to load */
-.is-missing { position: relative; }
-.is-missing::after {
-  content: attr(data-initials); position: absolute; inset: 0; display: grid; place-items: center;
-  font-family: var(--font-display); font-weight: 800; font-size: 3rem; color: var(--cat); opacity: .55;
-}
+/* ============================== HERITAGE BAND ============================== */
+.heritage { position: relative; overflow: hidden; color: #fff; margin-top: 30px; background: var(--paper-tex), radial-gradient(80% 130% at 20% 50%, #A8141B 0%, #8B0F15 55%, #6E0B10 100%); }
+.heritage__inner { position: relative; display: grid; grid-template-columns: 1fr 1fr; align-items: center; min-height: 296px; }
+.heritage__copy { position: relative; z-index: 1; padding: 46px 0; grid-column: 1 / -1; }
+.heritage h2 { font-size: clamp(30px, 1.5rem + 1.2vw, 42px); font-weight: 600; max-width: 22ch; }
+.heritage p { margin-top: 14px; color: rgba(255,255,255,.88); }
+.heritage .btn { margin-top: 24px; min-width: 268px; }
+.heritage__photos { position: absolute; top: 0; bottom: 0; right: 0; width: 50%; }
+.heritage__photos img { width: 100%; height: 100%; object-fit: cover; object-position: center; -webkit-mask-image: linear-gradient(90deg, transparent 0, #000 12%); mask-image: linear-gradient(90deg, transparent 0, #000 12%); }
 
-/* ==========================================================================
-   7. PRODUCT MODAL (centred dialog)
-   ========================================================================== */
-.modal {
-  position: fixed; inset: 0; margin: auto;
-  width: min(980px, calc(100% - 32px)); height: fit-content;
-  max-width: none; max-height: none;
-  padding: 0; border: 0; background: transparent; color: var(--text); overflow: visible;
-}
-.modal::backdrop { background: rgba(33, 17, 12, .62); -webkit-backdrop-filter: blur(6px); backdrop-filter: blur(6px); animation: fadeIn var(--dur-3) var(--ease-out); }
-.modal.is-closing::backdrop { animation: fadeOut var(--dur-2) ease-in forwards; }
-.modal__panel {
-  display: grid; grid-template-columns: 1fr 1.05fr; grid-template-rows: 100%;
-  height: min(620px, 86vh); height: min(620px, 86dvh);
-  background: var(--surface); border-radius: var(--r-xl); overflow: hidden; box-shadow: var(--sh-3);
-  animation: modalIn var(--dur-3) var(--ease-out);
-}
-.modal.is-closing .modal__panel { animation: modalOut var(--dur-2) ease-in forwards; }
-@keyframes modalIn { from { opacity: 0; transform: translateY(28px) scale(.95); } }
-@keyframes modalOut { to { opacity: 0; transform: translateY(16px) scale(.97); } }
-@keyframes fadeIn { from { opacity: 0; } }
-@keyframes fadeOut { to { opacity: 0; } }
+/* ============================== COMPANIES ============================== */
+.companies { padding: 52px 0 40px; }
+.companies h2 { font-size: clamp(28px, 1.4rem + 1vw, 36px); }
+.companies > .container > p { margin-top: 10px; color: var(--ink-2); }
+.companies__grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 32px; margin-top: 36px; }
+.org { background: var(--paper); border-radius: var(--r-card); box-shadow: var(--sh-card); padding: 22px 26px 24px; transition: transform .35s var(--ease), box-shadow .35s; }
+@media (hover: hover) { .org:hover { transform: translateY(-4px); box-shadow: 0 22px 40px -24px rgba(90,20,10,.45); } }
+.org__badge { display: inline-grid; place-items: center; min-width: 40px; height: 28px; padding: 0 8px; border-radius: 6px; font-weight: 800; font-size: 13px; color: #fff; letter-spacing: .02em; }
+.org h3 { font-family: var(--f-sans); font-size: 15px; font-weight: 700; letter-spacing: 0; margin-top: 8px; line-height: 1.3; }
+.org p { font-size: 12.5px; color: var(--muted); margin-top: 2px; line-height: 1.45; }
 
-.modal__close {
-  position: absolute; top: 14px; right: 14px; z-index: 3;
-  width: 46px; height: 46px; border-radius: 50%; border: 0; cursor: pointer;
-  background: var(--surface); box-shadow: var(--sh-2); display: grid; place-items: center;
-  transition: transform var(--dur-2) var(--ease-out), background-color var(--dur-2), color var(--dur-2);
-}
-@media (hover: hover) { .modal__close:hover { transform: rotate(90deg); background: var(--primary); color: var(--white); } }
+/* ============================== STOCKIST CTA ============================== */
+.stock { position: relative; padding: 10px 0 30px; }
+.stock__leaf { position: absolute; left: 0; top: -30px; width: 108px; mix-blend-mode: multiply; pointer-events: none; }
+.stock__card { position: relative; overflow: hidden; display: flex; align-items: center; justify-content: space-between; gap: 32px; min-height: 130px; padding: 26px 64px; border-radius: 22px; background: linear-gradient(90deg, #FFC629, #FFCF4A); }
+.stock__card h2 { font-size: clamp(24px, 1.2rem + .9vw, 32px); color: var(--maroon-dark); font-weight: 600; }
+.stock__card p { margin-top: 8px; max-width: 34ch; font-size: 14px; color: #6A3A17; }
+.stock__right { display: flex; align-items: center; gap: 34px; }
+.stock__right .btn { min-width: 252px; }
+.stock__chips { width: 170px; mix-blend-mode: multiply; opacity: .85; }
 
-.modal__media {
-  position: relative; display: grid; place-items: center; overflow: hidden;
-  background: radial-gradient(circle at 50% 58%, var(--tint-2) 0%, var(--tint) 68%);
-}
-.modal__media::before { content: ''; position: absolute; width: 64%; aspect-ratio: 1; border-radius: 50%; background: rgba(255,255,255,.45); }
-.modal__img { position: relative; width: 76%; height: 76%; object-fit: contain; filter: drop-shadow(0 22px 26px rgba(33,17,12,.28)); animation: float 5s ease-in-out infinite; user-select: none; }
-@keyframes float { 50% { translate: 0 -10px; } }
-.modal__tag { position: absolute; top: 18px; left: 18px; z-index: 1; font-size: var(--fs-xs); font-weight: 700; color: var(--cat); background: rgba(255,255,255,.9); padding: 6px 12px; border-radius: var(--r-pill); }
+/* ============================== CONTACT ============================== */
+.contact { position: relative; padding: 24px 0 26px; }
+.contact__building { position: absolute; left: 0; bottom: 0; width: 190px; mix-blend-mode: multiply; pointer-events: none; }
+.contact__grid { display: grid; grid-template-columns: 1fr 516px; gap: 64px; align-items: start; padding-left: 110px; padding-right: 70px; }
+.contact .kicker { display: inline-flex; align-items: center; gap: 8px; font-size: 11px; }
+.contact .kicker::before { content: ''; width: 18px; height: 1.5px; background: currentColor; }
+.contact h2 { font-size: clamp(30px, 1.4rem + 1vw, 36px); margin-top: 8px; }
+.contact__lede { margin-top: 10px; max-width: 40ch; color: var(--ink-2); }
+.info { list-style: none; display: grid; gap: 18px; margin-top: 26px; }
+.info li { display: flex; gap: 16px; align-items: flex-start; }
+.info__icon { width: 24px; color: var(--red); flex: none; padding-top: 2px; }
+.info b { display: block; font-size: 14px; }
+.info span, .info a { font-size: 13.5px; color: var(--ink-2); }
+.info a { font-weight: 700; color: var(--ink); }
+@media (hover: hover) { .info a:hover { color: var(--red); } }
 
-.modal__body { display: flex; flex-direction: column; min-height: 0; }
-.modal__content { flex: 1; min-height: 0; overflow-y: auto; overscroll-behavior: contain; padding: clamp(24px, 3.4vw, 44px); padding-right: clamp(56px, 6vw, 72px); display: flex; flex-direction: column; gap: var(--s-5); }
-.modal__cat { font-size: var(--fs-sm); font-weight: 700; color: var(--cat); display: flex; gap: 8px; flex-wrap: wrap; }
-.modal__title { font-size: clamp(1.8rem, 1.3rem + 1.8vw, 2.6rem); margin-top: -12px; }
-.modal__desc { color: var(--ink-700); font-size: var(--fs-lg); line-height: 1.6; }
-.modal__label { font-family: var(--font-body); font-size: var(--fs-sm); font-weight: 700; color: var(--text-muted); letter-spacing: 0; margin-bottom: 10px; }
-.chips { list-style: none; display: flex; flex-wrap: wrap; gap: 8px; }
-.chips li { padding: 8px 14px; border-radius: var(--r-pill); background: var(--surface-alt); font-size: var(--fs-sm); font-weight: 600; }
-.chips--tint li { background: var(--tint); color: var(--ink-900); }
-.modal__ing { font-size: var(--fs-sm); color: var(--ink-700); line-height: 1.7; }
-
-.modal__nav { display: flex; align-items: center; justify-content: space-between; gap: var(--s-3); padding: 14px clamp(16px, 2.4vw, 28px); border-top: 1px solid var(--border); background: var(--surface); }
-.modal__step { display: flex; align-items: center; gap: 10px; min-height: 52px; padding: 6px 12px; border: 0; background: transparent; border-radius: var(--r-md); cursor: pointer; text-align: left; max-width: 42%; transition: background-color var(--dur-2); }
-.modal__step--next { text-align: right; flex-direction: row; }
-.modal__step span { display: flex; flex-direction: column; min-width: 0; }
-.modal__step small { font-size: var(--fs-xs); color: var(--text-muted); }
-.modal__step b { font-size: var(--fs-sm); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-.modal__step svg { flex: none; }
-@media (hover: hover) { .modal__step:hover { background: var(--surface-alt); } }
-.modal__counter { font-size: var(--fs-sm); font-weight: 700; color: var(--text-muted); font-variant-numeric: tabular-nums; }
-
-.is-swap-next { animation: swapNext var(--dur-3) var(--ease-out); }
-.is-swap-prev { animation: swapPrev var(--dur-3) var(--ease-out); }
-@keyframes swapNext { from { opacity: 0; transform: translateX(24px); } }
-@keyframes swapPrev { from { opacity: 0; transform: translateX(-24px); } }
-
-/* ==========================================================================
-   8. HERITAGE TIMELINE
-   ========================================================================== */
-.heritage {
-  color: var(--white); padding-block: var(--section-y);
-  background:
-    radial-gradient(circle at 1px 1px, rgba(255,255,255,.07) 1px, transparent 0) 0 0 / 22px 22px,
-    linear-gradient(160deg, var(--red-700), var(--red-900));
-}
-.heritage .kicker { color: var(--yellow-400); }
-.heritage .section-lede { color: rgba(255,255,255,.78); }
-.timeline { list-style: none; display: grid; grid-template-columns: repeat(4, 1fr); gap: var(--s-6); margin-top: var(--s-8); position: relative; }
-.timeline::before { content: ''; position: absolute; top: 28px; left: 28px; right: 0; height: 2px; background: linear-gradient(90deg, var(--yellow-400), rgba(255,199,44,.15)); }
-.step { position: relative; padding-top: 84px; }
-.step__dot {
-  position: absolute; top: 0; left: 0; width: 56px; height: 56px; border-radius: 50%;
-  background: var(--yellow-400); color: var(--red-900); display: grid; place-items: center;
-  font-family: var(--font-display); font-weight: 800; font-size: 1.3rem;
-  box-shadow: 0 0 0 8px var(--red-700);
-}
-.step__when { font-size: var(--fs-sm); font-weight: 700; color: var(--yellow-300); }
-.step h3 { font-size: var(--fs-xl); margin-top: 4px; }
-.step p { color: rgba(255,255,255,.8); font-size: var(--fs-sm); line-height: 1.7; margin-top: var(--s-3); }
-
-/* ==========================================================================
-   9. SISTER CONCERNS + EXPORT CTA
-   ========================================================================== */
-.group { padding-block: var(--section-y); }
-.group__grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: var(--s-5); margin-top: var(--s-7); }
-.org { background: var(--surface); border: 1px solid var(--border); border-radius: var(--r-lg); padding: var(--s-6) var(--s-5); display: flex; flex-direction: column; gap: var(--s-3); }
-.org__mark { width: 52px; height: 52px; border-radius: var(--r-md); display: grid; place-items: center; font-family: var(--font-display); font-weight: 800; font-size: 1.1rem; color: var(--white); }
-.org h3 { font-size: var(--fs-xl); }
-.org__meta { font-size: var(--fs-sm); font-weight: 700; color: var(--primary); }
-.org p { font-size: var(--fs-sm); color: var(--text-muted); line-height: 1.65; }
-
-.export { padding-bottom: var(--section-y); }
-.export__card {
-  position: relative; overflow: hidden; border-radius: var(--r-xl);
-  background: var(--yellow-400); color: var(--red-900);
-  padding: clamp(32px, 5vw, 64px); display: grid; grid-template-columns: 1.4fr auto; gap: var(--s-6); align-items: center;
-}
-.export__card::after { content: ''; position: absolute; right: -80px; top: -80px; width: 280px; aspect-ratio: 1; border-radius: 50%; background: repeating-conic-gradient(rgba(214,32,42,.14) 0 8deg, transparent 8deg 20deg); }
-.export__card h2 { font-size: var(--fs-3xl); position: relative; z-index: 1; }
-.export__card p { margin-top: var(--s-3); max-width: 52ch; font-size: var(--fs-lg); color: var(--red-700); position: relative; z-index: 1; }
-.export__card .btn { position: relative; z-index: 1; }
-
-/* ==========================================================================
-   10. CONTACT
-   ========================================================================== */
-.contact { padding-block: var(--section-y); background: var(--surface-alt); }
-.contact__grid { display: grid; grid-template-columns: .9fr 1.1fr; gap: clamp(32px, 5vw, 72px); align-items: start; }
-.info { display: grid; gap: var(--s-3); margin-top: var(--s-6); }
-.info__item { display: flex; gap: var(--s-4); padding: var(--s-4); border-radius: var(--r-md); background: var(--surface); border: 1px solid var(--border); }
-.info__icon { width: 44px; height: 44px; border-radius: var(--r-sm); flex: none; display: grid; place-items: center; background: var(--tint, #FFE0D6); color: var(--primary); }
-.info__item h3 { font-family: var(--font-body); font-size: var(--fs-sm); font-weight: 700; color: var(--text-muted); letter-spacing: 0; }
-.info__item p, .info__item a { font-size: var(--fs-md); line-height: 1.55; overflow-wrap: anywhere; }
-.info__item a { font-weight: 700; text-decoration: none; }
-@media (hover: hover) { .info__item a:hover { color: var(--primary); } }
-.info__note { font-size: var(--fs-sm); color: var(--text-muted); }
-
-.form { background: var(--surface); border-radius: var(--r-xl); padding: clamp(24px, 4vw, 44px); box-shadow: var(--sh-2); display: grid; gap: var(--s-4); }
-.form h3 { font-size: var(--fs-2xl); }
-.form__row { display: grid; grid-template-columns: 1fr 1fr; gap: var(--s-4); }
-.field { display: grid; gap: 6px; }
-.field label { font-size: var(--fs-sm); font-weight: 700; }
-.field input, .field select, .field textarea {
-  width: 100%; min-height: 50px; padding: 12px 16px; font: inherit; font-size: 16px;
-  border: 1.5px solid var(--border); border-radius: var(--r-md); background: var(--bg); color: var(--text);
-  transition: border-color var(--dur-2), box-shadow var(--dur-2);
-}
-.field textarea { min-height: 130px; resize: vertical; }
-.field input:focus, .field select:focus, .field textarea:focus { outline: none; border-color: var(--primary); box-shadow: 0 0 0 4px rgba(214,32,42,.14); }
-.field__error { display: none; font-size: var(--fs-xs); font-weight: 600; color: var(--red-600); }
-.field.has-error input, .field.has-error textarea { border-color: var(--red-600); }
+.form { background: var(--paper); border-radius: 20px; padding: 30px 30px 26px; box-shadow: 0 24px 50px -30px rgba(90,30,10,.45); display: grid; gap: 14px; }
+.form h3 { font-family: var(--f-sans); font-size: 18px; font-weight: 700; letter-spacing: 0; margin-bottom: 4px; }
+.form__row { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+.field { position: relative; display: grid; }
+.field input, .field select, .field textarea { width: 100%; min-height: 36px; padding: 8px 12px; font-size: 13px; border: 1px solid rgba(60,30,20,.16); border-radius: 8px; background: #fff; transition: border-color .2s, box-shadow .2s; }
+.field select { appearance: none; -webkit-appearance: none; background: #fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 24 24' fill='none' stroke='%231F120D' stroke-width='2.5' stroke-linecap='round'%3E%3Cpath d='M6 9l6 6 6-6'/%3E%3C/svg%3E") no-repeat right 12px center; padding-right: 34px; }
+.field textarea { min-height: 76px; resize: vertical; }
+.field input::placeholder, .field textarea::placeholder { color: #6E5E56; }
+.field input:focus, .field select:focus, .field textarea:focus { outline: none; border-color: var(--red); box-shadow: 0 0 0 3px rgba(200,22,30,.14); }
+.field__error { display: none; font-size: 11.5px; font-weight: 600; color: var(--red); margin-top: 4px; }
+.field.has-error input, .field.has-error textarea { border-color: var(--red); }
 .field.has-error .field__error { display: block; }
-.form__status { font-size: var(--fs-sm); color: var(--text-muted); }
-.form__status.is-success { color: #16675F; font-weight: 700; }
+.form .btn--red { width: 100%; min-height: 40px; margin-top: 6px; background: #B8121A; }
+.form__status { font-size: 12.5px; color: var(--muted); text-align: center; }
+.form__status.is-success { color: #1D6B48; font-weight: 700; }
 
-/* ==========================================================================
-   11. FOOTER + BACK TO TOP
-   ========================================================================== */
-.footer { background: var(--red-900); color: rgba(255,255,255,.82); padding: var(--s-8) 0 calc(var(--s-5) + env(safe-area-inset-bottom)); }
-.footer__grid { display: grid; grid-template-columns: 1.5fr 1fr 1fr 1fr; gap: var(--s-6); padding-bottom: var(--s-7); border-bottom: 1px solid rgba(255,255,255,.14); }
-.footer .logo { color: var(--white); }
-.footer__about { margin-top: var(--s-4); max-width: 34ch; font-size: var(--fs-sm); }
-.footer h4 { font-family: var(--font-body); font-size: var(--fs-sm); font-weight: 700; color: var(--yellow-400); letter-spacing: 0; margin-bottom: var(--s-4); }
-.footer ul { list-style: none; display: grid; gap: 10px; }
-.footer ul a { text-decoration: none; font-size: var(--fs-sm); }
-@media (hover: hover) { .footer ul a:hover { color: var(--white); text-decoration: underline; text-underline-offset: 3px; } }
-.footer__bottom { display: flex; justify-content: space-between; align-items: center; gap: var(--s-4); flex-wrap: wrap; padding-top: var(--s-5); font-size: var(--fs-sm); }
-.social { display: flex; gap: 10px; }
-.social a { width: 42px; height: 42px; border-radius: 50%; display: grid; place-items: center; background: rgba(255,255,255,.1); transition: background-color var(--dur-2), color var(--dur-2); }
-@media (hover: hover) { .social a:hover { background: var(--yellow-400); color: var(--red-900); } }
+/* ============================== FOOTER ============================== */
+.footer { background: var(--paper-tex), linear-gradient(180deg, #86101A, #6E0B10); color: rgba(255,255,255,.82); padding: 30px 0 14px; }
+.footer__grid { display: grid; grid-template-columns: 1.55fr 1fr 1fr .62fr; gap: 0; }
+.footer__grid > div { padding: 0 32px; }
+.footer__grid > div:first-child { padding-left: 0; }
+.footer__grid > div + div { border-left: 1px solid rgba(255,255,255,.14); }
+.flogo { display: inline-flex; align-items: center; gap: 12px; }
+.flogo__pill { display: inline-grid; place-items: center; height: 36px; padding: 0 16px; border-radius: 999px; background: var(--yellow); color: var(--red); font-family: var(--f-logo); font-size: 19px; line-height: 1; box-shadow: inset 0 0 0 2px var(--red), 0 0 0 1.5px var(--yellow); }
+.flogo small { font-size: 11px; color: rgba(255,255,255,.75); }
+.footer__about { margin-top: 12px; max-width: 32ch; font-size: 12.5px; line-height: 1.6; }
+.footer h4 { font-size: 12.5px; font-weight: 700; color: var(--yellow); margin-bottom: 8px; }
+.footer ul { list-style: none; display: grid; gap: 2px; }
+.footer ul a { font-size: 12.5px; }
+@media (hover: hover) { .footer ul a:hover { color: #fff; text-decoration: underline; text-underline-offset: 3px; } }
+.social { display: flex; gap: 10px; margin-top: 4px; }
+.social a { width: 30px; height: 30px; border-radius: 50%; display: grid; place-items: center; background: #fff; color: var(--maroon); transition: background-color .25s, color .25s, transform .25s var(--ease); }
+@media (hover: hover) { .social a:hover { background: var(--yellow); transform: translateY(-2px); } }
+.footer__bottom { display: flex; justify-content: space-between; gap: 16px; flex-wrap: wrap; margin-top: 24px; padding-top: 12px; border-top: 1px solid rgba(255,255,255,.12); font-size: 11.5px; }
+.footer__legal { display: flex; gap: 0; }
+.footer__legal a { padding: 0 14px; }
+.footer__legal a + a { border-left: 1px solid rgba(255,255,255,.3); }
+.footer__legal a:last-child { padding-right: 0; }
 
-.to-top {
-  position: fixed; right: max(16px, env(safe-area-inset-right)); bottom: max(16px, env(safe-area-inset-bottom)); z-index: var(--z-fab);
-  width: 52px; height: 52px; border-radius: 50%; border: 0; cursor: pointer;
-  background: var(--ink-900); color: var(--white); box-shadow: var(--sh-2);
-  display: grid; place-items: center;
-  opacity: 0; translate: 0 16px; pointer-events: none;
-  transition: opacity var(--dur-2), translate var(--dur-3) var(--ease-out), background-color var(--dur-2);
-}
+.to-top { position: fixed; right: max(16px, env(safe-area-inset-right)); bottom: max(16px, env(safe-area-inset-bottom)); z-index: 90; width: 48px; height: 48px; border-radius: 50%; border: 0; cursor: pointer; background: var(--red); color: #fff; box-shadow: 0 12px 26px -12px rgba(140,10,16,.9); display: grid; place-items: center; opacity: 0; translate: 0 14px; pointer-events: none; transition: opacity .25s, translate .35s var(--ease); }
 .to-top.is-visible { opacity: 1; translate: 0 0; pointer-events: auto; }
-@media (hover: hover) { .to-top:hover { background: var(--primary); } }
 
-/* Section reveal (one gentle treatment, used sparingly) */
-[data-reveal] { opacity: 0; translate: 0 24px; transition: opacity var(--dur-4) var(--ease-out), translate var(--dur-4) var(--ease-out); }
+/* ============================== PRODUCT MODAL ============================== */
+.modal { position: fixed; inset: 0; margin: auto; width: min(920px, calc(100% - 32px)); height: fit-content; max-width: none; max-height: none; padding: 0; border: 0; background: transparent; color: var(--ink); overflow: visible; }
+.modal::backdrop { background: rgba(31,18,13,.6); -webkit-backdrop-filter: blur(6px); backdrop-filter: blur(6px); }
+.modal__panel { display: grid; grid-template-columns: 1fr 1.05fr; height: min(580px, 86dvh); background: var(--paper); border-radius: 22px; overflow: hidden; box-shadow: 0 40px 80px -30px rgba(40,5,5,.6); animation: modalIn .45s var(--ease); }
+@keyframes modalIn { from { opacity: 0; transform: translateY(24px) scale(.96); } }
+.modal__close { position: absolute; top: 14px; right: 14px; z-index: 3; width: 42px; height: 42px; border-radius: 50%; border: 0; cursor: pointer; background: #fff; box-shadow: 0 8px 20px -10px rgba(0,0,0,.4); display: grid; place-items: center; transition: transform .25s var(--ease), background-color .25s, color .25s; }
+@media (hover: hover) { .modal__close:hover { transform: rotate(90deg); background: var(--red); color: #fff; } }
+.modal__media { position: relative; display: grid; place-items: center; background: var(--paper-tex), radial-gradient(circle at 50% 55%, #FFE7A8, var(--cream-2) 70%); }
+.modal__img { width: 72%; height: 72%; object-fit: contain; filter: drop-shadow(0 22px 24px rgba(60,30,20,.28)); animation: float 5s ease-in-out infinite; }
+@keyframes float { 50% { translate: 0 -10px; } }
+.modal__tag { position: absolute; top: 18px; left: 18px; font-size: 12px; font-weight: 700; color: var(--red); background: #fff; padding: 6px 12px; border-radius: 999px; }
+.modal__body { display: flex; flex-direction: column; min-height: 0; }
+.modal__content { flex: 1; min-height: 0; overflow-y: auto; padding: 40px 56px 28px 40px; display: flex; flex-direction: column; gap: 18px; }
+.modal__cat { font-size: 12px; font-weight: 800; letter-spacing: .04em; text-transform: uppercase; color: var(--red); }
+.modal__title { font-size: clamp(28px, 1.4rem + 1.4vw, 38px); margin-top: -10px; }
+.modal__desc { color: var(--ink-2); font-size: 16px; }
+.modal__label { font-family: var(--f-sans); font-size: 12.5px; font-weight: 700; color: var(--muted); letter-spacing: 0; margin-bottom: 8px; }
+.chips { list-style: none; display: flex; flex-wrap: wrap; gap: 8px; }
+.chips li { padding: 7px 13px; border-radius: 999px; background: var(--cream-2); font-size: 13px; font-weight: 600; }
+.chips--y li { background: #FFE9A8; }
+.modal__ing { font-size: 13.5px; color: var(--ink-2); line-height: 1.7; }
+.modal__nav { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 12px 22px; border-top: 1px solid var(--line); }
+.modal__step { display: flex; align-items: center; gap: 8px; min-height: 46px; padding: 6px 12px; border: 0; background: transparent; border-radius: 12px; cursor: pointer; max-width: 42%; text-align: left; }
+.modal__step--next { text-align: right; }
+.modal__step span { display: flex; flex-direction: column; min-width: 0; }
+.modal__step small { font-size: 11px; color: var(--muted); }
+.modal__step b { font-size: 13px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+@media (hover: hover) { .modal__step:hover { background: var(--cream-2); } }
+.modal__counter { font-size: 12.5px; font-weight: 700; color: var(--muted); font-variant-numeric: tabular-nums; }
+
+[data-reveal] { opacity: 0; translate: 0 22px; transition: opacity .7s var(--ease), translate .7s var(--ease); }
 [data-reveal].is-in { opacity: 1; translate: 0 0; }
 
-/* ==========================================================================
-   12. RESPONSIVE
-   ========================================================================== */
-@media (max-width: 1100px) {
-  .group__grid { grid-template-columns: repeat(2, 1fr); }
-  .footer__grid { grid-template-columns: 1fr 1fr; }
+/* ============================== RESPONSIVE ============================== */
+@media (max-width: 1180px) {
+  .contact__grid { padding-left: 60px; padding-right: 0; grid-template-columns: 1fr 460px; }
+  .companies__grid { gap: 18px; }
 }
-@media (max-width: 980px) {
-  .nav { display: none; }
+@media (max-width: 1024px) {
+  .nav__links, .nav__spacer { display: none; }
   .burger { display: block; }
-  .hero__grid { grid-template-columns: 1fr; }
-  .stage { max-width: 460px; width: 92%; }
-  .timeline { grid-template-columns: 1fr 1fr; row-gap: var(--s-7); }
-  .timeline::before { display: none; }
-  .contact__grid { grid-template-columns: 1fr; }
-  .export__card { grid-template-columns: 1fr; }
+  .hero__photo { width: 58%; opacity: .95; }
+  .features { grid-template-columns: repeat(2, 1fr); row-gap: 18px; }
+  .feature:nth-child(3) { border-left: 0; padding-left: 0; }
+  .row__body { grid-template-columns: repeat(4, 1fr); }
+  .row__art { display: none; }
+  .companies__grid { grid-template-columns: repeat(2, 1fr); }
+  .contact__grid { grid-template-columns: 1fr; padding-left: 0; gap: 36px; }
+  .contact__building { display: none; }
+  .stock__chips { display: none; }
+  .footer__grid { grid-template-columns: 1fr 1fr; row-gap: 26px; }
+  .footer__grid > div:nth-child(3) { border-left: 0; padding-left: 0; }
 }
 @media (max-width: 760px) {
-  :root { --header-h: 64px; }
-  .logo__mark { width: 40px; height: 40px; font-size: .95rem; }
-  .logo__name { font-size: 1.05rem; }
-  .products__head { grid-template-columns: 1fr; }
-  .cat__head { flex-direction: column; align-items: stretch; }
-  .cat__controls { justify-content: space-between; }
-  .cat__count { margin-right: auto; }
-
-  /* Modal becomes a single scrolling column, still centred */
-  .modal { width: calc(100% - 24px); }
-  .modal__panel {
-    display: block; height: auto;
-    max-height: calc(100vh - 32px); max-height: calc(100dvh - 32px);
-    overflow-y: auto; overscroll-behavior: contain;
-  }
-  .modal__media { height: clamp(220px, 38dvh, 320px); }
-  .modal__body { display: block; }
-  .modal__content { overflow: visible; padding: 24px 20px 20px; }
-  .modal__nav { position: sticky; bottom: 0; padding: 10px 12px; }
-  .modal__close { top: 10px; right: 10px; }
-}
-@media (max-width: 640px) {
-  :root { --card-w: min(70vw, 272px); }
-  .header .btn--header { display: none; }
+  :root { --nav-h: 64px; }
+  .hero { padding: calc(var(--nav-h) + 28px) 0 0; min-height: 0; display: flex; flex-direction: column; }
+  .hero__photo { order: 2; }
+  .hero__copy { padding-left: 0; }
+  .hero h1 { font-size: clamp(34px, 10vw, 48px); }
+  .hero__photo { position: relative; top: auto; right: auto; bottom: auto; width: 100%; margin: 28px 0 0; aspect-ratio: 1332 / 822; }
+  .hero__photo img { -webkit-mask-image: linear-gradient(180deg, transparent 0, #000 16%); mask-image: linear-gradient(180deg, transparent 0, #000 16%); }
+  .hero__ctas { gap: 12px; }
   .hero__ctas .btn { flex: 1 1 100%; }
-  .hero__facts { display: grid; grid-template-columns: 1fr 1fr; }
-  .stage { width: 100%; }
-  .timeline { grid-template-columns: 1fr; }
-  .timeline::before { display: block; top: 0; bottom: 0; left: 27px; right: auto; width: 2px; height: auto; background: linear-gradient(180deg, var(--yellow-400), rgba(255,199,44,.15)); }
-  .step { padding: 0 0 0 80px; min-height: 56px; }
-  .group__grid { grid-template-columns: 1fr; }
+  .intro { grid-template-columns: 1fr; }
+  .intro__art { justify-self: center; }
+  .row__body { display: flex; overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none; margin-inline: calc(-1 * var(--gutter)); padding: 4px var(--gutter) 10px; scroll-padding-inline: var(--gutter); }
+  .row__body::-webkit-scrollbar { display: none; }
+  .row__body .card { flex: 0 0 min(46vw, 210px); scroll-snap-align: start; }
+  .row.is-expanded .row__body, .row.is-filtered .row__body { display: grid; grid-template-columns: repeat(2, 1fr); overflow: visible; margin: 0; padding: 0; }
+  .heritage__inner { grid-template-columns: 1fr; }
+  .heritage__photos { position: relative; width: 100%; aspect-ratio: 1092 / 444; }
+  .heritage__photos img { -webkit-mask-image: none; mask-image: none; }
+  .heritage__copy { padding-bottom: 20px; }
+  .stock__card { flex-direction: column; align-items: flex-start; padding: 28px 24px; }
+  .stock__right .btn { min-width: 0; }
+  .stock__leaf { display: none; }
   .form__row { grid-template-columns: 1fr; }
+  .modal__panel { display: block; height: auto; max-height: calc(100dvh - 32px); overflow-y: auto; }
+  .modal__media { height: clamp(220px, 36dvh, 300px); }
+  .modal__body { display: block; }
+  .modal__content { padding: 24px 20px 18px; }
+  .modal__nav { position: sticky; bottom: 0; background: var(--paper); }
+}
+@media (max-width: 560px) {
+  .features { grid-template-columns: 1fr; }
+  .feature { padding: 0; border-left: 0 !important; }
+  .companies__grid { grid-template-columns: 1fr; }
   .footer__grid { grid-template-columns: 1fr; }
-  .footer__bottom { flex-direction: column; align-items: flex-start; }
-  .carousel__hint { display: none; }
+  .footer__grid > div { border-left: 0 !important; padding: 0; }
+  .catbar { border-radius: 18px; }
   .modal__step small { display: none; }
 }
-@media (max-width: 380px) {
-  :root { --card-w: 78vw; }
-  .logo__sub { display: none; }
-  .icon-btn { width: 44px; height: 44px; }
-}
-
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; scroll-behavior: auto !important; }
-  .card { opacity: 1; }
   [data-reveal] { opacity: 1; translate: none; }
-  .ticker__track { animation: none; }
 }
 </style>
 </head>
@@ -667,282 +394,178 @@ h1, h2, h3, h4 { font-family: var(--font-display); line-height: 1.05; letter-spa
 <body>
 <a class="skip-link" href="#products">Skip to products</a>
 
-<!-- ============================== HEADER ============================== -->
-<header class="header" id="header">
-  <div class="container header__inner">
-    <a href="#top" class="logo" aria-label="Bombay Sweets home">
-      <span class="logo__mark" aria-hidden="true">BS</span>
-      <span class="logo__text">
-        <span class="logo__name">Bombay Sweets</span>
-        <span class="logo__sub">&amp; Co. Ltd., since 1948</span>
-      </span>
+<!-- ============================== NAVBAR ============================== -->
+<header class="nav" id="nav">
+  <div class="container nav__inner">
+    <a href="#top" class="brand" aria-label="Bombay Sweets home">
+      <span class="brand__pill" aria-hidden="true">BOMBAY</span>
+      <span class="brand__name">Bombay Sweets</span>
     </a>
-    <nav class="nav" aria-label="Primary">
-      <a href="#products" data-nav="products">Products</a>
-      <a href="#heritage" data-nav="heritage">Our story</a>
-      <a href="#group" data-nav="group">Group companies</a>
-      <a href="#export" data-nav="export">Export</a>
-      <a href="#contact" data-nav="contact">Contact</a>
-    </nav>
-    <div class="header__actions">
-      <a href="#contact" class="btn btn--sm btn--header">Get in touch</a>
-      <button class="burger" id="burger" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="drawer"><span></span></button>
-    </div>
+    <ul class="nav__links">
+      <li><a class="nav__link is-active" href="#top" data-nav="top">Home</a></li>
+      <li class="has-menu" id="products-menu">
+        <button class="nav__link" type="button" data-nav="products" aria-expanded="false" aria-controls="menu-list">Products
+          <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>
+        </button>
+        <ul class="menu" id="menu-list"></ul>
+      </li>
+      <li><a class="nav__link" href="#companies" data-nav="companies">About Us</a></li>
+      <li><a class="nav__link" href="#heritage" data-nav="heritage">Our Legacy</a></li>
+      <li><a class="nav__link" href="#contact" data-nav="contact">Contact</a></li>
+    </ul>
+    <span class="nav__spacer" aria-hidden="true"></span>
+    <button class="burger" id="burger" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="drawer"><span></span></button>
   </div>
 </header>
 
-<!-- Mobile drawer -->
 <div class="drawer" id="drawer" aria-hidden="true">
   <div class="drawer__scrim" data-drawer-close></div>
   <div class="drawer__panel" role="dialog" aria-modal="true" aria-label="Menu">
     <div class="drawer__top">
-      <a href="#top" class="logo" data-drawer-link><span class="logo__mark" aria-hidden="true">BS</span><span class="logo__name">Bombay Sweets</span></a>
-      <button class="drawer__close" type="button" data-drawer-close aria-label="Close menu">
-        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg>
-      </button>
+      <a href="#top" class="brand" data-drawer-link><span class="brand__pill" aria-hidden="true">BOMBAY</span><span class="brand__name">Bombay Sweets</span></a>
+      <button class="drawer__close" type="button" data-drawer-close aria-label="Close menu"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
     </div>
     <nav class="drawer__nav" aria-label="Mobile">
+      <a href="#top" data-drawer-link>Home</a>
       <a href="#products" data-drawer-link>Products</a>
-      <a href="#heritage" data-drawer-link>Our story</a>
-      <a href="#group" data-drawer-link>Group companies</a>
-      <a href="#export" data-drawer-link>Export</a>
+      <a href="#companies" data-drawer-link>About Us</a>
+      <a href="#heritage" data-drawer-link>Our Legacy</a>
       <a href="#contact" data-drawer-link>Contact</a>
     </nav>
-    <div>
-      <p class="drawer__label">Jump to a category</p>
-      <div class="drawer__cats" id="drawer-cats"></div>
-    </div>
-    <div class="drawer__contact">
-      <span>Call the head office</span>
-      <a href="tel:+8809613000666">0961-3000 666</a>
-      <a href="mailto:info@bombaysweetsbd.com">info@bombaysweetsbd.com</a>
-    </div>
+    <div><p class="drawer__label">Product families</p><div class="drawer__cats" id="drawer-cats"></div></div>
   </div>
 </div>
 
 <main id="top">
   <!-- ============================== HERO ============================== -->
   <section class="hero" aria-labelledby="hero-title">
-    <div class="container hero__grid">
+    <div class="hero__photo"><img src="images/design/hero.jpg" alt="Bombay Sweets potato chips, chanachur, dal moth and peanut packs in a woven basket" fetchpriority="high"></div>
+    <div class="container">
       <div class="hero__copy">
-        <p class="hero__badge"><b>Est. 1948</b> Nawabpur, Old Dhaka</p>
-        <h1 class="hero__title" id="hero-title">Bangladesh has been snacking on us since 1948.</h1>
-        <p class="hero__bn" lang="bn">চানাচুর থেকে চিপস, ঘরে ঘরে বোম্বে সুইটস</p>
-        <p class="hero__lede">Chips, chanachur, JUCY drinks, spices, frozen food and pasta, made in our own factories in Dhaka and Narayanganj.</p>
+        <p class="eyebrow">A Legacy of Taste</p>
+        <h1 id="hero-title">Bangladesh<br> has been<br> snacking on us<br> since 1948.</h1>
+        <p class="hero__lede">Crispy, savory, and truly homegrown. Bombay Sweets has been a part of Bangladesh’s snacking story for generations.</p>
         <div class="hero__ctas">
-          <a href="#products" class="btn btn--yellow">Browse all 41 products</a>
-          <a href="#heritage" class="btn btn--outline-light">Read our story</a>
-        </div>
-        <div class="hero__facts">
-          <div><strong>6</strong><span>product families</span></div>
-          <div><strong>41</strong><span>products on shelf</span></div>
-          <div><strong>2</strong><span>factories</span></div>
-          <div><strong>4</strong><span>group companies</span></div>
+          <a href="#products" class="btn btn--yellow">Explore Products <svg class="arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+          <a href="#heritage" class="btn btn--ghost">Our Story</a>
         </div>
       </div>
-
-      <div class="stage" id="stage" aria-hidden="true">
-        <div class="stage__sun"></div>
-        <div class="stage__disc"></div>
-        <figure class="tile" data-theme="chips" data-depth="1.6" style="--w:42%;--r:-8deg;--delay:.1s;top:3%;left:1%">
-          <div class="tile__media" data-initials="AL"><img src="images/products/alooz.png" alt="" draggable="false"></div>
-          <figcaption><span>Alooz</span><span>Chips</span></figcaption>
-        </figure>
-        <figure class="tile" data-theme="chanachur" data-depth="1.1" style="--w:38%;--r:7deg;--delay:.25s;top:0;right:3%">
-          <div class="tile__media" data-initials="BM"><img src="images/products/Bombay-Mix.png" alt="" draggable="false"></div>
-          <figcaption><span>Bombay Mix</span><span>Chanachur</span></figcaption>
-        </figure>
-        <figure class="tile" data-theme="beverages" data-depth="1.9" style="--w:34%;--r:-5deg;--delay:.4s;bottom:1%;right:8%">
-          <div class="tile__media" data-initials="JU"><img src="images/products/Mango-Fruit-Pack.png" alt="" draggable="false"></div>
-          <figcaption><span>JUCY Mango</span><span>Drinks</span></figcaption>
-        </figure>
-        <figure class="tile" data-theme="spices" data-depth="1.3" style="--w:31%;--r:6deg;--delay:.55s;bottom:5%;left:11%">
-          <div class="tile__media" data-initials="BI"><img src="images/products/Biryani-Masala.png" alt="" draggable="false"></div>
-          <figcaption><span>Biryani Masala</span><span>Spices</span></figcaption>
-        </figure>
-      </div>
     </div>
-    <svg class="hero__wave" viewBox="0 0 1440 110" preserveAspectRatio="none" aria-hidden="true"><path d="M0 60 C 240 112 480 8 720 48 C 960 88 1200 20 1440 64 L1440 110 L0 110 Z"/></svg>
   </section>
 
-  <div class="ticker" aria-hidden="true"><div class="ticker__track" id="ticker"></div></div>
-
-  <!-- ============================== PRODUCTS ============================== -->
-  <section class="products" id="products" aria-labelledby="products-title">
-    <div class="container products__head" data-reveal>
-      <div>
-        <p class="kicker">Our range</p>
-        <h2 class="section-title" id="products-title">Six families, forty-one favourites</h2>
-        <p class="section-lede">Open any pack to see its flavours, pack sizes and ingredients.</p>
-      </div>
-    </div>
-    <div class="tabs" id="tabs">
-      <div class="tabs__scroller" id="tabs-scroller">
-        <nav class="tabs__inner" id="tabs-inner" aria-label="Product categories"></nav>
-      </div>
-    </div>
-    <div id="catalog"></div>
-  </section>
-
-  <!-- ============================== HERITAGE ============================== -->
-  <section class="heritage" id="heritage" aria-labelledby="heritage-title">
+  <div class="sheet">
+    <!-- Feature strip -->
     <div class="container">
-      <div data-reveal>
-        <p class="kicker">Our story</p>
-        <h2 class="section-title" id="heritage-title">From a sweets counter in Nawabpur to two factories</h2>
-        <p class="section-lede">Everything on the shelf today still traces back to a cottage kitchen in Old Dhaka.</p>
-      </div>
-      <ol class="timeline">
-        <li class="step" data-reveal>
-          <span class="step__dot" aria-hidden="true">1</span>
-          <p class="step__when">1948</p>
-          <h3>A sweets counter</h3>
-          <p>Our founder had a sweet tooth. Bombay Sweets began as a small cottage factory with a shop in Nawabpur, selling mishti alongside chanachur, our flagship product from day one.</p>
-        </li>
-        <li class="step" data-reveal>
-          <span class="step__dot" aria-hidden="true">2</span>
-          <p class="step__when">After 1971</p>
-          <h3>The range grows</h3>
-          <p>Outlets opened in Baitul Mukarram and New Market. After independence came biscuits, dry cake, toast and orange, lemon and pineapple squash, made in Captain Bazar, Bonogram, Rankin Street and Fakirapul.</p>
-        </li>
-        <li class="step" data-reveal>
-          <span class="step__dot" aria-hidden="true">3</span>
-          <p class="step__when">Today</p>
-          <h3>Two factories</h3>
-          <p>We now make every line in Dhaka and Narayanganj. Tricepack Ltd. makes our packaging and Bombay Agro Ltd. grows and stores raw materials, so quality stays in-house.</p>
-        </li>
-        <li class="step" data-reveal>
-          <span class="step__dot" aria-hidden="true">4</span>
-          <p class="step__when">Next</p>
-          <h3>Wider reach</h3>
-          <p>We keep developing new products and growing exports, so a Bombay Sweets pack is never far away.</p>
-        </li>
-      </ol>
+      <ul class="features" role="list">
+        <li class="feature"><span class="feature__icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="9" r="6"/><path d="M8.5 14 7 22l5-3 5 3-1.5-8"/></svg></span><span><b>Since 1948</b><small>A trusted Bangladeshi brand</small></span></li>
+        <li class="feature"><span class="feature__icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 11h16a8 8 0 0 1-16 0z"/><path d="M8 7c0-2 2-2 2-4M12 7c0-2 2-2 2-4M16 7c0-2 2-2 2-4"/></svg></span><span><b>Wide Range</b><small>Snacks, spices &amp; more</small></span></li>
+        <li class="feature"><span class="feature__icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"/><path d="m8.5 12 2.5 2.5 4.5-5"/></svg></span><span><b>Consistent Quality</b><small>Hygienic &amp; reliable</small></span></li>
+        <li class="feature"><span class="feature__icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9l1.5-5h15L21 9"/><path d="M3 9h18v2a3 3 0 0 1-6 0 3 3 0 0 1-6 0 3 3 0 0 1-6 0z"/><path d="M5 13v8h14v-8M10 21v-5h4v5"/></svg></span><span><b>Nationwide Presence</b><small>In homes across Bangladesh</small></span></li>
+      </ul>
     </div>
-  </section>
 
-  <!-- ============================== GROUP COMPANIES ============================== -->
-  <section class="group" id="group" aria-labelledby="group-title">
-    <div class="container">
-      <div data-reveal>
-        <p class="kicker">Group companies</p>
-        <h2 class="section-title" id="group-title">The companies behind every pack</h2>
-        <p class="section-lede">Each sister company handles one part of getting a fresh pack onto the shelf.</p>
-      </div>
-      <div class="group__grid">
-        <article class="org" data-reveal>
-          <span class="org__mark" style="background:#16675F">BA</span>
-          <h3>Bombay Agro Ltd.</h3>
-          <p class="org__meta">Raw materials</p>
-          <p>Grows and stores the crops our factories use, from its base in northern Bangladesh.</p>
-        </article>
-        <article class="org" data-reveal>
-          <span class="org__mark" style="background:var(--red-500)">TP</span>
-          <h3>Tricepack Ltd.</h3>
-          <p class="org__meta">Packaging, since 1998</p>
-          <p>Makes the flexible packaging that keeps our food and drinks fresh, for local and export markets.</p>
-        </article>
-        <article class="org" data-reveal>
-          <span class="org__mark" style="background:var(--yellow-500);color:var(--red-900)">KD</span>
-          <h3>Kuliarchar Dairy Complex</h3>
-          <p class="org__meta">Dairy, since 1983</p>
-          <p>Makes cheese in Kishoreganj district, one of the region's main milk-producing areas.</p>
-        </article>
-        <article class="org" data-reveal>
-          <span class="org__mark" style="background:var(--red-700)">TK</span>
-          <h3>TAKDHUM Limited</h3>
-          <p class="org__meta">Education</p>
-          <p>Online video classes teaching art to children and young adults, on any laptop, tablet or phone.</p>
-        </article>
-      </div>
+    <!-- Category bar -->
+    <div class="catbar-wrap">
+      <nav class="catbar" aria-label="Filter products by family"><ul id="catbar"></ul></nav>
     </div>
-  </section>
 
-  <!-- ============================== EXPORT CTA ============================== -->
-  <section class="export" id="export" aria-labelledby="export-title">
-    <div class="container">
-      <div class="export__card" data-reveal>
-        <div>
-          <h2 id="export-title">Want to stock Bombay Sweets?</h2>
-          <p>Distributors, retailers and export partners can reach our sales team directly. Tell us your market and the products you're interested in.</p>
+    <!-- Intro -->
+    <section class="products" id="products" aria-labelledby="products-title">
+      <div class="container intro">
+        <div data-reveal>
+          <p class="kicker">Most loved</p>
+          <h2 id="products-title">Six families,<br>forty-one favourites.</h2>
+          <p>A wide range of snacks, spices and essentials loved across generations.</p>
+          <button class="btn btn--outline" type="button" id="explore-all">Explore All Products <svg class="arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
         </div>
-        <a href="#contact" class="btn btn--primary" data-topic="Distributor or export enquiry">Contact the sales team</a>
+        <img class="intro__art" src="images/design/sketch-cart.png" alt="" aria-hidden="true">
       </div>
-    </div>
-  </section>
+      <div class="container" id="catalog"></div>
+    </section>
 
-  <!-- ============================== CONTACT ============================== -->
-  <section class="contact" id="contact" aria-labelledby="contact-title">
-    <div class="container contact__grid">
-      <div data-reveal>
-        <p class="kicker">Contact</p>
-        <h2 class="section-title" id="contact-title">Talk to us</h2>
-        <p class="section-lede">Questions about a product, an order or a job? Send a message and the right team will reply.</p>
-        <div class="info">
-          <div class="info__item">
-            <span class="info__icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s-7-6.2-7-11.5A7 7 0 0 1 19 9.5C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg></span>
-            <div>
-              <h3>Head office</h3>
-              <p>KA-63, Kuratoli, Khilkhet, Dhaka-1229, Bangladesh</p>
-              <p class="info__note">Opposite Bashundhara Convention Center, Kuril Bishwa Road, 300 ft. Highway</p>
+    <!-- ============================== HERITAGE ============================== -->
+    <section class="heritage" id="heritage" aria-labelledby="heritage-title">
+      <div class="container heritage__inner">
+        <div class="heritage__copy" data-reveal>
+          <h2 id="heritage-title">From a sweets counter in<br> Nawabpur to two factories.</h2>
+          <p>A journey of taste, trust, and the love of millions across Bangladesh.</p>
+          <a href="#companies" class="btn btn--yellow">Discover Our Journey <svg class="arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+        </div>
+      </div>
+      <div class="heritage__photos"><img src="images/design/polaroids.jpg" alt="Two snapshots: the Nawabpur shop in 1948 and the Bombay Sweets factory today" loading="lazy"></div>
+    </section>
+
+    <!-- ============================== COMPANIES ============================== -->
+    <section class="companies" id="companies" aria-labelledby="companies-title">
+      <div class="container">
+        <h2 id="companies-title" data-reveal>The companies behind every pack.</h2>
+        <p data-reveal>Our growing family of companies, united by the same promise of quality.</p>
+        <div class="companies__grid">
+          <article class="org" data-reveal><span class="org__badge" style="background:#1F6B3A">BA</span><h3>Bombay Agro Ltd.</h3><p>Agro &amp; raw materials</p></article>
+          <article class="org" data-reveal><span class="org__badge" style="background:#D3161F">TP</span><h3>Tricepack Ltd.</h3><p>Flexible packaging<br>since 1998</p></article>
+          <article class="org" data-reveal><span class="org__badge" style="background:#F2B705;color:#3A1A05">KD</span><h3>Kuliarchar Dairy Complex</h3><p>Dairy products</p></article>
+          <article class="org" data-reveal><span class="org__badge" style="background:#8E1016">TK</span><h3>TAKDHUM Limited</h3><p>Online art education</p></article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================== STOCKIST CTA ============================== -->
+    <section class="stock" id="distributors" aria-labelledby="stock-title">
+      <img class="stock__leaf" src="images/design/sketch-leaf.png" alt="" aria-hidden="true">
+      <div class="container">
+        <div class="stock__card" data-reveal>
+          <div>
+            <h2 id="stock-title">Want to stock Bombay Sweets?</h2>
+            <p>Partner with us and bring Bangladesh’s favourite snacks to your area.</p>
+          </div>
+          <div class="stock__right">
+            <a href="#contact" class="btn btn--red" data-topic="Become a distributor">Become a Distributor <svg class="arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+            <img class="stock__chips" src="images/design/sketch-chips.png" alt="" aria-hidden="true">
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================== CONTACT ============================== -->
+    <section class="contact" id="contact" aria-labelledby="contact-title">
+      <img class="contact__building" src="images/design/sketch-building.png" alt="" aria-hidden="true">
+      <div class="container">
+        <div class="contact__grid">
+          <div data-reveal>
+            <p class="kicker">Get in touch</p>
+            <h2 id="contact-title">Talk to us.</h2>
+            <p class="contact__lede">Have a question, a business enquiry, or want to become a distributor? We’d love to hear from you.</p>
+            <ul class="info">
+              <li><span class="info__icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a7 7 0 0 0-7 7c0 5.3 7 13 7 13s7-7.7 7-13a7 7 0 0 0-7-7zm0 9.5A2.5 2.5 0 1 1 12 6.5a2.5 2.5 0 0 1 0 5z"/></svg></span><span><b>Head Office</b><span>KA-63, Kuratoli, Khilkhet, Dhaka-1229, Bangladesh</span></span></li>
+              <li><span class="info__icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1-.25 11.4 11.4 0 0 0 3.6.57 1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.45.57 3.57a1 1 0 0 1-.25 1z"/></svg></span><a href="tel:+8809613000666">0961-3000 666</a></li>
+              <li><span class="info__icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></svg></span><a href="mailto:info@bombaysweetsbd.com">info@bombaysweetsbd.com</a></li>
+            </ul>
+          </div>
+
+          <form class="form" id="contact-form" novalidate data-reveal>
+            <h3>Send a message</h3>
+            <div class="form__row">
+              <div class="field"><label class="sr-only" for="f-name">Full name</label><input id="f-name" name="name" type="text" autocomplete="name" placeholder="Full Name*" required><span class="field__error">Enter your name.</span></div>
+              <div class="field"><label class="sr-only" for="f-phone">Phone number</label><input id="f-phone" name="phone" type="tel" autocomplete="tel" inputmode="tel" placeholder="Phone Number*" required><span class="field__error">Enter a phone number.</span></div>
             </div>
-          </div>
-          <div class="info__item">
-            <span class="info__icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 1.9.7 2.8a2 2 0 0 1-.5 2.1L8 9.9a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.8.7a2 2 0 0 1 1.7 2z"/></svg></span>
-            <div>
-              <h3>Phone</h3>
-              <p><a href="tel:+8809613000666">0961-3000 666</a>, <a href="tel:+8801713659838">0171-3659 838</a></p>
-              <p><a href="tel:+8801714016518">0171-4016 518</a>, <a href="tel:+8801714016519">0171-4016 519</a></p>
-              <p class="info__note">PABX 8411592 to 8411595, 8411599. Fax 88028411589</p>
+            <div class="field"><label class="sr-only" for="f-email">Email</label><input id="f-email" name="email" type="email" autocomplete="email" placeholder="Email*" required><span class="field__error">Enter an email like name@example.com.</span></div>
+            <div class="field"><label class="sr-only" for="f-topic">Subject</label>
+              <select id="f-topic" name="topic">
+                <option value="">Subject</option>
+                <option>General enquiry</option>
+                <option>Become a distributor</option>
+                <option>Product feedback</option>
+                <option>Careers</option>
+              </select>
             </div>
-          </div>
-          <div class="info__item">
-            <span class="info__icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></svg></span>
-            <div>
-              <h3>Email</h3>
-              <p><a href="mailto:info@bombaysweetsbd.com">info@bombaysweetsbd.com</a></p>
-            </div>
-          </div>
+            <div class="field"><label class="sr-only" for="f-message">Message</label><textarea id="f-message" name="message" placeholder="Message*" required></textarea><span class="field__error">Write a short message so we know how to help.</span></div>
+            <button type="submit" class="btn btn--red">Send Message <svg class="arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
+            <p class="form__status" id="form-status" role="status"></p>
+          </form>
         </div>
       </div>
-
-      <form class="form" id="contact-form" novalidate data-reveal>
-        <h3>Send a message</h3>
-        <div class="form__row">
-          <div class="field">
-            <label for="f-name">Full name</label>
-            <input id="f-name" name="name" type="text" autocomplete="name" required>
-            <span class="field__error">Enter your name.</span>
-          </div>
-          <div class="field">
-            <label for="f-phone">Phone (optional)</label>
-            <input id="f-phone" name="phone" type="tel" autocomplete="tel" inputmode="tel" placeholder="01XXX-XXXXXX">
-          </div>
-        </div>
-        <div class="field">
-          <label for="f-email">Email</label>
-          <input id="f-email" name="email" type="email" autocomplete="email" required>
-          <span class="field__error">Enter an email address like name@example.com.</span>
-        </div>
-        <div class="field">
-          <label for="f-topic">Topic</label>
-          <select id="f-topic" name="topic">
-            <option>General enquiry</option>
-            <option>Distributor or export enquiry</option>
-            <option>Product feedback</option>
-            <option>Careers</option>
-          </select>
-        </div>
-        <div class="field">
-          <label for="f-message">Message</label>
-          <textarea id="f-message" name="message" required></textarea>
-          <span class="field__error">Write a short message so we know how to help.</span>
-        </div>
-        <button type="submit" class="btn btn--primary">Send message</button>
-        <p class="form__status" id="form-status" role="status">We usually reply within two working days.</p>
-      </form>
-    </div>
-  </section>
+    </section>
+  </div>
 </main>
 
 <!-- ============================== FOOTER ============================== -->
@@ -950,84 +573,67 @@ h1, h2, h3, h4 { font-family: var(--font-display); line-height: 1.05; letter-spa
   <div class="container">
     <div class="footer__grid">
       <div>
-        <a href="#top" class="logo"><span class="logo__mark" aria-hidden="true">BS</span><span class="logo__text"><span class="logo__name">Bombay Sweets</span><span class="logo__sub">&amp; Co. Ltd.</span></span></a>
-        <p class="footer__about">Chips, chanachur, beverages, spices, frozen food and pasta, made in Dhaka since 1948.</p>
+        <a href="#top" class="flogo"><span class="flogo__pill">Bombay Sweets</span><small>Since 1948</small></a>
+        <p class="footer__about">A beloved Bangladeshi brand, bringing quality snacks and foods to generations since 1948.</p>
+      </div>
+      <div>
+        <h4>Quick Links</h4>
+        <ul>
+          <li><a href="#top">Home</a></li>
+          <li><a href="#products">Our Products</a></li>
+          <li><a href="#companies">About Us</a></li>
+          <li><a href="#heritage">Our Factories</a></li>
+          <li><a href="#distributors">Distributors</a></li>
+          <li><a href="#contact">Contact</a></li>
+        </ul>
       </div>
       <div>
         <h4>Products</h4>
         <ul id="footer-cats"></ul>
       </div>
       <div>
-        <h4>Company</h4>
-        <ul>
-          <li><a href="#heritage">Our story</a></li>
-          <li><a href="#group">Group companies</a></li>
-          <li><a href="#export">Export</a></li>
-          <li><a href="#contact">Contact</a></li>
-        </ul>
-      </div>
-      <div>
-        <h4>Follow us</h4>
-        <ul>
-          <li><a href="https://www.facebook.com/bombaysweetsbd" target="_blank" rel="noopener">Facebook</a></li>
-          <li><a href="https://www.youtube.com/channel/UC4YkbvccBHeAXkDlgE3aOQw" target="_blank" rel="noopener">YouTube</a></li>
-        </ul>
+        <h4>Follow Us</h4>
+        <div class="social">
+          <a href="https://www.facebook.com/bombaysweetsbd" target="_blank" rel="noopener" aria-label="Facebook"><svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M14 8h3V4h-3a5 5 0 0 0-5 5v2H7v4h2v7h4v-7h3l1-4h-4V9a1 1 0 0 1 1-1z"/></svg></a>
+          <a href="https://www.instagram.com/" target="_blank" rel="noopener" aria-label="Instagram"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor"/></svg></a>
+          <a href="https://www.youtube.com/channel/UC4YkbvccBHeAXkDlgE3aOQw" target="_blank" rel="noopener" aria-label="YouTube"><svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M22 8.2a3 3 0 0 0-2.1-2.1C18 5.6 12 5.6 12 5.6s-6 0-7.9.5A3 3 0 0 0 2 8.2 31 31 0 0 0 1.6 12 31 31 0 0 0 2 15.8a3 3 0 0 0 2.1 2.1c1.9.5 7.9.5 7.9.5s6 0 7.9-.5a3 3 0 0 0 2.1-2.1 31 31 0 0 0 .4-3.8 31 31 0 0 0-.4-3.8zM10 15V9l5.2 3z"/></svg></a>
+        </div>
       </div>
     </div>
     <div class="footer__bottom">
-      <small>© 2026 Bombay Sweets &amp; Co. Ltd. All rights reserved.</small>
-      <div class="social">
-        <a href="https://www.facebook.com/bombaysweetsbd" target="_blank" rel="noopener" aria-label="Bombay Sweets on Facebook"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M14 8h3V4h-3a5 5 0 0 0-5 5v2H7v4h2v7h4v-7h3l1-4h-4V9a1 1 0 0 1 1-1z"/></svg></a>
-        <a href="https://www.youtube.com/channel/UC4YkbvccBHeAXkDlgE3aOQw" target="_blank" rel="noopener" aria-label="Bombay Sweets on YouTube"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M22 8.2a3 3 0 0 0-2.1-2.1C18 5.6 12 5.6 12 5.6s-6 0-7.9.5A3 3 0 0 0 2 8.2 31 31 0 0 0 1.6 12 31 31 0 0 0 2 15.8a3 3 0 0 0 2.1 2.1c1.9.5 7.9.5 7.9.5s6 0 7.9-.5a3 3 0 0 0 2.1-2.1 31 31 0 0 0 .4-3.8 31 31 0 0 0-.4-3.8zM10 15V9l5.2 3z"/></svg></a>
-      </div>
+      <small>© 2026 Bombay Sweets. All rights reserved. · Unofficial redesign concept</small>
+      <div class="footer__legal"><a href="#top">Privacy Policy</a><a href="#top">Terms &amp; Conditions</a></div>
     </div>
   </div>
 </footer>
 
-<button class="to-top" id="to-top" type="button" aria-label="Back to top">
-  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 19V5M6 11l6-6 6 6"/></svg>
-</button>
+<button class="to-top" id="to-top" type="button" aria-label="Back to top"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 19V5M6 11l6-6 6 6"/></svg></button>
 
 <!-- ============================== PRODUCT MODAL ============================== -->
 <dialog class="modal" id="product-modal" aria-labelledby="modal-title" aria-describedby="modal-desc">
-  <button class="modal__close" type="button" data-modal-close aria-label="Close product details">
-    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg>
-  </button>
-  <div class="modal__panel" id="modal-panel">
-    <div class="modal__media" id="modal-media">
-      <span class="modal__tag" id="modal-tag"></span>
-      <img class="modal__img" id="modal-img" alt="" draggable="false">
-    </div>
+  <button class="modal__close" type="button" data-modal-close aria-label="Close product details"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+  <div class="modal__panel">
+    <div class="modal__media" id="modal-media"><span class="modal__tag" id="modal-tag"></span><img class="modal__img" id="modal-img" alt="" draggable="false"></div>
     <div class="modal__body">
       <div class="modal__content" id="modal-content">
         <p class="modal__cat" id="modal-cat"></p>
         <h2 class="modal__title" id="modal-title"></h2>
         <p class="modal__desc" id="modal-desc"></p>
-        <div><h3 class="modal__label">Flavours</h3><ul class="chips chips--tint" id="modal-flavors"></ul></div>
+        <div><h3 class="modal__label">Flavours</h3><ul class="chips chips--y" id="modal-flavors"></ul></div>
         <div><h3 class="modal__label">Pack sizes</h3><ul class="chips" id="modal-pack"></ul></div>
         <div id="modal-ing-block"><h3 class="modal__label">Ingredients</h3><p class="modal__ing" id="modal-ing"></p></div>
       </div>
       <div class="modal__nav">
-        <button class="modal__step" type="button" data-step="-1" aria-label="Previous product">
-          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M15 18l-6-6 6-6"/></svg>
-          <span><small>Previous</small><b id="modal-prev-name"></b></span>
-        </button>
+        <button class="modal__step" type="button" data-step="-1" aria-label="Previous product"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M15 18l-6-6 6-6"/></svg><span><small>Previous</small><b id="modal-prev"></b></span></button>
         <span class="modal__counter" id="modal-counter" aria-live="polite"></span>
-        <button class="modal__step modal__step--next" type="button" data-step="1" aria-label="Next product">
-          <span><small>Next</small><b id="modal-next-name"></b></span>
-          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l6 6-6 6"/></svg>
-        </button>
+        <button class="modal__step modal__step--next" type="button" data-step="1" aria-label="Next product"><span><small>Next</small><b id="modal-next"></b></span><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l6 6-6 6"/></svg></button>
       </div>
     </div>
   </div>
 </dialog>
 
 <script>
-/* ==========================================================================
-   PRODUCT DATA: single source of truth for all 41 products.
-   Sourced from the bombaysweetsbd.com catalogue. Shape per product:
-   { name, img, tag, desc, flavors, ingredients, pack }  ('—' = not published)
-   ========================================================================== */
+/* PRODUCT DATA: single source of truth for all 41 products. */
 const PRODUCT_DATA = {
     chips: {
         title: 'Chips',
@@ -1125,477 +731,168 @@ const PRODUCT_DATA = {
   const $ = (s, r = document) => r.querySelector(s);
   const $$ = (s, r = document) => [...r.querySelectorAll(s)];
   const reduceMotion = matchMedia('(prefers-reduced-motion: reduce)').matches;
-  const finePointer = matchMedia('(hover: hover) and (pointer: fine)').matches;
   const CATS = Object.keys(PRODUCT_DATA);
-  const clamp = (v, a, b) => Math.min(Math.max(v, a), b);
   const esc = s => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
   const initials = n => n.replace(/[^A-Za-z0-9 ]/g, ' ').split(/\s+/).filter(Boolean).slice(0, 2).map(w => w[0]).join('').toUpperCase();
   const split = s => String(s).split(',').map(x => x.trim()).filter(Boolean);
-  const ICON = {
-    arrow: '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>',
-    left: '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M15 18l-6-6 6-6"/></svg>',
-    right: '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l6 6-6 6"/></svg>',
-    star: '<svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l2.4 7.6H22l-6.2 4.6 2.4 7.6L12 17.2l-6.2 4.6 2.4-7.6L2 9.6h7.6z"/></svg>'
+  const ARROW = '<svg class="arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>';
+  const CART = '<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="20" r="1.4"/><circle cx="18" cy="20" r="1.4"/><path d="M2.5 3h2.6l2.4 11.5h11.2l2-8H6.3"/></svg>';
+
+  /* Row layout from the mockup: cards shown before "View All", and the food shot beside them */
+  const ROWS = {
+    chips:     { show: 5 },
+    chanachur: { show: 3, art: 'images/design/food-chanachur.png' },
+    beverages: { show: 2, art: 'images/design/food-juice.png' },
+    spices:    { show: 2, art: 'images/design/food-spices.png' },
+    frozen:    { show: 2, art: 'images/design/food-frozen.png' },
+    pasta:     { show: 2, art: 'images/design/food-pasta.png' }
   };
 
-  /* ---------- Render: ticker, tabs, drawer + footer links, catalogue ---------- */
-  const tickerWords = ['Chilli Chatka', 'Bombay Mix', 'Puchka', 'Tandoori', 'JUCY Mango', 'Jhal Muri', 'Spicy Nacho Cheese', 'Biryani Masala', 'Magic Masala', 'Haleem Mix', 'Tangy Tomato', 'Aloo Puri'];
-  const tickerHTML = tickerWords.map(w => `<span class="ticker__item">${esc(w)} ${ICON.star}</span>`).join('');
-  $('#ticker').innerHTML = tickerHTML + tickerHTML;
+  /* ---------- Render ---------- */
+  $('#catbar').innerHTML = `<li><button type="button" class="is-active" data-filter="all" aria-pressed="true">All Products</button></li>` +
+    CATS.map(k => `<li><button type="button" data-filter="${k}" aria-pressed="false">${esc(PRODUCT_DATA[k].title)}</button></li>`).join('');
+  $('#menu-list').innerHTML = CATS.map(k => `<li><a href="#cat-${k}" data-jump="${k}">${esc(PRODUCT_DATA[k].title)}<span>${PRODUCT_DATA[k].products.length}</span></a></li>`).join('');
+  $('#drawer-cats').innerHTML = CATS.map(k => `<a href="#cat-${k}" data-drawer-link data-jump="${k}">${esc(PRODUCT_DATA[k].title)}</a>`).join('');
+  $('#footer-cats').innerHTML = CATS.map(k => `<li><a href="#cat-${k}" data-jump="${k}">${esc(PRODUCT_DATA[k].title)}</a></li>`).join('');
 
-  $('#tabs-inner').innerHTML = CATS.map(k => `
-    <a class="tab" data-theme="${k}" data-tab="${k}" href="#cat-${k}">
-      <span class="tab__dot"></span>${esc(PRODUCT_DATA[k].title)}<span class="tab__count">${PRODUCT_DATA[k].products.length}</span>
-    </a>`).join('');
-  $('#drawer-cats').innerHTML = CATS.map(k => `<a href="#cat-${k}" data-drawer-link>${esc(PRODUCT_DATA[k].title)}</a>`).join('');
-  $('#footer-cats').innerHTML = CATS.map(k => `<li><a href="#cat-${k}">${esc(PRODUCT_DATA[k].title)}</a></li>`).join('');
-
-  const cardHTML = (k, p, i) => `
-    <button class="card" type="button" data-cat="${k}" data-index="${i}" aria-haspopup="dialog" aria-label="${esc(p.name)}, view details">
-      <span class="card__media" data-initials="${initials(p.name)}">
-        <img class="card__img" src="${esc(p.img)}" alt="" loading="lazy" decoding="async" draggable="false">
-        <span class="card__tag">${esc(p.tag)}</span>
-      </span>
+  const cardHTML = (k, p, i, extra) => {
+    const flav = split(p.flavors);
+    const sub = flav.length > 1 ? `${flav.length} flavours` : (flav[0] && flav[0] !== 'Classic' ? flav[0] : p.tag);
+    return `
+    <button class="card${extra ? ' is-extra' : ''}" type="button" data-cat="${k}" data-index="${i}" aria-haspopup="dialog" aria-label="${esc(p.name)}, view details">
+      <span class="card__media" data-initials="${initials(p.name)}"><img class="card__img" src="${esc(p.img)}" alt="" loading="lazy" decoding="async" draggable="false"></span>
       <span class="card__body">
         <span class="card__name">${esc(p.name)}</span>
-        <span class="card__flavors">${esc(p.flavors)}</span>
-        <span class="card__foot">
-          <span class="card__pack">${esc(p.pack)}</span>
-          <span class="card__go" aria-hidden="true">${ICON.arrow}</span>
-        </span>
+        <span class="card__sub">${esc(sub)}</span>
+        <span class="card__foot"><span class="card__pack">${esc(split(p.pack).slice(0, 2).join(' · '))}</span><span class="card__cart" aria-hidden="true">${CART}</span></span>
       </span>
     </button>`;
+  };
 
   $('#catalog').innerHTML = CATS.map(k => {
-    const d = PRODUCT_DATA[k];
+    const d = PRODUCT_DATA[k], cfg = ROWS[k], n = d.products.length;
+    const span = 5 - cfg.show;
     return `
-    <section class="cat" id="cat-${k}" data-theme="${k}" data-cat="${k}" aria-labelledby="cat-${k}-title">
-      <div class="container cat__head">
-        <div>
-          <h3 class="cat__title" id="cat-${k}-title">${esc(d.title)} <span class="cat__bn" lang="bn">${d.bn}</span></h3>
-          <p class="cat__intro">${esc(d.intro)}</p>
-        </div>
-        <div class="cat__controls">
-          <span class="cat__count">${d.products.length} products</span>
-          <button class="icon-btn" type="button" data-prev aria-label="Scroll ${esc(d.title)} back">${ICON.left}</button>
-          <button class="icon-btn" type="button" data-next aria-label="Scroll ${esc(d.title)} forward">${ICON.right}</button>
-        </div>
+    <section class="row" id="cat-${k}" data-cat="${k}" aria-labelledby="cat-${k}-title">
+      <div class="row__head">
+        <h3 class="row__title" id="cat-${k}-title">${esc(d.title)} <span class="row__count">(${n} items)</span></h3>
+        ${n > cfg.show ? `<button class="btn btn--outline row__view" type="button" data-view aria-expanded="false" aria-controls="cat-${k}-body"><span>View All</span> ${ARROW}</button>` : ''}
       </div>
-      <div class="carousel" role="region" aria-roledescription="carousel" aria-label="${esc(d.title)} products">
-        <div class="carousel__viewport">
-          <div class="carousel__track">${d.products.map((p, i) => cardHTML(k, p, i)).join('')}</div>
-        </div>
-        <div class="container carousel__foot">
-          <div class="carousel__progress" aria-hidden="true"><span class="carousel__bar"></span></div>
-          <p class="carousel__hint"><span class="hint-desktop">Scroll, drag or use the arrows</span><span class="hint-touch">Swipe to see more</span></p>
-        </div>
+      <div class="row__body" id="cat-${k}-body">
+        ${d.products.map((p, i) => cardHTML(k, p, i, i >= cfg.show)).join('')}
+        ${cfg.art && span > 0 ? `<img class="row__art" style="--art-span:${span}" src="${cfg.art}" alt="" aria-hidden="true" loading="lazy">` : ''}
       </div>
     </section>`;
   }).join('');
 
-  /* ---------- Image fallback: show product initials if a pack shot fails ---------- */
   document.addEventListener('error', e => {
     const img = e.target;
     if (!(img instanceof HTMLImageElement) || img.dataset.failed) return;
     img.dataset.failed = '1';
     img.style.visibility = 'hidden';
-    img.closest('.card__media, .modal__media, .tile__media')?.classList.add('is-missing');
+    img.closest('.card__media, .modal__media')?.classList.add('is-missing');
   }, true);
 
-  /* ==========================================================================
-     CAROUSEL: mouse-wheel → smooth horizontal scroll, drag with momentum,
-     arrow buttons, keyboard, progress bar, image parallax. Touch devices use
-     native swipe + scroll-snap.
-     ========================================================================== */
-  class Carousel {
-    constructor(section) {
-      this.section = section;
-      this.vp = $('.carousel__viewport', section);
-      this.track = $('.carousel__track', section);
-      this.cards = $$('.card', section);
-      this.prevBtn = $('[data-prev]', section);
-      this.nextBtn = $('[data-next]', section);
-      this.bar = $('.carousel__bar', section);
-      this.current = 0; this.target = 0; this.raf = null; this.uiQueued = false;
-      this.drag = { down: false, moved: false, startX: 0, startLeft: 0, lastX: 0, lastT: 0, v: 0 };
-      this.bind();
-      this.queueUI();
-    }
-    max() { return Math.max(0, this.vp.scrollWidth - this.vp.clientWidth); }
-    step() {
-      const c = this.cards[0];
-      const gap = parseFloat(getComputedStyle(this.track).columnGap) || 20;
-      return c ? c.offsetWidth + gap : 280;
-    }
-    page() {
-      const s = this.step();
-      return Math.max(1, Math.floor((this.vp.clientWidth - 40) / s)) * s;
-    }
-    syncFromNative() { this.current = this.target = this.vp.scrollLeft; }
-    scrollTo(x) {
-      if (!this.raf) this.syncFromNative();
-      this.target = clamp(x, 0, this.max());
-      if (reduceMotion) { this.vp.scrollLeft = this.current = this.target; return; }
-      if (!this.raf) this.raf = requestAnimationFrame(this.tick);
-    }
-    tick = () => {
-      this.current += (this.target - this.current) * 0.13;
-      if (Math.abs(this.target - this.current) < 0.5) {
-        this.current = this.target;
-        this.vp.scrollLeft = this.current;
-        this.raf = null;
-        return;
-      }
-      this.vp.scrollLeft = this.current;
-      this.raf = requestAnimationFrame(this.tick);
-    };
-    stop() { if (this.raf) cancelAnimationFrame(this.raf); this.raf = null; this.syncFromNative(); }
-
-    bind() {
-      const vp = this.vp;
-
-      /* Mouse wheel: vertical wheel moves the row sideways. At either end the
-         page scrolls normally, so users never get trapped. Horizontal
-         trackpad gestures fall through to native scrolling. */
-      vp.addEventListener('wheel', e => {
-        if (e.ctrlKey) return;
-        const dx = e.deltaX, dy = e.deltaY;
-        if (Math.abs(dx) > Math.abs(dy)) { if (this.raf) this.stop(); return; }
-        const unit = e.deltaMode === 1 ? 32 : e.deltaMode === 2 ? vp.clientWidth : 1;
-        const delta = dy * unit;
-        const max = this.max();
-        if (max <= 0) return;
-        const base = this.raf ? this.target : vp.scrollLeft;
-        if ((delta < 0 && base <= 0.5) || (delta > 0 && base >= max - 0.5)) return;
-        e.preventDefault();
-        this.scrollTo(base + delta * 1.15);
-      }, { passive: false });
-
-      /* Drag to scroll (mouse only; touch keeps native swipe) */
-      vp.addEventListener('pointerdown', e => {
-        if (e.pointerType !== 'mouse' || e.button !== 0) return;
-        this.stop();
-        Object.assign(this.drag, { down: true, moved: false, startX: e.clientX, startLeft: vp.scrollLeft, lastX: e.clientX, lastT: performance.now(), v: 0 });
-      });
-      window.addEventListener('pointermove', e => {
-        const d = this.drag;
-        if (!d.down) return;
-        const dx = e.clientX - d.startX;
-        if (!d.moved && Math.abs(dx) > 6) { d.moved = true; vp.classList.add('is-dragging'); }
-        if (!d.moved) return;
-        const now = performance.now();
-        d.v = (e.clientX - d.lastX) / Math.max(1, now - d.lastT);
-        d.lastX = e.clientX; d.lastT = now;
-        vp.scrollLeft = this.current = this.target = clamp(d.startLeft - dx, 0, this.max());
-      });
-      const endDrag = () => {
-        const d = this.drag;
-        if (!d.down) return;
-        d.down = false;
-        vp.classList.remove('is-dragging');
-        if (d.moved) this.scrollTo(this.target - d.v * 260);
-      };
-      window.addEventListener('pointerup', endDrag);
-      window.addEventListener('pointercancel', endDrag);
-      vp.addEventListener('click', e => {
-        if (this.drag.moved) { e.preventDefault(); e.stopPropagation(); this.drag.moved = false; }
-      }, true);
-
-      /* Arrows */
-      this.prevBtn.addEventListener('click', () => this.scrollTo((this.raf ? this.target : vp.scrollLeft) - this.page()));
-      this.nextBtn.addEventListener('click', () => this.scrollTo((this.raf ? this.target : vp.scrollLeft) + this.page()));
-
-      /* Keyboard: left/right arrows move focus between cards */
-      this.track.addEventListener('keydown', e => {
-        if (e.key !== 'ArrowRight' && e.key !== 'ArrowLeft') return;
-        const i = this.cards.indexOf(document.activeElement);
-        if (i < 0) return;
-        e.preventDefault();
-        const next = this.cards[clamp(i + (e.key === 'ArrowRight' ? 1 : -1), 0, this.cards.length - 1)];
-        next.focus({ preventScroll: true });
-        const pad = parseFloat(getComputedStyle(this.track).paddingLeft) || 0;
-        const left = next.offsetLeft - pad, right = next.offsetLeft + next.offsetWidth - vp.clientWidth + pad;
-        if (left < vp.scrollLeft) this.scrollTo(left);
-        else if (right > vp.scrollLeft) this.scrollTo(right);
-      });
-
-      vp.addEventListener('scroll', () => {
-        if (!this.raf && !this.drag.down) this.syncFromNative();
-        this.queueUI();
-      }, { passive: true });
-      new ResizeObserver(() => this.queueUI()).observe(vp);
-    }
-
-    queueUI() {
-      if (this.uiQueued) return;
-      this.uiQueued = true;
-      requestAnimationFrame(() => { this.uiQueued = false; this.updateUI(); });
-    }
-    updateUI() {
-      const vp = this.vp, max = this.max(), x = vp.scrollLeft;
-      this.prevBtn.disabled = x <= 1;
-      this.nextBtn.disabled = x >= max - 1 || max === 0;
-      const w = vp.scrollWidth ? vp.clientWidth / vp.scrollWidth : 1;
-      const ratio = max ? x / max : 0;
-      this.bar.style.width = (w * 100).toFixed(2) + '%';
-      this.bar.style.left = (ratio * (1 - w) * 100).toFixed(2) + '%';
-      if (reduceMotion) return;
-      /* Subtle parallax: each pack drifts against the scroll direction */
-      const vr = vp.getBoundingClientRect(), mid = vr.left + vr.width / 2;
-      for (const card of this.cards) {
-        const r = card.getBoundingClientRect();
-        if (r.right < vr.left - 80 || r.left > vr.right + 80) continue;
-        const off = (r.left + r.width / 2 - mid) / vr.width;
-        card.style.setProperty('--shift', (off * -22).toFixed(1) + 'px');
-      }
-    }
-  }
-  $$('.cat').forEach(s => new Carousel(s));
-
-  /* ---------- Card entrance (staggered per batch) ---------- */
-  const cards = $$('.card');
-  if ('IntersectionObserver' in window && !reduceMotion) {
-    const io = new IntersectionObserver(entries => {
-      let n = 0;
-      entries.forEach(en => {
-        if (!en.isIntersecting) return;
-        en.target.style.setProperty('--d', Math.min(n++, 5));
-        en.target.classList.add('is-in');
-        io.unobserve(en.target);
-      });
-    }, { threshold: 0.12 });
-    cards.forEach(c => io.observe(c));
-  } else {
-    cards.forEach(c => c.classList.add('is-in'));
-  }
-
-  /* ---------- 3D tilt on hover (desktop mouse only) ---------- */
-  if (finePointer && !reduceMotion) {
-    document.addEventListener('pointermove', e => {
-      const card = e.target.closest?.('.card');
-      if (!card || card.closest('.is-dragging')) return;
-      const r = card.getBoundingClientRect();
-      const px = (e.clientX - r.left) / r.width - 0.5;
-      const py = (e.clientY - r.top) / r.height - 0.5;
-      card.classList.add('is-tilting');
-      card.style.transform = `perspective(900px) translateY(-8px) rotateX(${(-py * 9).toFixed(2)}deg) rotateY(${(px * 9).toFixed(2)}deg)`;
-    });
-    document.addEventListener('pointerout', e => {
-      const card = e.target.closest?.('.card');
-      if (!card || card.contains(e.relatedTarget)) return;
-      card.classList.remove('is-tilting');
-      card.style.transform = '';
-    });
-  }
-
-  /* ==========================================================================
-     PRODUCT MODAL
-     ========================================================================== */
-  const modal = $('#product-modal');
-  const panel = $('#modal-panel');
-  const m = {
-    media: $('#modal-media'), img: $('#modal-img'), tag: $('#modal-tag'), cat: $('#modal-cat'),
-    title: $('#modal-title'), desc: $('#modal-desc'), flavors: $('#modal-flavors'), pack: $('#modal-pack'),
-    ingBlock: $('#modal-ing-block'), ing: $('#modal-ing'), counter: $('#modal-counter'),
-    prevName: $('#modal-prev-name'), nextName: $('#modal-next-name'), content: $('#modal-content')
+  /* ---------- View All (expand a row) ---------- */
+  const setExpanded = (row, on) => {
+    row.classList.toggle('is-expanded', on);
+    const b = $('[data-view]', row);
+    if (b) { b.setAttribute('aria-expanded', String(on)); b.firstElementChild.textContent = on ? 'Show Less' : 'View All'; }
   };
-  const state = { cat: null, index: 0, lastFocus: null };
+  $('#catalog').addEventListener('click', e => {
+    const b = e.target.closest('[data-view]');
+    if (!b) return;
+    const row = b.closest('.row'), on = !row.classList.contains('is-expanded');
+    setExpanded(row, on);
+    if (!on) row.scrollIntoView({ behavior: reduceMotion ? 'auto' : 'smooth', block: 'start' });
+  });
 
-  function fillModal(cat, index, dir) {
-    const d = PRODUCT_DATA[cat], list = d.products, n = list.length;
-    const p = list[index];
-    state.cat = cat; state.index = index;
-    modal.dataset.theme = cat;
+  /* ---------- Category bar: filter to one family (all of its products) ---------- */
+  const rows = $$('.row'), filterBtns = $$('[data-filter]');
+  const applyFilter = (key, scroll = true) => {
+    filterBtns.forEach(b => { const on = b.dataset.filter === key; b.classList.toggle('is-active', on); b.setAttribute('aria-pressed', String(on)); });
+    rows.forEach(r => {
+      const show = key === 'all' || r.dataset.cat === key;
+      r.hidden = !show;
+      r.classList.toggle('is-filtered', key !== 'all' && show);
+      if (key !== 'all') setExpanded(r, false);
+    });
+    $(`[data-filter="${key}"]`).scrollIntoView({ block: 'nearest', inline: 'center', behavior: reduceMotion ? 'auto' : 'smooth' });
+    if (scroll) $('#catalog').scrollIntoView({ behavior: reduceMotion ? 'auto' : 'smooth', block: 'start' });
+  };
+  $('#catbar').addEventListener('click', e => { const b = e.target.closest('[data-filter]'); if (b) applyFilter(b.dataset.filter); });
+  $('#explore-all').addEventListener('click', () => { applyFilter('all', false); rows.forEach(r => setExpanded(r, true)); rows[0].scrollIntoView({ behavior: reduceMotion ? 'auto' : 'smooth', block: 'start' }); });
+  document.addEventListener('click', e => {
+    const j = e.target.closest('[data-jump]');
+    if (!j) return;
+    e.preventDefault();
+    closeDrawer(); productsMenu.classList.remove('is-open');
+    applyFilter(j.dataset.jump);
+  });
 
-    m.media.classList.remove('is-missing');
-    m.media.dataset.initials = initials(p.name);
-    delete m.img.dataset.failed;
-    m.img.style.visibility = '';
-    m.img.src = p.img;
-    m.img.alt = `${p.name} pack`;
-
-    m.tag.textContent = p.tag;
-    m.cat.innerHTML = `<span>${esc(d.title)}</span><span lang="bn">${d.bn}</span>`;
-    m.title.textContent = p.name;
-    m.desc.textContent = p.desc;
+  /* ---------- Product modal ---------- */
+  const modal = $('#product-modal');
+  const m = { media: $('#modal-media'), img: $('#modal-img'), tag: $('#modal-tag'), cat: $('#modal-cat'), title: $('#modal-title'), desc: $('#modal-desc'), flavors: $('#modal-flavors'), pack: $('#modal-pack'), ingBlock: $('#modal-ing-block'), ing: $('#modal-ing'), counter: $('#modal-counter'), prev: $('#modal-prev'), next: $('#modal-next'), content: $('#modal-content') };
+  const st = { cat: null, index: 0, last: null };
+  const fill = (cat, index) => {
+    const d = PRODUCT_DATA[cat], list = d.products, n = list.length, p = list[index];
+    st.cat = cat; st.index = index;
+    m.media.classList.remove('is-missing'); m.media.dataset.initials = initials(p.name);
+    delete m.img.dataset.failed; m.img.style.visibility = '';
+    m.img.src = p.img; m.img.alt = `${p.name} pack`;
+    m.tag.textContent = p.tag; m.cat.textContent = d.title; m.title.textContent = p.name; m.desc.textContent = p.desc;
     m.flavors.innerHTML = split(p.flavors).map(f => `<li>${esc(f)}</li>`).join('');
     m.pack.innerHTML = split(p.pack).map(s => `<li>${esc(s)}</li>`).join('');
     const hasIng = p.ingredients && p.ingredients.trim() !== '—';
-    m.ingBlock.hidden = !hasIng;
-    m.ing.textContent = hasIng ? p.ingredients : '';
+    m.ingBlock.hidden = !hasIng; m.ing.textContent = hasIng ? p.ingredients : '';
     m.counter.textContent = `${index + 1} of ${n}`;
-    m.prevName.textContent = list[(index - 1 + n) % n].name;
-    m.nextName.textContent = list[(index + 1) % n].name;
+    m.prev.textContent = list[(index - 1 + n) % n].name; m.next.textContent = list[(index + 1) % n].name;
     m.content.scrollTop = 0;
-    if (window.innerWidth <= 760) panel.scrollTop = 0;
-
-    if (dir && !reduceMotion) {
-      const cls = dir > 0 ? 'is-swap-next' : 'is-swap-prev';
-      [m.content, m.img].forEach(el => {
-        el.classList.remove('is-swap-next', 'is-swap-prev');
-        void el.offsetWidth;
-        el.classList.add(cls);
-      });
-    }
-  }
-
-  function openModal(cat, index) {
-    state.lastFocus = document.activeElement;
-    fillModal(cat, index, 0);
-    modal.classList.remove('is-closing');
-    modal.showModal();
-    document.documentElement.classList.add('is-locked');
-  }
-
-  function finishClose() {
-    modal.classList.remove('is-closing');
-    if (modal.open) modal.close();
-    document.documentElement.classList.remove('is-locked');
-    state.lastFocus?.focus?.({ preventScroll: true });
-  }
-
-  function closeModal() {
-    if (!modal.open || modal.classList.contains('is-closing')) return;
-    if (reduceMotion) return finishClose();
-    modal.classList.add('is-closing');
-    const onEnd = e => { if (e.target !== panel) return; panel.removeEventListener('animationend', onEnd); finishClose(); };
-    panel.addEventListener('animationend', onEnd);
-    setTimeout(() => { if (modal.classList.contains('is-closing')) finishClose(); }, 500);
-  }
-
-  function stepModal(dir) {
-    const n = PRODUCT_DATA[state.cat].products.length;
-    fillModal(state.cat, (state.index + dir + n) % n, dir);
-  }
-
+  };
+  const step = dir => { const n = PRODUCT_DATA[st.cat].products.length; fill(st.cat, (st.index + dir + n) % n); };
+  const closeModal = () => { if (!modal.open) return; modal.close(); document.documentElement.classList.remove('is-locked'); st.last?.focus?.({ preventScroll: true }); };
   document.addEventListener('click', e => {
     const card = e.target.closest('.card');
-    if (card) openModal(card.dataset.cat, +card.dataset.index);
+    if (!card) return;
+    st.last = card; fill(card.dataset.cat, +card.dataset.index);
+    modal.showModal(); document.documentElement.classList.add('is-locked');
   });
   modal.addEventListener('click', e => {
     if (e.target === modal || e.target.closest('[data-modal-close]')) closeModal();
-    const step = e.target.closest('[data-step]');
-    if (step) stepModal(+step.dataset.step);
+    const s = e.target.closest('[data-step]'); if (s) step(+s.dataset.step);
   });
   modal.addEventListener('cancel', e => { e.preventDefault(); closeModal(); });
-  modal.addEventListener('keydown', e => {
-    if (e.key === 'ArrowRight') { e.preventDefault(); stepModal(1); }
-    if (e.key === 'ArrowLeft') { e.preventDefault(); stepModal(-1); }
-  });
-  /* Swipe the product image to change product on touch screens */
-  let touchX = null;
-  m.media.addEventListener('touchstart', e => { touchX = e.touches[0].clientX; }, { passive: true });
-  m.media.addEventListener('touchend', e => {
-    if (touchX === null) return;
-    const dx = e.changedTouches[0].clientX - touchX;
-    touchX = null;
-    if (Math.abs(dx) > 50) stepModal(dx < 0 ? 1 : -1);
-  });
+  modal.addEventListener('keydown', e => { if (e.key === 'ArrowRight') step(1); if (e.key === 'ArrowLeft') step(-1); });
 
-  /* ==========================================================================
-     HEADER, DRAWER, TABS, NAV STATE, BACK TO TOP
-     ========================================================================== */
-  const header = $('#header'), toTop = $('#to-top');
-  const onScroll = () => {
-    const y = window.scrollY;
-    header.classList.toggle('is-solid', y > 24);
-    toTop.classList.toggle('is-visible', y > 900);
-  };
-  window.addEventListener('scroll', onScroll, { passive: true });
-  onScroll();
-  toTop.addEventListener('click', () => window.scrollTo({ top: 0, behavior: reduceMotion ? 'auto' : 'smooth' }));
+  /* ---------- Navbar: solid on scroll, products dropdown, drawer, active link ---------- */
+  const nav = $('#nav'), toTop = $('#to-top');
+  const onScroll = () => { nav.classList.toggle('is-solid', scrollY > 24); toTop.classList.toggle('is-visible', scrollY > 900); };
+  addEventListener('scroll', onScroll, { passive: true }); onScroll();
+  toTop.addEventListener('click', () => scrollTo({ top: 0, behavior: reduceMotion ? 'auto' : 'smooth' }));
+
+  const productsMenu = $('#products-menu'), menuBtn = $('button', productsMenu);
+  menuBtn.addEventListener('click', () => { const on = !productsMenu.classList.contains('is-open'); productsMenu.classList.toggle('is-open', on); menuBtn.setAttribute('aria-expanded', String(on)); });
+  document.addEventListener('click', e => { if (!productsMenu.contains(e.target)) { productsMenu.classList.remove('is-open'); menuBtn.setAttribute('aria-expanded', 'false'); } });
+  document.addEventListener('keydown', e => { if (e.key === 'Escape') { productsMenu.classList.remove('is-open'); menuBtn.setAttribute('aria-expanded', 'false'); if (drawer.classList.contains('is-open')) closeDrawer(true); } });
 
   const drawer = $('#drawer'), burger = $('#burger');
-  const setDrawer = open => {
-    drawer.classList.toggle('is-open', open);
-    drawer.setAttribute('aria-hidden', String(!open));
-    burger.setAttribute('aria-expanded', String(open));
-    document.documentElement.classList.toggle('is-locked', open);
-    if (open) $('.drawer__close', drawer).focus(); else burger.focus({ preventScroll: true });
-  };
-  burger.addEventListener('click', () => setDrawer(true));
-  drawer.addEventListener('click', e => {
-    if (e.target.closest('[data-drawer-close]')) setDrawer(false);
-    if (e.target.closest('[data-drawer-link]')) {
-      drawer.classList.remove('is-open');
-      drawer.setAttribute('aria-hidden', 'true');
-      burger.setAttribute('aria-expanded', 'false');
-      document.documentElement.classList.remove('is-locked');
-    }
-  });
-  document.addEventListener('keydown', e => { if (e.key === 'Escape' && drawer.classList.contains('is-open')) setDrawer(false); });
-  matchMedia('(min-width: 981px)').addEventListener('change', ev => { if (ev.matches && drawer.classList.contains('is-open')) setDrawer(false); });
+  function openDrawer() { drawer.classList.add('is-open'); drawer.setAttribute('aria-hidden', 'false'); burger.setAttribute('aria-expanded', 'true'); document.documentElement.classList.add('is-locked'); $('.drawer__close', drawer).focus(); }
+  function closeDrawer(refocus) { if (!drawer.classList.contains('is-open')) return; drawer.classList.remove('is-open'); drawer.setAttribute('aria-hidden', 'true'); burger.setAttribute('aria-expanded', 'false'); document.documentElement.classList.remove('is-locked'); if (refocus) burger.focus({ preventScroll: true }); }
+  burger.addEventListener('click', openDrawer);
+  drawer.addEventListener('click', e => { if (e.target.closest('[data-drawer-close]')) closeDrawer(true); else if (e.target.closest('[data-drawer-link]')) closeDrawer(false); });
 
-  /* Active category tab + keep it in view inside the tab bar */
-  const tabs = $$('.tab'), tabScroller = $('#tabs-scroller');
-  const setActiveTab = key => {
-    tabs.forEach(t => {
-      const on = t.dataset.tab === key;
-      t.classList.toggle('is-active', on);
-      if (on) {
-        t.setAttribute('aria-current', 'true');
-        const left = t.offsetLeft - (tabScroller.clientWidth - t.offsetWidth) / 2;
-        tabScroller.scrollTo({ left, behavior: reduceMotion ? 'auto' : 'smooth' });
-      } else t.removeAttribute('aria-current');
-    });
-  };
-  const catIO = new IntersectionObserver(entries => {
-    entries.forEach(en => { if (en.isIntersecting) setActiveTab(en.target.dataset.cat); });
-  }, { rootMargin: '-45% 0px -50% 0px' });
-  $$('.cat').forEach(s => catIO.observe(s));
+  const links = $$('.nav__link[data-nav]');
+  const sections = ['top', 'products', 'heritage', 'companies', 'contact'].map(id => document.getElementById(id === 'top' ? 'top' : id));
+  const setActive = id => links.forEach(a => a.classList.toggle('is-active', a.dataset.nav === id));
+  const navIO = new IntersectionObserver(entries => entries.forEach(en => { if (en.isIntersecting) setActive(en.target.id); }), { rootMargin: '-45% 0px -50% 0px' });
+  sections.slice(1).forEach(s => navIO.observe(s));
+  addEventListener('scroll', () => { if (scrollY < 300) setActive('top'); }, { passive: true });
 
-  /* Primary nav highlight */
-  const navLinks = $$('.nav a');
-  const navIO = new IntersectionObserver(entries => {
-    entries.forEach(en => {
-      if (!en.isIntersecting) return;
-      navLinks.forEach(a => a.classList.toggle('is-active', a.dataset.nav === en.target.id));
-    });
-  }, { rootMargin: '-45% 0px -50% 0px' });
-  ['products', 'heritage', 'group', 'export', 'contact'].forEach(id => navIO.observe(document.getElementById(id)));
-
-  /* Section reveal */
-  const revealIO = new IntersectionObserver(entries => {
-    entries.forEach(en => { if (en.isIntersecting) { en.target.classList.add('is-in'); revealIO.unobserve(en.target); } });
-  }, { threshold: 0.12 });
+  /* ---------- Reveal ---------- */
+  const revealIO = new IntersectionObserver(entries => entries.forEach(en => { if (en.isIntersecting) { en.target.classList.add('is-in'); revealIO.unobserve(en.target); } }), { threshold: 0.12 });
   $$('[data-reveal]').forEach(el => revealIO.observe(el));
 
-  /* ==========================================================================
-     HERO PARALLAX: tiles follow the mouse at different depths and float
-     gently when idle. Paused when the hero is off screen.
-     ========================================================================== */
-  const stage = $('#stage');
-  if (stage && !reduceMotion) {
-    const tiles = $$('.tile', stage);
-    let tx = 0, ty = 0, cx = 0, cy = 0, running = false, visible = true;
-    if (finePointer) {
-      const hero = stage.closest('.hero');
-      hero.addEventListener('pointermove', e => {
-        const r = stage.getBoundingClientRect();
-        tx = clamp(((e.clientX - r.left) / r.width - 0.5) * 2, -1.5, 1.5);
-        ty = clamp(((e.clientY - r.top) / r.height - 0.5) * 2, -1.5, 1.5);
-      });
-      hero.addEventListener('pointerleave', () => { tx = 0; ty = 0; });
-    }
-    const loop = t => {
-      cx += (tx - cx) * 0.06; cy += (ty - cy) * 0.06;
-      tiles.forEach((el, i) => {
-        const depth = +el.dataset.depth || 1;
-        const bob = Math.sin(t / 1000 * 0.9 + i * 1.7) * 7;
-        el.style.setProperty('--px', (cx * depth * 18).toFixed(2) + 'px');
-        el.style.setProperty('--py', (cy * depth * 14 + bob).toFixed(2) + 'px');
-      });
-      if (visible) requestAnimationFrame(loop); else running = false;
-    };
-    new IntersectionObserver(([en]) => {
-      visible = en.isIntersecting;
-      if (visible && !running) { running = true; requestAnimationFrame(loop); }
-    }).observe(stage);
-  }
-
-  /* ==========================================================================
-     CONTACT FORM (front end only: connect to your mail/CRM endpoint)
-     ========================================================================== */
+  /* ---------- Contact form (front end only, not connected to a server) ---------- */
   const form = $('#contact-form'), status = $('#form-status'), topic = $('#f-topic');
   $$('[data-topic]').forEach(a => a.addEventListener('click', () => { topic.value = a.dataset.topic; }));
   form.addEventListener('input', e => e.target.closest('.field')?.classList.remove('has-error'));
@@ -1609,7 +906,7 @@ const PRODUCT_DATA = {
       if (!ok && !first) first = f;
     });
     if (first) { first.focus(); return; }
-    status.textContent = 'Message ready to send. This preview isn’t connected to a server yet, so nothing was sent.';
+    status.textContent = 'Thanks! This concept isn’t connected to a server yet, so nothing was sent.';
     status.classList.add('is-success');
     form.reset();
   });
