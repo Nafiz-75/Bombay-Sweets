@@ -1,4 +1,4 @@
-figma-plugin/build/
+figma-plugin/
 node_modules/
 .DS_Store
 Thumbs.db
